@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!-- Meta, title, CSS, favicons, etc. -->
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
+<title>Beebox | View Product</title>
+<link rel="icon" type="image/png"
+	href="${pageContext.request.contextPath}/resources/img/tantis_logo.png">
+
+<!-- Bootstrap -->
+<link
+	href="${pageContext.request.contextPath}/resources/vendors/bootstrap/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+<!-- Font Awesome -->
+<link
+	href="${pageContext.request.contextPath}/resources/vendors/font-awesome/css/font-awesome.min.css"
+	rel="stylesheet">
+<!-- NProgress -->
+<link href="${pageContext.request.contextPath}/resources/vendors/nprogress/nprogress.css"
+	rel="stylesheet">
+<!-- iCheck -->
+<link href="${pageContext.request.contextPath}/resources/vendors/iCheck/skins/flat/green.css"
+	rel="stylesheet">
+<!-- Datatables -->
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.5.0/css/bootstrap-datepicker3.min.css">
+<link rel="stylesheet" type="text/css"
+	href="https://cdn.datatables.net/1.10.19/css/jquery.dataTables.min.css">
+<!-- Custom Theme Style -->
+<link href="${pageContext.request.contextPath}/resources/build/css/custom.min.css" rel="stylesheet">
+<script type="text/javascript">
+	function RemoveErrorMessageFromPage() {
+		var IDofContainer = "my-error-message-container";
+		document.getElementById(IDofContainer).innerHTML = "";
+		document.getElementById(IDofContainer).style.display = "none";
+	}
+
+	function InsertErrorMessageIntoPage(content) {
+		var IDofContainer = "my-error-message-container";
+		document.getElementById(IDofContainer).style.display = "";
+		document.getElementById(IDofContainer).innerHTML = content;
+	}
+
+	function validate() {
+		RemoveErrorMessageFromPage();
+		if ((document.getElementById("membershipDetails").value === "" || document
+				.getElementById("membershipNo").value === "")
+				&& document.getElementById("dateofenroll").value === ""
+				&& document.getElementById("category").value === ""
+				&& document.getElementById("memberMobileNo").value === ""
+				&& document.getElementById("memberType").value === ""
+				&& document.getElementById("memberName").value === "") {
+			InsertErrorMessageIntoPage("Fields cannot be empty !!");
+			return false;
+		}
+		return (true);
+	}
+</script>
+</head>
+
+<body class="nav-md">
+	<div class="container body">
+		<div class="main_container">
+			<div class="col-md-3 left_col">
+				<div class="left_col scroll-view">
+					<div class="navbar nav_title" style="border: 0;">
+						<a href="#" class="site_title"><img
+							src="${pageContext.request.contextPath}/resources/img/tantis_logo.png"
+							height="50" /><span>&nbsp;B-License</span></a>
+					</div>
+
+					<div class="clearfix"></div>
+					<!-- sidebar menu -->
+					<div id="sidebar-menu"
+						class="main_menu_side hidden-print main_menu">
+						<div class="menu_section">
+							<ul class="nav side-menu">
+								<li><a><i class="fa fa-home"></i> Company Info <span
+										class="fa fa-chevron-down"></span></a>
+									<ul class="nav child_menu">
+										<li><a
+											href="${pageContext.request.contextPath}/addCompanys">Add
+												Company</a></li>
+										<li><a
+											href="${pageContext.request.contextPath}/viewCompany">View
+												Company</a></li>
+									</ul></li>
+								<li><a><i class="fa fa-edit"></i>Seller Info <span
+										class="fa fa-chevron-down"></span></a>
+									<ul class="nav child_menu">
+										<li><a href="${pageContext.request.contextPath}/addSellers">Add Seller</a></li>
+										<li><a href="${pageContext.request.contextPath}/viewSeller">View Seller</a></li>
+									</ul></li>
+								<li><a><i class="fa fa-desktop"></i> Product Info <span
+										class="fa fa-chevron-down"></span></a>
+									<ul class="nav child_menu">
+										<li><a href="${pageContext.request.contextPath}/addProducts">Add Prodcut</a></li>
+										<li><a href="${pageContext.request.contextPath}/viewProduct">View Prodcut</a></li>
+
+									</ul></li>
+								<li><a><i class="fa fa-table"></i> Activation <span
+										class="fa fa-chevron-down"></span></a>
+									<ul class="nav child_menu">
+										<li><a href="${pageContext.request.contextPath}/addLicenses">Add Activation</a></li>
+										<li><a href="${pageContext.request.contextPath}/viewLicense">View
+											Activation</a></li>
+									</ul></li>
+							</ul>
+						</div>
+					</div>
+					<!-- /sidebar menu -->
+				</div>
+			</div>
+
+
+			<!-- top navigation -->
+			<div class="top_nav">
+				<div class="nav_menu">
+					<nav>
+						<div class="nav toggle">
+							<a id="menu_toggle"><i class="fa fa-bars"></i></a>
+						</div>
+
+						<ul class="nav navbar-nav navbar-right">
+							<li class=""><a href="javascript:;"
+								class="user-profile dropdown-toggle" data-toggle="dropdown"
+								aria-expanded="false"> <img
+									src="${pageContext.request.contextPath}/resources/img/user.png"
+									alt="">
+							</a>
+								<ul class="dropdown-menu dropdown-usermenu pull-right">
+									<li><a href="${pageContext.request.contextPath}/logout"><i
+											class="fa fa-sign-out pull-right"></i> Log Out</a></li>
+								</ul></li>
+						</ul>
+					</nav>
+				</div>
+			</div>
+			<!-- /top navigation -->
+
+			<!-- page content -->
+			<div class="right_col" role="main">
+				<div class="">
+					<div class="row">
+						<div class="col-md-12 col-sm-12 col-xs-12">
+							<form action="searchProduct" method="post" name="searchProduct"
+								id="searchProduct">
+								<div class="x_panel">
+									<div class="x_title">
+										<h2>
+											Search Product<span id="SecondsUntilExpire"></span>
+										</h2>
+										<ul class="nav navbar-right panel_toolbox">
+											<li><a class="collapse-link"><i
+													class="fa fa-chevron-up"></i></a></li>
+											<li class="dropdown"><a href="#" class="dropdown-toggle"
+												data-toggle="dropdown" role="button" aria-expanded="false"><i
+													class="fa fa-wrench"></i></a>
+												<ul class="dropdown-menu" role="menu">
+													<li><a href="#">Settings 1</a></li>
+													<li><a href="#">Settings 2</a></li>
+												</ul></li>
+											<li><a class="close-link"><i class="fa fa-close"></i></a></li>
+										</ul>
+										<div class="clearfix"></div>
+									</div>
+									<div class="x_content">
+										<br />
+										<div class="form-horizontal form-label-left input_mask">
+											
+										
+											<div class="col-md-2 col-sm-2 col-xs-12 form-group">
+												<a class="title" href="#">Product Name</a> <input type="text"
+													class="form-control" placeholder="Enter Product Name"
+													name="productName" id="productName" maxlength="60" />
+											</div>
+
+											<div class="col-md-2 col-sm-2 col-xs-12 form-group">
+												<br>
+												<a type="reset"
+													href="${pageContext.request.contextPath}/viewProduct"
+													onclick="window.location.reload();"
+													class="btn btn-primary">Reset</a> <input type="submit"
+													name="butn" value="Submit" title="Search the Records"
+													class="btn btn-success" onclick="return(validate());" />
+											</div>
+																				
+											<div class="form-group">
+												<label class="control-label col-md-3 col-sm-3 col-xs-12">
+												</label>
+												<div class="col-md-9 col-sm-9 col-xs-12">
+													<span id="my-error-message-container"
+														style="display: none; color: red;"></span>
+												</div>
+											</div>
+
+											
+										</div>
+									</div>
+								</div>
+							</form>
+						</div>
+					</div>
+					<div class="clearfix"></div>
+					<div class="row">
+						<div class="col-md-12 col-sm-12 col-xs-12">
+							<div class="x_panel">
+								<div class="x_title">
+									<h2>Product List</h2>
+									<ul class="nav navbar-right panel_toolbox">
+										<li class="dropdown"><a href="#" class="dropdown-toggle"
+											data-toggle="dropdown" role="button" aria-expanded="false">
+												<form action="memberExport" method="POST" id="memberExport">
+													<button class="btn btn-default btn-xs pull-right">
+														<i class="fa fa-download"></i> Export excel
+													</button>
+												</form>
+										</a></li>
+									</ul>
+									<ul class="nav navbar-right panel_toolbox">
+										<li><a><b>Total Records : <font color="red">${fn:length(listProduct)}</font></b></a></li>
+									</ul>
+									<div class="clearfix"></div>
+								</div>
+								<div class="x_content">
+									<div class="table-responsive">
+										<c:choose>
+											<c:when test="${empty listProduct}">
+												<br>
+												<br>
+												<br>
+												<br>
+												<h2 align="center" style="color: red;"
+													id="my-error-message-container">No Record Found</h2>
+											</c:when>
+											<c:otherwise>
+												<table id="viewMemberList"
+													class="table table-striped jambo_table bulk_action">
+													<thead>
+														<tr class="headings">
+															<th class="column-title">No</th>
+															<th class="column-title">Name</th>
+															<th class="column-title">Code</th>
+															<th class="column-title no-link last">Status</th>
+														</tr>
+													</thead>
+													<tbody>
+														<c:forEach var="listProductTemp" items="${listProduct}"
+															varStatus="status">
+															<tr>
+																<td>${status.index + 1}</td>
+																<td><a style="color: blue;" href="productUpdate/<c:out value='${listProductTemp.id}'/>">${listProductTemp.name}</a></td>
+																<td>${listProductTemp.code}</td>
+																<td>${listProductTemp.productStatus}</td>
+															</tr>
+														</c:forEach>
+													</tbody>
+												</table>
+											</c:otherwise>
+										</c:choose>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- /page content -->
+
+			<!-- footer content -->
+			<footer>
+				<div class="pull-right">
+					<a href="https://beebox.in/">Copyright � 2021 -
+						All Rights Reserved</a>
+				</div>
+				<div class="clearfix"></div>
+			</footer>
+			<!-- /footer content -->
+		</div>
+	</div>
+
+	<!-- jQuery -->
+	<script src="${pageContext.request.contextPath}/resources/vendors/jquery/dist/jquery.min.js"></script>
+	<!-- Bootstrap -->
+	<script
+		src="${pageContext.request.contextPath}/resources/vendors/bootstrap/dist/js/bootstrap.min.js"></script>
+	<!-- FastClick -->
+	<script src="${pageContext.request.contextPath}/resources/vendors/fastclick/lib/fastclick.js"></script>
+	<!-- NProgress -->
+	<script src="${pageContext.request.contextPath}/resources/vendors/nprogress/nprogress.js"></script>
+	<!-- iCheck -->
+	<script src="${pageContext.request.contextPath}/resources/vendors/iCheck/icheck.min.js"></script>
+	<!-- Datatables -->
+	<script type='text/javascript'
+		src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.5.0/js/bootstrap-datepicker.min.js"></script>
+	<!-- jQuery validate -->
+	<script type="text/javascript" charset="utf8"
+		src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.js"></script>
+	<!-- Custom Theme Scripts -->
+	<script src="${pageContext.request.contextPath}/resources/build/js/custom.min.js"></script>
+	<!-- jQuery -->
+	<script type="text/javascript">
+		$(document).ready(function() {
+			$('#viewMemberList').DataTable({
+				"bFilter" : false,
+				"bLengthChange" : false,
+				"bInfo" : false,
+			});
+		});
+		$(".classdate").datepicker({
+			calendarWeeks : true,
+			todayHighlight : true,
+			autoclose : true,
+			format : 'dd-mm-yyyy',
+		})
+		function GetSelectedInfoType(ddlSuggestion) {
+			$('#membershipNo').val("");
+			var selectedValue = membershipDetails.value;
+			if (selectedValue == "2") {
+				$('#membershipNo').val("AM");
+				$(".status").html("");
+			}
+		}
+	</script>
+</body>
+</html>

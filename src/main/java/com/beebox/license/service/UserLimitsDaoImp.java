@@ -1,0 +1,129 @@
+package com.beebox.license.service;
+
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataAccessException;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.ResultSetExtractor;
+import org.springframework.stereotype.Repository;
+
+import com.beebox.license.entity.UserLimits;
+
+@Repository
+public class UserLimitsDaoImp implements UserLimitsDao {
+
+    @Autowired
+    JdbcTemplate jdbcTemplate;
+
+    @Override
+    public UserLimits register(UserLimits userLimitReq) {
+        if (invalidKey(userLimitReq)) {
+            String sql = "SELECT id, essential_id, company_id, productcode, sellercode, userlimit, validdays, expirydate, activatefrom, status, ent_by, ent_date, mod_by, mod_date from license where essential_id='" + userLimitReq.getLicenseKey() + "'";
+            return jdbcTemplate.query(sql, new ResultSetExtractor<UserLimits>() {
+                @Override
+                public UserLimits extractData(ResultSet rs) throws SQLException, DataAccessException {
+                    UserLimits userLimit = new UserLimits();
+                    if (rs.next()) {
+                        if (keyExpired(rs.getString("expirydate"))) {
+                            userLimit = new UserLimits();
+                            userLimit.setCode(422);
+                            userLimit.setMessage("Licence Key Expired");
+                            return userLimit;
+                        }
+                        if (!licenseExceeded(rs.getString("essential_id"), rs.getInt("userlimit"))) {
+                            String sql = "INSERT INTO userlimits ( licensekey, motherbordid, harddriveid, networkid, machinename, macaddressid, status, ent_by, ent_date ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, NOW() );";
+                            int counter = jdbcTemplate.update(sql, new Object[] { rs.getString("essential_id"), userLimitReq.getMotherbordId(), userLimitReq.getHarddriveId(), userLimitReq.getNetworkId(), userLimitReq.getMachineName(), userLimitReq.getMacAddressId(), "Yes", "admin" });
+                            if (counter == 0) {
+                                userLimit = new UserLimits();
+                                userLimit.setCode(500);
+                                userLimit.setMessage("Please connect support team");
+                                return userLimit;
+                            }
+                            sql = "UPDATE license SET userlimit =?, status =?, mod_by =?, mod_date =? WHERE id =?";
+                            counter = jdbcTemplate.update(sql, new Object[] { rs.getInt("userlimit") - 1, "1", "admin", rs.getString("id") });
+                        } else {
+                            userLimit = new UserLimits();
+                            userLimit.setCode(422);
+                            userLimit.setMessage("Licence Exceeded");
+                            return userLimit;
+                        }
+                        userLimit.setCompanyId(rs.getString("company_id"));
+                        userLimit.setProductCode(rs.getString("productcode"));
+                        userLimit.setExpiryDate(rs.getString("expirydate"));
+                        userLimit.setCode(201);
+                        userLimit.setMessage("Licence Successfully Activated. !!");
+                        return userLimit;
+                    }
+                    return userLimit;
+                }
+            });
+        } else {
+            UserLimits userLimitResponse = new UserLimits();
+            userLimitResponse.setCode(400);
+            userLimitResponse.setMessage("Invalid Licence key");
+            return userLimitResponse;
+        }
+    }
+
+    @Override
+    public UserLimits login(UserLimits userLimitReq) {
+        String sql = "SELECT l.essential_id, ul.licensekey, l.company_id, l.productcode, l.sellercode, l.userlimit, l.validdays, l.expirydate, l.activatefrom FROM userlimits ul INNER JOIN license l ON ul.licensekey = l.essential_id where ul.motherbordid='" + userLimitReq.getMotherbordId() + "' or ul.harddriveid ='" + userLimitReq.getHarddriveId() + "' or ul.networkid ='" + userLimitReq.getNetworkId() + "' or machinename ='" + userLimitReq.getMachineName() + "' or ul.macaddressid='" + userLimitReq.getMacAddressId() + "'";
+        return jdbcTemplate.query(sql, new ResultSetExtractor<UserLimits>() {
+            @Override
+            public UserLimits extractData(ResultSet rs) throws SQLException, DataAccessException {
+                UserLimits userLimitResponse = new UserLimits();
+                if (rs.next()) {
+                    if (keyExpired(rs.getString("l.expirydate"))) {
+                        userLimitResponse = new UserLimits();
+                        userLimitResponse.setCode(422);
+                        userLimitResponse.setMessage("Licence Key Expired");
+                        return userLimitResponse;
+                    }
+                    if (licenseExceeded(rs.getString("ul.licensekey"), rs.getInt("l.userlimit"))) {
+                        userLimitResponse = new UserLimits();
+                        userLimitResponse.setCode(422);
+                        userLimitResponse.setMessage("Licence Exceeded");
+                        return userLimitResponse;
+                    }
+                    userLimitResponse.setCompanyId(rs.getString("company_id"));
+                    userLimitResponse.setProductCode(rs.getString("productcode"));
+                    userLimitResponse.setExpiryDate(rs.getString("expirydate"));
+                    userLimitResponse.setCode(200);
+                    userLimitResponse.setMessage("Licence Successfully Activated. !!");
+                    return userLimitResponse;
+                }
+                return userLimitResponse;
+            }
+        });
+    }
+
+    private boolean invalidKey(UserLimits userLimits) {
+        String sql = "select essential_id from license where essential_id='" + userLimits.getLicenseKey() + "'";
+        String key = (String) jdbcTemplate.queryForObject(sql, String.class);
+        return key.equalsIgnoreCase(userLimits.getLicenseKey());
+    }
+
+    private boolean licenseExceeded(String key, int count) {
+        int lcount = jdbcTemplate.queryForObject("select count(*) from license where essential_id='" + key + "'", Integer.class);
+        return count < lcount;
+    }
+
+    private boolean keyExpired(String expiryDate) {
+        SimpleDateFormat sdfo = new SimpleDateFormat("dd-MM-yyyy");
+        try {
+            Date expirydate = sdfo.parse(expiryDate);
+            Date date = new Date();
+            Date todates = sdfo.parse(sdfo.format(date));
+            return expirydate.compareTo(todates) == -1;
+        } catch (ParseException e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+
+}
