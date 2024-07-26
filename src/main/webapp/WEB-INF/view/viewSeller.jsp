@@ -176,7 +176,7 @@
 										
 											<div class="col-md-2 col-sm-2 col-xs-12 form-group">
 												<a class="title" href="#">Seller Name</a> <input type="text"
-													class="form-control" placeholder="Enter Seller Name"
+													class="form-control"
 													name="sellerName" id="sellerName" maxlength="60" />
 											</div>
 
@@ -194,7 +194,7 @@
 												<label class="control-label col-md-3 col-sm-3 col-xs-12">
 												</label>
 												<div class="col-md-9 col-sm-9 col-xs-12">
-													<span id="my-error-message-container"
+													<span id="my-error-message-container1"
 														style="display: none; color: red;"></span>
 												</div>
 											</div>
@@ -247,6 +247,7 @@
 															<th class="column-title">Name</th>
 															<th class="column-title">Code</th>
 															<th class="column-title no-link last">Status</th>
+															<th class="column-title">Sold License</th>
 														</tr>
 													</thead>
 													<tbody>

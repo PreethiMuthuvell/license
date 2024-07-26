@@ -174,36 +174,36 @@
 									<div class="x_content">
 										<br />
 										<div class="form-horizontal form-label-left input_mask">
-											
+
 											<div class="col-md-2 col-sm-2 col-xs-12 form-group">
 												<a class="title" href="#">Company Name</a> <input
 													type="text" class="form-control"
-													placeholder="Enter Company Name" name="name"
+													 name="name"
 													id="name" maxlength="60" />
 											</div>
 											<div class="col-md-2 col-sm-2 col-xs-12 form-group">
 												<a class="title" href="#">Customer Name</a> <input type="text"
-													class="form-control" placeholder="Enter Customer Name"
+													class="form-control"
 													name="customerName" id="customerName" maxlength="60" />
 											</div>
 											<div class="col-md-2 col-sm-2 col-xs-12 form-group">
 												<a class="title" href="#">Customer Mobile</a> <input
 													type="text" class="form-control"
-													placeholder="Enter Customer Mobile" name="customerMobileNo"
+													 name="customerMobileNo"
 													id="customerMobileNo" maxlength="60" />
-											</div>											
-											<div class="form-group">
-												<label class="control-label col-md-3 col-sm-3 col-xs-12">
-												</label>
-												<div class="col-md-9 col-sm-9 col-xs-12">
-													<span id="my-error-message-container"
-														style="display: none; color: red;"></span>
-												</div>
 											</div>
+<%--											<div class="form-group">--%>
+<%--												<label class="control-label col-md-3 col-sm-3 col-xs-12">--%>
+<%--												</label>--%>
+<%--												<div class="col-md-9 col-sm-9 col-xs-12">--%>
+<%--													<span id="my-error-message-container1"--%>
+<%--														style="display: none; color: red;"></span>--%>
+<%--												</div>--%>
+<%--											</div>--%>
 
-											<div class="ln_solid"></div>
+<%--											<div class="ln_solid"></div>--%>
 											<div class="form-group">
-												<div class="col-md-9 col-sm-9 col-xs-12 col-md-offset-3">
+												<br>
 													<a type="reset"
 														href="${pageContext.request.contextPath}/viewCompany"
 														onclick="window.location.reload();"

@@ -159,7 +159,8 @@
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control"
 															name="name" maxlength="60" id="name"
-															placeholder="Name">
+															>
+														<span id="nameError" class="error"></span>
 													</div>
 												</div>
 												<div class="form-group">
@@ -168,7 +169,8 @@
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control"
 															name="code" maxlength="60" id="code"
-															placeholder="code">
+															>
+														<span id="codeError" class="error"></span>
 													</div>
 												</div>
 												<div class="form-group">
@@ -178,25 +180,27 @@
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control"
 															name="mobile" id="mobile"
-															placeholder="Mobile">
+															>
+														<span id="mobileError" class="error"></span>
 													</div>
 												</div>
-												
+
 												<div class="form-group">
-													<label class="control-label col-md-3 col-sm-3 col-xs-12">Alternative Np
+													<label class="control-label col-md-3 col-sm-3 col-xs-12">Alternative No
 													</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control" name="mobile1"
-															id="mobile1" maxlength="10" placeholder="Alternative No">
+															id="mobile1" maxlength="10" >
+
 													</div>
 												</div>
-										
+
 												<div class="form-group">
 													<label class="control-label col-md-3 col-sm-3 col-xs-12">Email
 														Id </label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control" maxlength="60"
-															name="emailId" id="emailId" placeholder="Email Id">
+															name="emailId" id="emailId" >
 													</div>
 												</div>
 
@@ -206,24 +210,25 @@
 													</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<textarea class="form-control" name="address" rows="3"
-															maxlength="300" id="address" placeholder="Address"></textarea>
+															maxlength="300" id="address" ></textarea>
+														<span id="addressError" class="error"></span>
 													</div>
 												</div>
 
-												
-												
-												
+
+
+
 											</div>
 										</div>
 										<div class="col-md-6 col-xs-12">
 
-											<div class="form-horizontal form-label-left">		
+											<div class="form-horizontal form-label-left">
 												<div class="form-group">
 													<label class="control-label col-md-3 col-sm-3 col-xs-12">City
 														 </label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control" name="city"
-															maxlength="20" id="city" placeholder="city">
+															maxlength="20" id="city" >
 													</div>
 												</div>
 												<div class="form-group">
@@ -232,54 +237,54 @@
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control" maxlength="60"
 															name="pincode" id="pincode"
-															placeholder="Pin code">
+															>
 													</div>
 												</div>
 												<div class="form-group">
-													<label class="control-label col-md-3 col-sm-3 col-xs-12">state
+													<label class="control-label col-md-3 col-sm-3 col-xs-12">State
 														Name </label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control" maxlength="60"
 															name="state" id="state"
-															placeholder="State">
+															>
 													</div>
 												</div>
 												<div class="form-group">
-													<label class="control-label col-md-3 col-sm-3 col-xs-12">Pan No
+													<label class="control-label col-md-3 col-sm-3 col-xs-12">PAN
 														</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control" maxlength="60"
 															name="panno" id="panno"
-															placeholder="Pan No">
+															>
 													</div>
 												</div>
 												<div class="form-group">
-													<label class="control-label col-md-3 col-sm-3 col-xs-12">Gstin
+													<label class="control-label col-md-3 col-sm-3 col-xs-12">GSTIN
 													</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control" maxlength="60"
 															name="gstin" id="gstin"
-															placeholder="gstin">
+															>
 													</div>
 												</div>
-												
+
 												<div class="form-group">
 													<label class="control-label col-md-3 col-sm-3 col-xs-12">
-														UserName </label>
+														User Name </label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control" maxlength="60"
 															name="userName" id="userName"
-															placeholder="userName">
+															>
 													</div>
 												</div>
 
                                                 <div class="form-group">
 													<label class="control-label col-md-3 col-sm-3 col-xs-12">
-														UserContact </label>
+														User Contact </label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control" maxlength="60"
 															name="userContact" id="userContact"
-															placeholder="User Contact">
+															>
 													</div>
 												</div>
 
@@ -382,159 +387,255 @@
 	<script type='text/javascript'
 		src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.5.0/js/bootstrap-datepicker.min.js"></script>
 	<script src="${contextPath}/resources/build/js/custom.min.js"></script>
-	<script type="text/javascript">
-		function GetSelectedPayMode(ddlSuggestion) {
-			var selectedValue = modeofPayment.value;
-			if (selectedValue == "Cheque") {
-				document.getElementById("chequeDiv").style.display = "block";
-			} else {
-				document.getElementById("chequeDiv").style.display = "none";
-			}
+<%--	<script type="text/javascript">--%>
+<%--		function GetSelectedPayMode(ddlSuggestion) {--%>
+<%--			var selectedValue = modeofPayment.value;--%>
+<%--			if (selectedValue == "Cheque") {--%>
+<%--				document.getElementById("chequeDiv").style.display = "block";--%>
+<%--			} else {--%>
+<%--				document.getElementById("chequeDiv").style.display = "none";--%>
+<%--			}--%>
 
-			if (selectedValue == "CreditCard") {
-				document.getElementById("creditCardDiv").style.display = "block";
-			} else {
-				document.getElementById("creditCardDiv").style.display = "none";
-			}
+<%--			if (selectedValue == "CreditCard") {--%>
+<%--				document.getElementById("creditCardDiv").style.display = "block";--%>
+<%--			} else {--%>
+<%--				document.getElementById("creditCardDiv").style.display = "none";--%>
+<%--			}--%>
 
-			if (selectedValue == "DD") {
-				document.getElementById("ddDiv").style.display = "block";
-			} else {
-				document.getElementById("ddDiv").style.display = "none";
-			}
+<%--			if (selectedValue == "DD") {--%>
+<%--				document.getElementById("ddDiv").style.display = "block";--%>
+<%--			} else {--%>
+<%--				document.getElementById("ddDiv").style.display = "none";--%>
+<%--			}--%>
 
-			if (selectedValue == "NEFT") {
-				document.getElementById("neftDiv").style.display = "";
-			} else {
-				document.getElementById("neftDiv").style.display = "none";
-			}
-		}
-		$(".classdate").datepicker({
-			calendarWeeks : true,
-			todayHighlight : true,
-			autoclose : true,
-			format : 'dd-mm-yyyy',
-		})
-		$(window)
-				.load(
-						function() {
-							$("input[name='register']")
-									.click(
-											function() {
-												$('#registerHide')
-														.css(
-																'display',
-																($(this).val() === 'register') ? 'block'
-																		: 'none');
-												$('#registerShow')
-														.css(
-																'display',
-																($(this).val() === 'register') ? 'block'
-																		: 'none');
+<%--			if (selectedValue == "NEFT") {--%>
+<%--				document.getElementById("neftDiv").style.display = "";--%>
+<%--			} else {--%>
+<%--				document.getElementById("neftDiv").style.display = "none";--%>
+<%--			}--%>
+<%--		}--%>
+<%--		$(".classdate").datepicker({--%>
+<%--			calendarWeeks : true,--%>
+<%--			todayHighlight : true,--%>
+<%--			autoclose : true,--%>
+<%--			format : 'dd-mm-yyyy',--%>
+<%--		})--%>
+<%--		$(window)--%>
+<%--				.load(--%>
+<%--						function() {--%>
+<%--							$("input[name='register']")--%>
+<%--									.click(--%>
+<%--											function() {--%>
+<%--												$('#registerHide')--%>
+<%--														.css(--%>
+<%--																'display',--%>
+<%--																($(this).val() === 'register') ? 'block'--%>
+<%--																		: 'none');--%>
+<%--												$('#registerShow')--%>
+<%--														.css(--%>
+<%--																'display',--%>
+<%--																($(this).val() === 'register') ? 'block'--%>
+<%--																		: 'none');--%>
 
-											});
-						});
-		$(document)
-				.ready(
-						function() {
-							$("#createApplication")
-									.validate(
-											{
-												rules : {
-													memberName : "required",
-													applicationNo : "required",
-													applicationDate : "required",
-													emailId : "required",
-													applicationFees : "required",
-													applicantNo : "required",
-													applicantNo : {
-														required : true,
-														minlength : 10,
-														maxlength : 10,
-														number : true
-													},
-													modeofPayment : "required",
-													total : "required",
-													chequeNo : "required",
-													chequeDate : "required",
-													chequeBankname : "required",
-													chequeBranchname : "required",
-													ddNo : "required",
-													ddDate : "required",
-													ddBankname : "required",
-													neftDate : "required",
-													neftTransNo : "required",
-													ccDate : "required",
-													ccTransNo : "required"
-												},
-												messages : {
-													memberName : "Please enter your member Name",
-													applicationNo : "Please enter your Application No",
-													applicationDate : "Please enter your Application Date",
-													emailId : "Please enter your email Id",
-													applicationFees : "Please enter your Fee",
-													applicantNo : "Please enter your mobile number",
-													applicantNo : {
-														required : "Please enter a mobile number",
-														minlength : "Please enter valid mobile number",
-														maxlength : "Please enter maximum 10 number",
-														number : "Enter number only"
-													},
-													modeofPayment : "Please Select your Payment Mode",
-													total : "Please enter your total",
-													chequeDate : "Please select your  Cheque Date",
-													chequeBankname : "Please enter your  Bank Name",
-													chequeBranchname : "Please enter your  Branch Name",
-													ddNo : "Please enter your  ddNo",
-													ddDate : "Please select your  ddDate",
-													ddBankname : "Please enter your  ddBankname",
-													neftDate : "Please select your  neftDate",
-													neftTransNo : "Please enter your  neftTransNo",
-													ccDate : "Please select your  ccDate",
-													ccTransNo : "Please enter your  ccTransNo",
-													amount : "Please enter your  amount",
-													modeofPayment : "Please select your amount",
-													total : "Please enter your total amount"
-												},
-												errorElement : "em",
-												errorPlacement : function(
-														error, element) {
-													// Add the `help-block` class to the error element
-													error
-															.addClass("help-block");
+<%--											});--%>
+<%--						});--%>
+<%--		$(document)--%>
+<%--				.ready(--%>
+<%--						function() {--%>
+<%--							$("#createApplication")--%>
+<%--									.validate(--%>
+<%--											{--%>
+<%--												rules : {--%>
+<%--													memberName : "required",--%>
+<%--													applicationNo : "required",--%>
+<%--													applicationDate : "required",--%>
+<%--													emailId : "required",--%>
+<%--													applicationFees : "required",--%>
+<%--													applicantNo : "required",--%>
+<%--													applicantNo : {--%>
+<%--														required : true,--%>
+<%--														minlength : 10,--%>
+<%--														maxlength : 10,--%>
+<%--														number : true--%>
+<%--													},--%>
+<%--													modeofPayment : "required",--%>
+<%--													total : "required",--%>
+<%--													chequeNo : "required",--%>
+<%--													chequeDate : "required",--%>
+<%--													chequeBankname : "required",--%>
+<%--													chequeBranchname : "required",--%>
+<%--													ddNo : "required",--%>
+<%--													ddDate : "required",--%>
+<%--													ddBankname : "required",--%>
+<%--													neftDate : "required",--%>
+<%--													neftTransNo : "required",--%>
+<%--													ccDate : "required",--%>
+<%--													ccTransNo : "required"--%>
+<%--												},--%>
+<%--												messages : {--%>
+<%--													memberName : "Please enter your member Name",--%>
+<%--													applicationNo : "Please enter your Application No",--%>
+<%--													applicationDate : "Please enter your Application Date",--%>
+<%--													emailId : "Please enter your email Id",--%>
+<%--													applicationFees : "Please enter your Fee",--%>
+<%--													applicantNo : "Please enter your mobile number",--%>
+<%--													applicantNo : {--%>
+<%--														required : "Please enter a mobile number",--%>
+<%--														minlength : "Please enter valid mobile number",--%>
+<%--														maxlength : "Please enter maximum 10 number",--%>
+<%--														number : "Enter number only"--%>
+<%--													},--%>
+<%--													modeofPayment : "Please Select your Payment Mode",--%>
+<%--													total : "Please enter your total",--%>
+<%--													chequeDate : "Please select your  Cheque Date",--%>
+<%--													chequeBankname : "Please enter your  Bank Name",--%>
+<%--													chequeBranchname : "Please enter your  Branch Name",--%>
+<%--													ddNo : "Please enter your  ddNo",--%>
+<%--													ddDate : "Please select your  ddDate",--%>
+<%--													ddBankname : "Please enter your  ddBankname",--%>
+<%--													neftDate : "Please select your  neftDate",--%>
+<%--													neftTransNo : "Please enter your  neftTransNo",--%>
+<%--													ccDate : "Please select your  ccDate",--%>
+<%--													ccTransNo : "Please enter your  ccTransNo",--%>
+<%--													amount : "Please enter your  amount",--%>
+<%--													modeofPayment : "Please select your amount",--%>
+<%--													total : "Please enter your total amount"--%>
+<%--												},--%>
+<%--												errorElement : "em",--%>
+<%--												errorPlacement : function(--%>
+<%--														error, element) {--%>
+<%--													// Add the `help-block` class to the error element--%>
+<%--													error--%>
+<%--															.addClass("help-block");--%>
 
-													if (element.prop("type") === "checkbox") {
-														error
-																.insertAfter(element
-																		.parent("label"));
-													} else {
-														error
-																.insertAfter(element);
-													}
-												},
-												highlight : function(element,
-														errorClass, validClass) {
-													$(element)
-															.parents(
-																	".col-sm-9")
-															.addClass(
-																	"has-error")
-															.removeClass(
-																	"has-success");
-												},
-												unhighlight : function(element,
-														errorClass, validClass) {
-													$(element)
-															.parents(
-																	".col-sm-9")
-															.addClass(
-																	"has-success")
-															.removeClass(
-																	"has-error");
-												}
-											});
-						});
+<%--													if (element.prop("type") === "checkbox") {--%>
+<%--														error--%>
+<%--																.insertAfter(element--%>
+<%--																		.parent("label"));--%>
+<%--													} else {--%>
+<%--														error--%>
+<%--																.insertAfter(element);--%>
+<%--													}--%>
+<%--												},--%>
+<%--												highlight : function(element,--%>
+<%--														errorClass, validClass) {--%>
+<%--													$(element)--%>
+<%--															.parents(--%>
+<%--																	".col-sm-9")--%>
+<%--															.addClass(--%>
+<%--																	"has-error")--%>
+<%--															.removeClass(--%>
+<%--																	"has-success");--%>
+<%--												},--%>
+<%--												unhighlight : function(element,--%>
+<%--														errorClass, validClass) {--%>
+<%--													$(element)--%>
+<%--															.parents(--%>
+<%--																	".col-sm-9")--%>
+<%--															.addClass(--%>
+<%--																	"has-success")--%>
+<%--															.removeClass(--%>
+<%--																	"has-error");--%>
+<%--												}--%>
+<%--											});--%>
+<%--						});--%>
+<%--	</script>--%>
+<%--	<script>--%>
+<%--		document.getElementById('addCompany').addEventListener('submit', function(event) {--%>
+<%--			event.preventDefault();--%>
+<%--			document.getElementById('nameError').textContent = '';--%>
+<%--			var name = document.getElementById('name').value.trim();--%>
+<%--			var code = document.getElementById('code').value.trim();--%>
+<%--			var mobile = document.getElementById('mobile').value.trim();--%>
+<%--			var address = document.getElementById('address').value.trim();--%>
+<%--			var isValid = true;--%>
+<%--			if (name === '') {--%>
+<%--				document.getElementById('nameError').textContent = 'Name is required';--%>
+<%--				isValid = false;--%>
+<%--			}--%>
+<%--			if (code === '') {--%>
+<%--				document.getElementById('codeError').textContent = 'Code is required';--%>
+<%--				isValid = false;--%>
+<%--			}--%>
+<%--			if (mobile === '') {--%>
+<%--				document.getElementById('mobileError').textContent = 'Mobile is required';--%>
+<%--				isValid = false;--%>
+<%--			}--%>
+<%--			if (address === '') {--%>
+<%--				document.getElementById('addressError').textContent = 'Address is required';--%>
+<%--				isValid = false;--%>
+<%--			}--%>
+
+<%--		});--%>
+<%--	</script>--%>
+	<script>
+		$(document).ready(function() {
+			$("#addCompany").validate({
+				rules: {
+					name: {
+						required: true,
+						maxlength: 60
+					},
+					code: {
+						required: true,
+						maxlength: 60
+					},
+					mobile: {
+						required: true,
+						number: true,
+						minlength: 10,
+						maxlength: 10
+					},
+					address: {
+						required: true,
+						maxlength: 300
+					},
+					emailId: {
+						email: true,
+						maxlength: 60
+					}
+				},
+				messages: {
+					name: {
+						required: "Please enter the company name",
+						maxlength: "Name can be a maximum of 60 characters"
+					},
+					code: {
+						required: "Please enter the company code",
+						maxlength: "Code can be a maximum of 60 characters"
+					},
+					mobile: {
+						required: "Please enter the mobile number",
+						number: "Please enter a valid mobile number",
+						minlength: "Mobile number should be 10 digits",
+						maxlength: "Mobile number should be 10 digits"
+					},
+					address: {
+						required: "Please enter the address",
+						maxlength: "Address can be a maximum of 300 characters"
+					},
+					emailId: {
+						email: "Please enter a valid email address",
+						maxlength: "Email can be a maximum of 60 characters"
+					}
+				},
+				errorPlacement: function(error, element) {
+					var errorMsg = element.attr('id') + "Error";
+					error.appendTo("#" + errorMsg);
+				}
+			});
+		});
 	</script>
+
+	<style>
+	.required {
+		color: red;
+	}
+	.error {
+		color: red;
+		display: block;
+	}
+</style>
 
 </body>
 </html>

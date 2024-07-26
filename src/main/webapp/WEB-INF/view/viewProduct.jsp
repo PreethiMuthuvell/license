@@ -176,8 +176,9 @@
 										
 											<div class="col-md-2 col-sm-2 col-xs-12 form-group">
 												<a class="title" href="#">Product Name</a> <input type="text"
-													class="form-control" placeholder="Enter Product Name"
+													class="form-control"
 													name="productName" id="productName" maxlength="60" />
+
 											</div>
 
 											<div class="col-md-2 col-sm-2 col-xs-12 form-group">
@@ -244,9 +245,10 @@
 													<thead>
 														<tr class="headings">
 															<th class="column-title">No</th>
-															<th class="column-title">Name</th>
+															<th class="column-title">Product Name</th>
 															<th class="column-title">Code</th>
 															<th class="column-title no-link last">Status</th>
+															<th class="column-title">License Sold</th>
 														</tr>
 													</thead>
 													<tbody>

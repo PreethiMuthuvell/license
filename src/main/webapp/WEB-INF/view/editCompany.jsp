@@ -156,7 +156,8 @@
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control"
 															name="name" maxlength="60" id="name"  value="${company.name}"
-															placeholder="Name">
+															>
+														<span id="nameError" class="error"></span>
 													</div>
 												</div>
 												<div class="form-group">
@@ -165,7 +166,8 @@
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control"
 															name="code" maxlength="60" id="code"  value="${company.code}"
-															placeholder="code">
+															>
+														<span id="codeError" class="error"></span>
 													</div>
 												</div>
 												<div class="form-group">
@@ -175,16 +177,17 @@
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control"
 															name="mobile" id="mobile" value="${company.mobile}"
-															placeholder="Mobile">
+															>
+														<span id="mobileError" class="error"></span>
 													</div>
 												</div>
 												
 												<div class="form-group">
-													<label class="control-label col-md-3 col-sm-3 col-xs-12">Alternative Np
+													<label class="control-label col-md-3 col-sm-3 col-xs-12">Alternative No
 													</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control" name="mobile1" value="${company.mobile1}"
-															id="mobile1" maxlength="10" placeholder="Alternative No">
+															id="mobile1" maxlength="10" >
 													</div>
 												</div>
 										
@@ -193,7 +196,8 @@
 														Id </label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control" maxlength="60" value="${company.emailId}"
-															name="emailId" id="emailId" placeholder="Email Id">
+															name="emailId" id="emailId" >
+
 													</div>
 												</div>
 
@@ -203,7 +207,8 @@
 													</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<textarea class="form-control" name="address" rows="3"
-															maxlength="300" id="address" placeholder="Address">${company.address}</textarea>
+															maxlength="300" id="address">${company.address}</textarea>
+														<span id="addressError" class="error"></span>
 													</div>
 												</div>
 
@@ -221,7 +226,7 @@
 														 </label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control" name="city" value="${company.city}"
-															maxlength="20" id="city" placeholder="city">
+															maxlength="20" id="city" >
 													</div>
 												</div>
 												<div class="form-group">
@@ -230,11 +235,11 @@
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control" maxlength="60"
 															name="pincode" id="pincode" value="${company.pincode}"
-															placeholder="Pin code">
+															>
 													</div>
 												</div>
 												<div class="form-group">
-													<label class="control-label col-md-3 col-sm-3 col-xs-12">State
+													<label class="control-label col-md-3 col-sm-3 col-xs-12">State Name
 														 </label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control" maxlength="60"
@@ -243,40 +248,40 @@
 													</div>
 												</div>
 												<div class="form-group">
-													<label class="control-label col-md-3 col-sm-3 col-xs-12">Pan No
+													<label class="control-label col-md-3 col-sm-3 col-xs-12">PAN
 														</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control" maxlength="60"
 															name="panno" id="panno" value="${company.panno}"
-															placeholder="Pan No">
+															>
 													</div>
 												</div>
 												<div class="form-group">
-													<label class="control-label col-md-3 col-sm-3 col-xs-12">Gstin
+													<label class="control-label col-md-3 col-sm-3 col-xs-12">GSTIN
 													</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control" maxlength="60"
 															name="gstin" id="gstin" value="${company.gstin}"
-															placeholder="gstin">
+															>
 													</div>
 												</div>
 												<div class="form-group">
 													<label class="control-label col-md-3 col-sm-3 col-xs-12">
-														UserName </label>
+														User Name </label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control" maxlength="60"
 															name="userName" id="userName"  value="${company.userName}"
-															placeholder="userName">
+															>
 													</div>
 												</div>
 
                                                 <div class="form-group">
 													<label class="control-label col-md-3 col-sm-3 col-xs-12">
-														UserContact </label>
+														User Contact </label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control" maxlength="60"
 															name="userContact" id="userContact" value="${company.userContact}"
-															placeholder="User Contact">
+															>
 													</div>
 												</div>
 												<input type="hidden" name="id" maxlength="60" id="id" value="${company.id}">
@@ -380,163 +385,230 @@
 	<script type='text/javascript'
 		src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.5.0/js/bootstrap-datepicker.min.js"></script>
 	<script src="${contextPath}/resources/build/js/custom.min.js"></script>
-	<script type="text/javascript">
-		$(".classdate").datepicker({
-			calendarWeeks : true,
-			todayHighlight : true,
-			autoclose : true,
-			format : 'dd-mm-yyyy',
-		})
-		$(document)
-				.ready(
-						function() {
-							$("#updateMember")
-									.validate(
-											{
-												rules : {
+<%--	<script type="text/javascript">--%>
+<%--		$(".classdate").datepicker({--%>
+<%--			calendarWeeks : true,--%>
+<%--			todayHighlight : true,--%>
+<%--			autoclose : true,--%>
+<%--			format : 'dd-mm-yyyy',--%>
+<%--		})--%>
+<%--		$(document)--%>
+<%--				.ready(--%>
+<%--						function() {--%>
+<%--							$("#updateMember")--%>
+<%--									.validate(--%>
+<%--											{--%>
+<%--												rules : {--%>
 
-													membershipNo : "required",
-													dateofbirth : "required",
-													memberName : "required",
-													category : "required",
-													memberType : "required",
-													address : "required",
-													dateofenroll : "required",
-													verify : "required",
-													nationality : "required",
-													validupto : "required",
-													contactNo : "required",
-													contactNo : {
-														required : true,
-														minlength : 10,
-														maxlength : 10,
-														number : true
-													},
-												},
-												messages : {
-													membershipNo : "Please enter your membership id",
-													dateofbirth : "Please enter your date of birth",
-													memberName : "Please enter your member name ",
-													category : "Please select your category",
-													memberType : "Please select your member type",
-													address : "Please enter your address",
-													dateofenroll : "Please enter your date of enroll",
-													verify : "Please enter your verify",
-													nationality : "Please enter your nationality",
-													validupto : "Please enter your validupto",
-													contactNo : "Please enter your mobile number",
-													contactNo : {
-														required : "Please enter a mobile number",
-														minlength : "Please enter valid mobile number",
-														maxlength : "Please enter maximum 10 number",
-														number : "Enter number only"
-													}
+<%--													membershipNo : "required",--%>
+<%--													dateofbirth : "required",--%>
+<%--													memberName : "required",--%>
+<%--													category : "required",--%>
+<%--													memberType : "required",--%>
+<%--													address : "required",--%>
+<%--													dateofenroll : "required",--%>
+<%--													verify : "required",--%>
+<%--													nationality : "required",--%>
+<%--													validupto : "required",--%>
+<%--													contactNo : "required",--%>
+<%--													contactNo : {--%>
+<%--														required : true,--%>
+<%--														minlength : 10,--%>
+<%--														maxlength : 10,--%>
+<%--														number : true--%>
+<%--													},--%>
+<%--												},--%>
+<%--												messages : {--%>
+<%--													membershipNo : "Please enter your membership id",--%>
+<%--													dateofbirth : "Please enter your date of birth",--%>
+<%--													memberName : "Please enter your member name ",--%>
+<%--													category : "Please select your category",--%>
+<%--													memberType : "Please select your member type",--%>
+<%--													address : "Please enter your address",--%>
+<%--													dateofenroll : "Please enter your date of enroll",--%>
+<%--													verify : "Please enter your verify",--%>
+<%--													nationality : "Please enter your nationality",--%>
+<%--													validupto : "Please enter your validupto",--%>
+<%--													contactNo : "Please enter your mobile number",--%>
+<%--													contactNo : {--%>
+<%--														required : "Please enter a mobile number",--%>
+<%--														minlength : "Please enter valid mobile number",--%>
+<%--														maxlength : "Please enter maximum 10 number",--%>
+<%--														number : "Enter number only"--%>
+<%--													}--%>
 
-												},
-												errorElement : "em",
-												errorPlacement : function(
-														error, element) {
-													// Add the `help-block` class to the error element
-													error
-															.addClass("help-block");
+<%--												},--%>
+<%--												errorElement : "em",--%>
+<%--												errorPlacement : function(--%>
+<%--														error, element) {--%>
+<%--													// Add the `help-block` class to the error element--%>
+<%--													error--%>
+<%--															.addClass("help-block");--%>
 
-													if (element.prop("type") === "checkbox") {
-														error
-																.insertAfter(element
-																		.parent("label"));
-													} else {
-														error
-																.insertAfter(element);
-													}
-												},
-												highlight : function(element,
-														errorClass, validClass) {
-													$(element)
-															.parents(
-																	".col-sm-9")
-															.addClass(
-																	"has-error")
-															.removeClass(
-																	"has-success");
-												},
-												unhighlight : function(element,
-														errorClass, validClass) {
-													$(element)
-															.parents(
-																	".col-sm-9")
-															.addClass(
-																	"has-success")
-															.removeClass(
-																	"has-error");
-												}
-											});
-						});
-		$(document)
-				.ready(
-						function() {
-							var selectedValue = memberType.value;
-							if (selectedValue == "Yearly Member") {
-								document.getElementById("associateMemberDiv").style.display = "block";
-							} else {
-								document.getElementById("associateMemberDiv").style.display = "none";
-							}
-							var selectedValue = memberInfoType.value;
+<%--													if (element.prop("type") === "checkbox") {--%>
+<%--														error--%>
+<%--																.insertAfter(element--%>
+<%--																		.parent("label"));--%>
+<%--													} else {--%>
+<%--														error--%>
+<%--																.insertAfter(element);--%>
+<%--													}--%>
+<%--												},--%>
+<%--												highlight : function(element,--%>
+<%--														errorClass, validClass) {--%>
+<%--													$(element)--%>
+<%--															.parents(--%>
+<%--																	".col-sm-9")--%>
+<%--															.addClass(--%>
+<%--																	"has-error")--%>
+<%--															.removeClass(--%>
+<%--																	"has-success");--%>
+<%--												},--%>
+<%--												unhighlight : function(element,--%>
+<%--														errorClass, validClass) {--%>
+<%--													$(element)--%>
+<%--															.parents(--%>
+<%--																	".col-sm-9")--%>
+<%--															.addClass(--%>
+<%--																	"has-success")--%>
+<%--															.removeClass(--%>
+<%--																	"has-error");--%>
+<%--												}--%>
+<%--											});--%>
+<%--						});--%>
+<%--		$(document)--%>
+<%--				.ready(--%>
+<%--						function() {--%>
+<%--							var selectedValue = memberType.value;--%>
+<%--							if (selectedValue == "Yearly Member") {--%>
+<%--								document.getElementById("associateMemberDiv").style.display = "block";--%>
+<%--							} else {--%>
+<%--								document.getElementById("associateMemberDiv").style.display = "none";--%>
+<%--							}--%>
+<%--							var selectedValue = memberInfoType.value;--%>
 
-							if (selectedValue == "Permanent Member") {
-								document.getElementById("permanantMemberDiv").style.display = "block";
-								document.getElementById("memberTypeDiv").style.display = "block";
-							} else {
-								document.getElementById("permanantMemberDiv").style.display = "none";
-								document.getElementById("memberTypeDiv").style.display = "none";
-							}
+<%--							if (selectedValue == "Permanent Member") {--%>
+<%--								document.getElementById("permanantMemberDiv").style.display = "block";--%>
+<%--								document.getElementById("memberTypeDiv").style.display = "block";--%>
+<%--							} else {--%>
+<%--								document.getElementById("permanantMemberDiv").style.display = "none";--%>
+<%--								document.getElementById("memberTypeDiv").style.display = "none";--%>
+<%--							}--%>
 
-							var selectedValueotherUnionMember = otherUnionMember.value;
-							if (selectedValueotherUnionMember == "Yes") {
-								document.getElementById("otherUnionMemberDiv").style.display = "block";
-							} else {
-								document.getElementById("otherUnionMemberDiv").style.display = "none";
-							}
-						});
-		function GetSelectedMemberType(ddlSuggestion) {
-			var selectedValue = memberType.value;
-			if (selectedValue == "Yearly Member") {
-				document.getElementById("associateMemberDiv").style.display = "block";
-			} else {
-				document.getElementById("associateMemberDiv").style.display = "none";
-			}
-		}
+<%--							var selectedValueotherUnionMember = otherUnionMember.value;--%>
+<%--							if (selectedValueotherUnionMember == "Yes") {--%>
+<%--								document.getElementById("otherUnionMemberDiv").style.display = "block";--%>
+<%--							} else {--%>
+<%--								document.getElementById("otherUnionMemberDiv").style.display = "none";--%>
+<%--							}--%>
+<%--						});--%>
+<%--		function GetSelectedMemberType(ddlSuggestion) {--%>
+<%--			var selectedValue = memberType.value;--%>
+<%--			if (selectedValue == "Yearly Member") {--%>
+<%--				document.getElementById("associateMemberDiv").style.display = "block";--%>
+<%--			} else {--%>
+<%--				document.getElementById("associateMemberDiv").style.display = "none";--%>
+<%--			}--%>
+<%--		}--%>
 
-		function GetSelectedInfoType(ddlSuggestion) {
-			$('#membershipNo').val("");
-			$("#memberType").prop("selectedIndex", 0);
-			$('#memberType').prop('disabled', false);
-			var selectedValue = memberInfoType.value;
-			if (selectedValue == "Permanent Member") {
-				document.getElementById("permanantMemberDiv").style.display = "block";
-				//document.getElementById("permanantFundDiv").style.display = "block";
-			} else {
-				document.getElementById("permanantMemberDiv").style.display = "none";
-				//document.getElementById("permanantFundDiv").style.display = "none";
-			}
-			if (selectedValue == "Associate Member") {
-				$('#membershipNo').val("AM");
-				$("#memberType").prop("selectedIndex", 2);
-				$('#memberType').prop('disabled', true);
-				$(".status").html("");
-				document.getElementById("associateMemberDiv").style.display = "block";
-			} else {
-				document.getElementById("associateMemberDiv").style.display = "none";
-			}
-		}
+<%--		function GetSelectedInfoType(ddlSuggestion) {--%>
+<%--			$('#membershipNo').val("");--%>
+<%--			$("#memberType").prop("selectedIndex", 0);--%>
+<%--			$('#memberType').prop('disabled', false);--%>
+<%--			var selectedValue = memberInfoType.value;--%>
+<%--			if (selectedValue == "Permanent Member") {--%>
+<%--				document.getElementById("permanantMemberDiv").style.display = "block";--%>
+<%--				//document.getElementById("permanantFundDiv").style.display = "block";--%>
+<%--			} else {--%>
+<%--				document.getElementById("permanantMemberDiv").style.display = "none";--%>
+<%--				//document.getElementById("permanantFundDiv").style.display = "none";--%>
+<%--			}--%>
+<%--			if (selectedValue == "Associate Member") {--%>
+<%--				$('#membershipNo').val("AM");--%>
+<%--				$("#memberType").prop("selectedIndex", 2);--%>
+<%--				$('#memberType').prop('disabled', true);--%>
+<%--				$(".status").html("");--%>
+<%--				document.getElementById("associateMemberDiv").style.display = "block";--%>
+<%--			} else {--%>
+<%--				document.getElementById("associateMemberDiv").style.display = "none";--%>
+<%--			}--%>
+<%--		}--%>
 
-		function GetSelectedOtherUnionType(ddlSuggestion) {
-			var selectedValue = otherUnionMember.value;
-			if (selectedValue == "Yes") {
-				document.getElementById("otherUnionMemberDiv").style.display = "block";
-			} else {
-				document.getElementById("otherUnionMemberDiv").style.display = "none";
-			}
-		}
+<%--		function GetSelectedOtherUnionType(ddlSuggestion) {--%>
+<%--			var selectedValue = otherUnionMember.value;--%>
+<%--			if (selectedValue == "Yes") {--%>
+<%--				document.getElementById("otherUnionMemberDiv").style.display = "block";--%>
+<%--			} else {--%>
+<%--				document.getElementById("otherUnionMemberDiv").style.display = "none";--%>
+<%--			}--%>
+<%--		}--%>
+<%--	</script>--%>
+	<script>
+		$(document).ready(function() {
+			$("#addCompany").validate({
+				rules: {
+					name: {
+						required: true,
+						maxlength: 60
+					},
+					code: {
+						required: true,
+						maxlength: 60
+					},
+					mobile: {
+						required: true,
+						number: true,
+						minlength: 10,
+						maxlength: 10
+					},
+					address: {
+						required: true,
+						maxlength: 300
+					},
+					emailId: {
+						email: true,
+						maxlength: 60
+					}
+				},
+				messages: {
+					name: {
+						required: "Please enter the company name",
+						maxlength: "Name can be a maximum of 60 characters"
+					},
+					code: {
+						required: "Please enter the company code",
+						maxlength: "Code can be a maximum of 60 characters"
+					},
+					mobile: {
+						required: "Please enter the mobile number",
+						number: "Please enter a valid mobile number",
+						minlength: "Mobile number should be 10 digits",
+						maxlength: "Mobile number should be 10 digits"
+					},
+					address: {
+						required: "Please enter the address",
+						maxlength: "Address can be a maximum of 300 characters"
+					},
+					emailId: {
+						email: "Please enter a valid email address",
+						maxlength: "Email can be a maximum of 60 characters"
+					}
+				},
+				errorPlacement: function(error, element) {
+					var errorMsg = element.attr('id') + "Error";
+					error.appendTo("#" + errorMsg);
+				}
+			});
+		});
 	</script>
+	<style>
+		.required {
+			color: red;
+		}
+		.error {
+			color: red;
+			display: block;
+		}
+	</style>
 </body>
 </html>
