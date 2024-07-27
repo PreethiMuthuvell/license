@@ -1,3 +1,8 @@
+<%@ page import="java.util.Map" %>
+<%@ page import="com.beebox.license.controller.LicenseController" %>
+<%@ page import="java.util.List" %>
+<%@ page import="com.beebox.license.service.LicenseDaoImp" %>
+<%@ page import="com.beebox.license.entity.License" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -31,7 +36,10 @@
 	href="https://cdn.datatables.net/1.10.19/css/jquery.dataTables.min.css">
 <!-- Custom Theme Style -->
 <link href="${pageContext.request.contextPath}/resources/build/css/custom.min.css" rel="stylesheet">
-<script type="text/javascript">
+    <title>Export Table to Excel</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+    <script type="text/javascript">
 	function RemoveErrorMessageFromPage() {
 		var IDofContainer = "my-error-message-container";
 		document.getElementById(IDofContainer).innerHTML = "";
@@ -59,6 +67,12 @@
 		return (true);
 	}
 </script>
+	<title>License View</title>
+	<style>
+		.highlight-yellow {
+			background-color: yellow;
+		}
+	</style>
 </head>
 
 <body class="nav-md">
@@ -181,22 +195,22 @@
 											</select>
 											</div>
 											<div class="col-md-2 col-sm-2 col-xs-12 form-group">
-												<a class="title" href="#">Product Mobile</a> 
+												<a class="title" href="#">Product Name</a>
 												<select class="form-control" id="productCode" name="productCode">
 												<option value="">Select</option>
 											</select>
 											</div>											
-											<div class="form-group">
-												<label class="control-label col-md-3 col-sm-3 col-xs-12">
-												</label>
-												<div class="col-md-9 col-sm-9 col-xs-12">
-													<span id="my-error-message-container1" style="display: none; color: red;"></span>
-												</div>
-											</div>
+<%--											<div class="form-group">--%>
+<%--												<label class="control-label col-md-3 col-sm-3 col-xs-12">--%>
+<%--												</label>--%>
+<%--												<div class="col-md-9 col-sm-9 col-xs-12">--%>
+<%--													<span id="my-error-message-container1" style="display: none; color: red;"></span>--%>
+<%--												</div>--%>
+<%--											</div>--%>
 
-											<div class="ln_solid"></div>
+<%--											<div class="ln_solid"></div>--%>
 											<div class="form-group">
-												<div class="col-md-9 col-sm-9 col-xs-12 col-md-offset-3">
+												<br>
 													<a type="reset"
 														href="${pageContext.request.contextPath}/viewLicense"
 														onclick="window.location.reload();"
@@ -204,7 +218,6 @@
 														name="butn" value="Submit" title="Search the Records"
 														class="btn btn-success" onclick="return(validate());" />
 												</div>
-											</div>
 										</div>
 									</div>
 								</div>
@@ -219,13 +232,16 @@
 									<h2>License List</h2>
 									<ul class="nav navbar-right panel_toolbox">
 										<li class="dropdown"><a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
-												<form action="memberExport" method="POST" id="memberExport">
-													<button class="btn btn-default btn-xs pull-right">	<i class="fa fa-download"></i> Export excel	</button>
+												<form id="memberExport">
+													<button onClick="exportTableToExcel()">Export to Excel</button>
 												</form>
 										</a></li>
 									</ul>
+
 									<ul class="nav navbar-right panel_toolbox">
 										<li><a><b>Total Records : <font color="red">${fn:length(listLicense)}</font></b></a></li>
+										<li><a><b>Expired Records : <font color="red" id="expiredRecordsCount"></font></b></a></li>
+										<li><a><b>Expired Soon : <font color="red" id="expiredSoonRecordsCount"></font></b></a></li>
 									</ul>
 									<div class="clearfix"></div>
 								</div>
@@ -249,7 +265,9 @@
 															<th class="column-title">Product Name</th>
 															<th class="column-title">Seller Name</th>
 															<th class="column-title">User limit</th>
+															<th class="column-title">Balance UserLimit</th>
 															<th class="column-title">Valid Days</th>
+															<th class="column-title">Balance ValidDays</th>
 															<th class="column-title">Activate From</th>
 															<th class="column-title no-link last">Status</th>
 														</tr>
@@ -257,13 +275,15 @@
 													<tbody>
 														<c:forEach var="license" items="${listLicense}"
 															varStatus="status">
-															<tr>
+															<tr  id="row-${status.index}" class="">
 																<td>${status.index + 1}</td>
 																<td><a style="color: blue;" href="licenseUpdate/<c:out value='${license.id}'/>">${license.companyId}</a></td>
 																<td>${license.productCode}</td>
 																<td>${license.sellerCode}</td>
 																<td>${license.userLimit}</td>
+																<td>${license.balanceUserLimit}</td>
 																<td>${license.validDays}</td>
+																<td class="balance-valid-days">${license.balanceDays}</td>
 																<td>${license.activateFrom}</td>
 																<td>${license.licenseStatus}</td>
 															</tr>
@@ -311,11 +331,12 @@
 		src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.js"></script>
 	<!-- Custom Theme Scripts -->
 	<script src="${pageContext.request.contextPath}/resources/build/js/custom.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 	<!-- jQuery -->
 	<script type="text/javascript">
 
-$( document ).ready(function() {
-    console.log( "ready!" );
+	$( document ).ready(function() {
+	console.log( "ready!" );
 	getCompanyDropdown();
 	getProductDropdown();
 	getSellerDropdown();
@@ -360,7 +381,27 @@ function getSellerDropdown() {
             });
         }
     });
-} 
+}
+	function fetchRecords() {
+		$.ajax({
+			url: "${pageContext.request.contextPath}/records",
+			type: "get",
+			dataType: "json",
+			success: function(data) {
+
+				$('#expiredRecordsCount').text(data.expiredRecordsCount);
+				$('#expiredSoonRecordsCount').text(data.expiredSoonRecordsCount);
+			},
+			error: function(xhr, status, error) {
+				console.error("Error fetching records: ", status, error);
+			}
+		});
+	}
+
+	// Call the function when the document is ready
+	$(document).ready(function() {
+		fetchRecords();
+	});
 
 		$(document).ready(function() {
 			$('#viewMemberList').DataTable({
@@ -384,5 +425,26 @@ function getSellerDropdown() {
 			}
 		}
 	</script>
+	<script>
+
+			function exportTableToExcel() {
+			var table = document.getElementById("viewMemberList");
+			var workbook = XLSX.utils.table_to_book(table, {sheet: "Sheet1"});
+			XLSX.writeFile(workbook, "license_data.xlsx");
+		}
+	</script>
+	<script>
+		document.addEventListener("DOMContentLoaded", function() {
+			var rows = document.querySelectorAll("#viewMemberList tbody tr");
+			rows.forEach(function(row) {
+				var balanceDaysText = row.querySelector(".balance-valid-days").textContent.trim();
+				var balanceDays = parseInt(balanceDaysText, 10);
+				if (!isNaN(balanceDays) && balanceDays < 30) {
+					row.style.backgroundColor = 'yellow';
+				}
+			});
+		});
+	</script>
+
 </body>
 </html>

@@ -2,8 +2,11 @@ package com.beebox.license.controller;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
+import com.google.common.collect.Table;
 import org.json.simple.JSONArray;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -19,6 +22,8 @@ import org.springframework.web.servlet.ModelAndView;
 import com.beebox.license.entity.License;
 import com.beebox.license.service.LicenseDao;
 
+import javax.servlet.http.HttpServletResponse;
+
 @Controller
 public class LicenseController {
 
@@ -30,7 +35,7 @@ public class LicenseController {
         licenseDao.saveOrUpdate(c);
         List<License> license = licenseDao.findAll();
         model.addObject("listLicense", license);
-        model.setViewName("viewLicense");
+        model.setViewName("viewLicenses");
         return model;
     }
 
@@ -65,13 +70,13 @@ public class LicenseController {
             individualSearch = addFilterData.get(0);
         } else if (addFilterData.size() > 1) {
             for (int i = 0; i < addFilterData.size() - 1; i++) {
-                individualSearch += addFilterData.get(i) + " and ";
+                individualSearch += addFilterData.get(i) + " or ";
             }
             individualSearch += addFilterData.get(addFilterData.size() - 1);
         }
         List<License> license = licenseDao.findAllByLicense(individualSearch);
         model.addObject("listLicense", license);
-        model.setViewName("viewLicense");
+        model.setViewName("viewLicenses");
         return model;
     }
 
@@ -85,7 +90,7 @@ public class LicenseController {
     @GetMapping(value = "/licenseDelete/{id}")
     public ModelAndView deleteLicense(@PathVariable("id") String id) {
         licenseDao.deleteLicense(id);
-        return new ModelAndView("viewLicense");
+        return new ModelAndView("viewLicenses");
     }
 
     @GetMapping(value = "/getAllCompany")
@@ -106,4 +111,18 @@ public class LicenseController {
         return licenseDao.getSellerId();
     }
 
+    @PostMapping(value = "/generate")
+    @ResponseBody
+    public String getLicenseKey(@ModelAttribute License c, Model model) {
+        final String id = Utills.createLicenseKey(c.getCompanyId(), c.getProductCode(), c.getUserLimit());
+        c.setKey(id);
+        model.addAttribute("license", c);
+        return id;
+    }
+    @GetMapping("/records")
+    @ResponseBody
+    public Map<String, Long> getRecords() {
+        Map<String, Long> response=licenseDao.getRecords();
+        return response;
+    }
 }

@@ -140,7 +140,7 @@
 						<div class="col-md-12 col-sm-12 col-xs-12">
 							<div class="x_panel">
 								<div class="x_title">
-									<h2>Add Seller</h2>
+									<h2>Add License <span class="required" style="color: red;">*</span></h2>
 									<div class="clearfix"></div>
 								</div>
 								<form method="POST" name="${pageContext.request.contextPath}/addLicense" id="addLicense"
@@ -177,6 +177,16 @@
 														</select>
 													</div>
 												</div>
+
+												<div class="form-group">
+													<label class="control-label col-md-3 col-sm-3 col-xs-12">
+														License Key </label>
+													<div class="col-md-9 col-sm-9 col-xs-12">
+														<input type="text" class="form-control" maxlength="60"
+															   name="licenseKey" id="licenseKey" value="${license.key}"
+															   >
+													</div>
+												</div>
 										
 											</div>
 										</div>
@@ -188,7 +198,7 @@
 													<label class="control-label col-md-3 col-sm-3 col-xs-12">User Limit</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control" maxlength="60" value="${license.userLimit}"
-															name="userLimit" id="userLimit" placeholder="User Limit">
+															name="userLimit" id="userLimit" >
 													</div>
 												</div>
 
@@ -199,7 +209,7 @@
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control" maxlength="60"
 															name="validDays" id="validDays" value="${license.validDays}"
-															placeholder="validDays">
+															>
 													</div>
 												</div>
 
@@ -207,7 +217,7 @@
 													<label class="control-label col-md-3 col-sm-3 col-xs-12">Activate From</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control classdate" maxlength="60" value="${license.activateFrom}"
-															name="activateFrom" id="activateFrom" placeholder="Activate From">
+															name="activateFrom" id="activateFrom" >
 													</div>
 												</div>
 												<input type="hidden" class="form-control" maxlength="60" value="${license.id}"	name="id" id="id">

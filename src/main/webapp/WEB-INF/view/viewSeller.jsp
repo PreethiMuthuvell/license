@@ -33,7 +33,9 @@
 	href="https://cdn.datatables.net/1.10.19/css/jquery.dataTables.min.css">
 <!-- Custom Theme Style -->
 <link href="${pageContext.request.contextPath}/resources/build/css/custom.min.css" rel="stylesheet">
-<script type="text/javascript">
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+	<script type="text/javascript">
 	function RemoveErrorMessageFromPage() {
 		var IDofContainer = "my-error-message-container";
 		document.getElementById(IDofContainer).innerHTML = "";
@@ -213,13 +215,10 @@
 								<div class="x_title">
 									<h2>Seller List</h2>
 									<ul class="nav navbar-right panel_toolbox">
-										<li class="dropdown"><a href="#" class="dropdown-toggle"
-											data-toggle="dropdown" role="button" aria-expanded="false">
-												<form action="memberExport" method="POST" id="memberExport">
-													<button class="btn btn-default btn-xs pull-right">
-														<i class="fa fa-download"></i> Export excel
-													</button>
-												</form>
+										<li class="dropdown"><a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+											<form id="memberExport">
+												<button onClick="exportTableToExcel()">Export to Excel</button>
+											</form>
 										</a></li>
 									</ul>
 									<ul class="nav navbar-right panel_toolbox">
@@ -304,6 +303,8 @@
 		src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.js"></script>
 	<!-- Custom Theme Scripts -->
 	<script src="${pageContext.request.contextPath}/resources/build/js/custom.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
 	<!-- jQuery -->
 	<script type="text/javascript">
 		$(document).ready(function() {
@@ -326,6 +327,12 @@
 				$('#membershipNo').val("AM");
 				$(".status").html("");
 			}
+		}
+
+		function exportTableToExcel() {
+			var table = document.getElementById("viewMemberList");
+			var workbook = XLSX.utils.table_to_book(table, {sheet: "Sheet1"});
+			XLSX.writeFile(workbook, "license_data.xlsx");
 		}
 	</script>
 </body>

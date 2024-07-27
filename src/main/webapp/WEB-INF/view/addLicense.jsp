@@ -50,7 +50,6 @@
 <!-- Custom Theme Style -->
 <link href="${contextPath}/resources/build/css/custom.min.css"
 	rel="stylesheet">
-
 </head>
 
 <body class="nav-md">
@@ -143,7 +142,7 @@
 						<div class="col-md-12 col-sm-12 col-xs-12">
 							<div class="x_panel">
 								<div class="x_title">
-									<h2>Add License</h2>
+									<h2>Add License <span class="required" style="color: red;">*</span></h2>
 									<div class="clearfix"></div>
 								</div>
 								<form method="POST" name="addLicense" id="addLicense"
@@ -163,11 +162,9 @@
 													</div>
 												</div>
 												<div class="form-group">
-													<label class="control-label col-md-3 col-sm-3 col-xs-12">Seller Code
-														</label>
+													<label class="control-label col-md-3 col-sm-3 col-xs-12">Seller Name</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
-														<select class="form-control" id="sellerCode" 
-															name="sellerCode">
+														<select class="form-control" id="sellerCode" name="sellerCode">
 															<option value="">Select</option>
 														</select>
 													</div>
@@ -182,29 +179,38 @@
 														</select>
 													</div>
 												</div>
-										
+												<div class="form-group">
+													<div class="control-label col-md-3 col-sm-3 col-xs-12">
+														<button type="button" class="btn btn-primary" id="generateBtn">Generate</button>
+												    </div>
+													<div class="col-md-9 col-sm-9 col-xs-12">
+														<input type="text" class="form-control" id="key" name="key" readonly>
+													</div>
+												</div>
+
+
 											</div>
 										</div>
 										<div class="col-md-6 col-xs-12">
 
-											<div class="form-horizontal form-label-left">		
-												
+											<div class="form-horizontal form-label-left">
+
 												<div class="form-group">
 													<label class="control-label col-md-3 col-sm-3 col-xs-12">User Limit</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control" maxlength="60"
-															name="userLimit" id="userLimit" placeholder="User Limit">
+															name="userLimit" id="userLimit" >
 													</div>
 												</div>
 
-												
+
 												<div class="form-group">
 													<label class="control-label col-md-3 col-sm-3 col-xs-12">
 														Valid Days </label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control" maxlength="60"
 															name="validDays" id="validDays"
-															placeholder="validDays">
+															>
 													</div>
 												</div>
 
@@ -212,7 +218,7 @@
 													<label class="control-label col-md-3 col-sm-3 col-xs-12">Activate From</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control classdate" maxlength="60"
-															name="activateFrom" id="activateFrom" placeholder="Activate From">
+															name="activateFrom" id="activateFrom" >
 													</div>
 												</div>
 
@@ -335,7 +341,7 @@ $( document ).ready(function() {
             });
         }
     });
-} 
+}
 
 function getProductDropdown() {
     $.ajax({
@@ -349,21 +355,22 @@ function getProductDropdown() {
             });
         }
     });
-} 
+}
 
 function getSellerDropdown() {
-    $.ajax({
+	$.ajax({
 		url : "${pageContext.request.contextPath}/getAllSeller",
 		type : "get",
-        success : function(data) {
+		success : function(data) {
 			$('#sellerCode').empty();
-			$("#sellerCode").append("<option value=Select>Select</option>");
-            $.each(data, function(i, val) {
-                $("#sellerCode").append("<option value=" + val.sellerId + ">" + val.sellerName+ "</option>");
-            });
-        }
-    });
-} 
+			$("#sellerCode").append("<option value=''>Select</option>");
+			$.each(data, function(i, val) {
+				$("#sellerCode").append("<option value='" + val.sellerId + "'>" + val.sellerName + " (" + val.sellerCode + ")</option>");
+			});
+		}
+	});
+}
+
 
 		function GetSelectedPayMode(ddlSuggestion) {
 			var selectedValue = modeofPayment.value;
@@ -516,6 +523,28 @@ function getSellerDropdown() {
 												}
 											});
 						});
+	</script>
+	<script>
+		$(document).ready(function() {
+			$('#generateBtn').click(function(event) {
+				event.preventDefault(); // Prevent default form submission
+
+				// Debugging: Log the URL and request type
+				console.log('Sending request to:', '${pageContext.request.contextPath}/generate');
+
+				$.ajax({
+					url: '${pageContext.request.contextPath}/generate',
+					type: 'POST',
+					success: function(data) {
+						$('#key').val(data);
+					},
+					error: function(xhr, status, error) {
+						console.error('Error generating key:', status, error);
+					}
+				});
+			});
+		});
+
 	</script>
 
 </body>

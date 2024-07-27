@@ -1,6 +1,7 @@
 package com.beebox.license.service;
 
 import java.util.List;
+import java.util.Map;
 
 import org.json.simple.JSONArray;
 
@@ -23,5 +24,8 @@ public interface LicenseDao {
     JSONArray getProductId();
 
     List<License> findAllByLicense(String individualSearch);
+
+    Map<String, Long>  getRecords();
+
 
 }

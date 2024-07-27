@@ -18,4 +18,7 @@ public class License {
     private String entDate;
     private String modBy;
     private String modDate;
+    private String balanceUserLimit;
+    private String balanceDays;
+    private String expirydate;
 }
