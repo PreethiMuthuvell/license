@@ -15,6 +15,7 @@ import org.springframework.web.servlet.ModelAndView;
 
 import com.beebox.license.entity.Seller;
 import com.beebox.license.service.SellerDao;
+import org.springframework.web.servlet.view.RedirectView;
 
 @Controller
 public class SellerController {
@@ -30,7 +31,7 @@ public class SellerController {
         model.setViewName("viewSeller");
         return model;
     }
-    
+
     @PostMapping(value = "/searchSeller")
     public ModelAndView findMemberByMutiple(@RequestParam("sellerName") String sellerName, ModelAndView model) throws IOException {
         List<Seller> seller = sellerDao.findAllSeller(sellerName);
@@ -55,10 +56,10 @@ public class SellerController {
         return "editSeller";
     }
 
-    @GetMapping(value = "/sellerDelete/{id}")
-    public ModelAndView deleteSeller(@PathVariable("id") int id) {
+    @GetMapping(value = "/deleteSeller/{id}")
+    public RedirectView deleteSeller(@PathVariable("id") int id) {
         sellerDao.deleteSeller(id);
-        return new ModelAndView("viewSeller");
-    }
+        return new RedirectView("/viewSeller");
 
+    }
 }

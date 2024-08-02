@@ -13,6 +13,7 @@ import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.ResultSetExtractor;
 import org.springframework.jdbc.core.RowMapper;
@@ -35,10 +36,10 @@ public class LicenseDaoImp implements LicenseDao {
         int counter = 0;
         try {
             if (e.getId() != null) {
-                counter = jdbcTemplate.update(sqlUpdate, new Object[] { e.getKey(),e.getCompanyId(), e.getProductCode(), e.getSellerCode(), e.getUserLimit(), e.getValidDays(), Utills.expiryDate(e.getValidDays(), e.getActivateFrom()), e.getActivateFrom(), e.getLicenseStatus(), "admin", e.getId() });
+                counter = jdbcTemplate.update(sqlUpdate, new Object[]{e.getKey(), e.getCompanyId(), e.getProductCode(), e.getSellerCode(), e.getUserLimit(), e.getValidDays(), Utills.expiryDate(e.getValidDays(), e.getActivateFrom()), e.getActivateFrom(), e.getLicenseStatus(), "admin", e.getId()});
             } else {
 
-                counter = jdbcTemplate.update(sqlInsert, new Object[] { e.getKey(), e.getCompanyId(), e.getProductCode(), e.getSellerCode(), e.getUserLimit(), e.getValidDays(), Utills.expiryDate(e.getValidDays(), e.getActivateFrom()), e.getActivateFrom(), e.getLicenseStatus(), "admin" });
+                counter = jdbcTemplate.update(sqlInsert, new Object[]{e.getKey(), e.getCompanyId(), e.getProductCode(), e.getSellerCode(), e.getUserLimit(), e.getValidDays(), Utills.expiryDate(e.getValidDays(), e.getActivateFrom()), e.getActivateFrom(), e.getLicenseStatus(), "admin"});
             }
         } catch (Exception ex) {
             ex.printStackTrace();
@@ -75,7 +76,7 @@ public class LicenseDaoImp implements LicenseDao {
                 String activateFromStr = rs.getString("activatefrom");
                 DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
                 LocalDate activateFromDate = LocalDate.parse(activateFromStr, formatter);
-                if(currentDate.isAfter(activateFromDate))
+                if (currentDate.isAfter(activateFromDate))
                     license.setBalanceDays(rs.getString("days_passed"));
                 else
                     license.setBalanceDays(rs.getString("validdays"));
@@ -96,8 +97,11 @@ public class LicenseDaoImp implements LicenseDao {
                 License license = new License();
                 license.setId(rs.getString("id"));
                 license.setKey(rs.getString("essential_id"));
+                System.out.println(rs.getString("company_id"));
                 license.setCompanyId(getCompanyName(rs.getString("company_id")));
+                System.out.println(rs.getString("productcode"));
                 license.setProductCode(getProductName(rs.getString("productcode")));
+                System.out.println(rs.getString("sellercode"));
                 license.setSellerCode(getSellerName(rs.getString("sellercode")));
                 license.setUserLimit(rs.getString("userlimit"));
                 license.setValidDays(rs.getInt("validdays"));
@@ -122,7 +126,7 @@ public class LicenseDaoImp implements LicenseDao {
     @SuppressWarnings("unchecked")
     @Override
     public JSONArray getCompanyId() {
-        return jdbcTemplate.query("select * from company where status='Yes'", new ResultSetExtractor<JSONArray>() {
+        return jdbcTemplate.query("select * from company where status='Active'", new ResultSetExtractor<JSONArray>() {
             @Override
             public JSONArray extractData(ResultSet rs) throws SQLException, DataAccessException {
                 JSONArray jsonarray = new JSONArray();
@@ -140,7 +144,7 @@ public class LicenseDaoImp implements LicenseDao {
     @SuppressWarnings("unchecked")
     @Override
     public JSONArray getProductId() {
-        return jdbcTemplate.query("select * from product where status='Yes'", new ResultSetExtractor<JSONArray>() {
+        return jdbcTemplate.query("select * from product where status='Active'", new ResultSetExtractor<JSONArray>() {
             @Override
             public JSONArray extractData(ResultSet rs) throws SQLException, DataAccessException {
                 JSONArray jsonarray = new JSONArray();
@@ -158,7 +162,7 @@ public class LicenseDaoImp implements LicenseDao {
     @SuppressWarnings("unchecked")
     @Override
     public JSONArray getSellerId() {
-        return jdbcTemplate.query("select * from seller where status='Yes'", new ResultSetExtractor<JSONArray>() {
+        return jdbcTemplate.query("select * from seller where status='Active'", new ResultSetExtractor<JSONArray>() {
             @Override
             public JSONArray extractData(ResultSet rs) throws SQLException, DataAccessException {
                 JSONArray jsonarray = new JSONArray();
@@ -203,7 +207,7 @@ public class LicenseDaoImp implements LicenseDao {
     @Override
     public Map<String, Long> getRecords() {
         List<License> licenses = findAll();
-        long expiredRecordsCount =countExpiredLicenses(licenses);
+        long expiredRecordsCount = countExpiredLicenses(licenses);
         int thresholdDays = 30;
         long expiredSoonRecordsCount = countExpiredSoonLicenses(licenses, thresholdDays);
 
@@ -223,6 +227,7 @@ public class LicenseDaoImp implements LicenseDao {
                 })
                 .count();
     }
+
     public long countExpiredSoonLicenses(List<License> licenses, int thresholdDays) {
         return licenses.stream()
                 .filter(license -> {
@@ -233,20 +238,36 @@ public class LicenseDaoImp implements LicenseDao {
     }
 
 
-
     public String getCompanyName(String id) {
-        String name = jdbcTemplate.queryForObject("select name from company where id='" + id + "'", String.class);
-        return name;
+        try {
+            String name = jdbcTemplate.queryForObject(
+                    "select name from company where id = ?",
+                    new Object[]{id},
+                    String.class
+            );
+            return name;
+        } catch (EmptyResultDataAccessException e) {
+            return null;
+        }
     }
 
     public String getProductName(String id) {
-        String name = (String) jdbcTemplate.queryForObject("select name from product where id='" + id + "'", String.class);
-        return name;
+        try {
+            String name = (String) jdbcTemplate.queryForObject("select name from product where id='" + id + "'", String.class);
+            return name;
+        } catch (EmptyResultDataAccessException e) {
+            return null;
+        }
     }
 
     public String getSellerName(String id) {
+        try{
         String name = (String) jdbcTemplate.queryForObject("select name from seller where id='" + id + "'", String.class);
         return name;
-    }
-
+       } catch(
+      EmptyResultDataAccessException e)
+      {
+        return null;
+      }
+}
 }

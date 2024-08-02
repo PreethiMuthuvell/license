@@ -8,7 +8,9 @@
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
 
-<c:set var="contextPath" value="${pageContext.request.contextPath}" />
+
+
+	<c:set var="contextPath" value="${pageContext.request.contextPath}" />
 <title>Beebox | Edit License</title>
 <link rel="icon" type="image/png"
 	href="${pageContext.request.contextPath}/resources/img/beebox_logo.png">
@@ -226,11 +228,12 @@
 													<label class="control-label col-md-3 col-sm-3 col-xs-12">Status
 														</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
-														<select class="form-control" id="licenseStatus"	name="licenseStatus">
-															<option selected value="${license.licenseStatus}" >${license.licenseStatus}</option>
-															<option value="Yes">Yes</option>
-															<option value="No">No</option>
+														<select class="form-control" id="licenseStatus" name="licenseStatus">
+															<option value="">Select</option>
+															<option value="Active" ${license.licenseStatus == 'Active' ? 'selected' : ''}>Active</option>
+															<option value="In Active" ${license.licenseStatus == 'In Active' ? 'selected' : ''}>In Active</option>
 														</select>
+
 													</div>
 												</div>
 											</div>
@@ -242,8 +245,8 @@
 										<div class="col-md-6 col-sm-6 col-xs-12 col-md-offset-3">
 											<button class="btn btn-primary" onClick="history.go(0);"
 												type="button">Cancel</button>
-											<button class="btn btn-primary"
-												onClick="window.location.reload();" type="reset">Reset</button>
+<%--											<button class="btn btn-primary"--%>
+<%--												onClick="window.location.reload();" type="reset">Reset</button>--%>
 											<button type="submit" class="btn btn-success">Submit</button>
 										</div>
 									</div>
@@ -316,44 +319,46 @@
 		src="${contextPath}/resources/vendors/devbridge-autocomplete/dist/jquery.autocomplete.min.js"></script>
 	<!-- starrr -->
 	<script src="${contextPath}/resources/vendors/starrr/dist/starrr.js"></script>
+
 	<!-- Custom Theme Scripts -->
 	<script type='text/javascript'
 		src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.5.0/js/bootstrap-datepicker.min.js"></script>
 	<script src="${contextPath}/resources/build/js/custom.min.js"></script>
 	<script type="text/javascript">
 
-$( document ).ready(function() {
-    console.log( "ready!" );
-	getCompanyDropdown();
-	getProductDropdown();
-	getSellerDropdown();
-});
+		$(document).ready(function () {
+			console.log("ready!");
+			getCompanyDropdown();
+			getProductDropdown();
+			getSellerDropdown();
+		});
 
-function getCompanyDropdown() {
-    $.ajax({
-		url : "${pageContext.request.contextPath}/getAllCompany",
-		type : "get",
-        success : function(data) {
-			$('#companyId').empty();
-            $.each(data, function(i, val) {
-                $("#companyId").append("<option value=" + val.companyId + ">" + val.companyName+ "</option>");
-            });
-        }
-    });
-} 
+		function getCompanyDropdown() {
+			$.ajax({
+				url : "${pageContext.request.contextPath}/getAllCompany",
+				type : "get",
+				success : function(data) {
+					$('#companyId').empty();
+					$.each(data, function(i, val) {
+						var selected = (val.companyId == '${license.companyId}') ? 'selected' : '';
+						$("#companyId").append("<option value=" + val.companyId + " " + selected + ">" + val.companyName+ "</option>");
+					});
+				}
+			});
+		}
 
-function getProductDropdown() {
-    $.ajax({
-		url : "${pageContext.request.contextPath}/getAllProduct",
-		type : "get",
-        success : function(data) {
+	function getProductDropdown() {
+	$.ajax({
+	url : "${pageContext.request.contextPath}/getAllProduct",
+	type : "get",
+	success : function(data) {
 			$('#productCode').empty();
             $.each(data, function(i, val) {
                 $("#productCode").append("<option value=" + val.productId + ">" + val.productName+ "</option>");
             });
         }
     });
-} 
+}
 
 function getSellerDropdown() {
     $.ajax({
@@ -366,7 +371,7 @@ function getSellerDropdown() {
             });
         }
     });
-} 
+}
 		function GetSelectedPayMode(ddlSuggestion) {
 			var selectedValue = modeofPayment.value;
 			if (selectedValue == "Cheque") {
@@ -519,6 +524,5 @@ function getSellerDropdown() {
 											});
 						});
 	</script>
-
 </body>
 </html>

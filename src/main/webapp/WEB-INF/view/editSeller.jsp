@@ -233,11 +233,10 @@
 													<label class="control-label col-md-3 col-sm-3 col-xs-12">Status
 														</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
-														<select class="form-control" id="sellerStatus"	name="sellerStatus">
-                                                            <option selected value="${seller.sellerStatus}" >${seller.sellerStatus}</option>
+														<select class="form-control" id="sellerStatus" name="sellerStatus">
 															<option value="">Select</option>
-															<option value="Yes">Yes</option>
-															<option value="No">No</option>
+															<option value="Active" ${seller.sellerStatus == 'Active' ? 'selected' : ''}>Active</option>
+															<option value="In Active" ${seller.sellerStatus == 'In Active' ? 'selected' : ''}>In Active</option>
 														</select>
 													</div>
 												</div>
@@ -250,8 +249,8 @@
 										<div class="col-md-6 col-sm-6 col-xs-12 col-md-offset-3">
 											<button class="btn btn-primary" onClick="history.go(0);"
 												type="button">Cancel</button>
-											<button class="btn btn-primary"
-												onClick="window.location.reload();" type="reset">Reset</button>
+<%--											<button class="btn btn-primary"--%>
+<%--												onClick="window.location.reload();" type="reset">Reset</button>--%>
 											<button type="submit" class="btn btn-success">Submit</button>
 										</div>
 									</div>

@@ -262,6 +262,7 @@
 															<th class="column-title">Mobile</th>
 															<th class="column-title">Email Id</th>
 															<th class="column-title no-link last">Status</th>
+                                                            <th class="column-title">Delete</th>
 														</tr>
 													</thead>
 													<tbody>
@@ -276,6 +277,11 @@
 																<td>${listCompanyTemp.mobile}</td>
 																<td>${listCompanyTemp.emailId}</td>
 																<td>${listCompanyTemp.statusc}</td>
+																<td>
+																	<form action="/delete/<c:out value='${listCompanyTemp.id}'/>" method="get" style="display:inline;">
+																		<input type="submit" value="Delete" onclick="return confirm('Are you sure you want to delete this company?');" />
+																	</form>
+																</td>
 															</tr>
 														</c:forEach>
 													</tbody>

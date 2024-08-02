@@ -191,7 +191,7 @@
 													name="butn" value="Submit" title="Search the Records"
 													class="btn btn-success" onclick="return(validate());" />
 											</div>
-																				
+
 											<div class="form-group">
 												<label class="control-label col-md-3 col-sm-3 col-xs-12">
 												</label>
@@ -247,6 +247,7 @@
 															<th class="column-title">Code</th>
 															<th class="column-title no-link last">Status</th>
 															<th class="column-title">Sold License</th>
+															<th class="column-title">Delete</th>
 														</tr>
 													</thead>
 													<tbody>
@@ -257,6 +258,12 @@
 																<td><a style="color: blue;" href="sellerUpdate/<c:out value='${listSellerTemp.id}'/>">${listSellerTemp.name}</a></td>
 																<td>${listSellerTemp.code}</td>
 																<td>${listSellerTemp.sellerStatus}</td>
+																<td>${""}</td>
+																<td>
+																	<form action="/deleteSeller/<c:out value='${listSellerTemp.id}'/>" method="get" style="display:inline;">
+																		<input type="submit" value="Delete" onclick="return confirm('Are you sure you want to delete this seller?');" />
+																	</form>
+																</td>
 															</tr>
 														</c:forEach>
 													</tbody>

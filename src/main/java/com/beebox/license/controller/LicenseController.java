@@ -21,6 +21,7 @@ import org.springframework.web.servlet.ModelAndView;
 
 import com.beebox.license.entity.License;
 import com.beebox.license.service.LicenseDao;
+import org.springframework.web.servlet.view.RedirectView;
 
 import javax.servlet.http.HttpServletResponse;
 
@@ -82,15 +83,16 @@ public class LicenseController {
 
     @GetMapping(value = "/licenseUpdate/{id}")
     public String updateLicense(Model model, @PathVariable("id") String id) {
+        System.out.println(id);
         License license = licenseDao.findLicenseById(id);
         model.addAttribute("license", license);
         return "editLicense";
     }
 
     @GetMapping(value = "/licenseDelete/{id}")
-    public ModelAndView deleteLicense(@PathVariable("id") String id) {
+    public RedirectView deleteLicense(@PathVariable("id") String id) {
         licenseDao.deleteLicense(id);
-        return new ModelAndView("viewLicenses");
+        return  new RedirectView("/viewLicense");
     }
 
     @GetMapping(value = "/getAllCompany")

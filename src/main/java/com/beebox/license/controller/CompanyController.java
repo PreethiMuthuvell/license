@@ -16,6 +16,7 @@ import org.springframework.web.servlet.ModelAndView;
 
 import com.beebox.license.entity.Company;
 import com.beebox.license.service.CompanyDao;
+import org.springframework.web.servlet.view.RedirectView;
 
 @Controller
 public class CompanyController {
@@ -81,9 +82,9 @@ public class CompanyController {
     }
 
     @GetMapping(value = "/delete/{id}")
-    public ModelAndView deleteCompany(@PathVariable("id") int id) {
+    public RedirectView deleteCompany(@PathVariable("id") int id) {
         companyDao.deleteCompany(id);
-        return new ModelAndView("viewCompany");
+        return new RedirectView("/viewCompany");
     }
 
 }

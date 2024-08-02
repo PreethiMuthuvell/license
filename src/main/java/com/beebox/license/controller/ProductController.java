@@ -15,6 +15,7 @@ import org.springframework.web.servlet.ModelAndView;
 
 import com.beebox.license.entity.Product;
 import com.beebox.license.service.ProductDao;
+import org.springframework.web.servlet.view.RedirectView;
 
 @Controller
 public class ProductController {
@@ -56,9 +57,9 @@ public class ProductController {
     }
 
     @GetMapping(value = "/productDelete/{id}")
-    public ModelAndView deleteProduct(@PathVariable("id") int id) {
+    public RedirectView deleteProduct(@PathVariable("id") int id) {
         productDao.deleteProduct(id);
-        return new ModelAndView("viewProduct");
+        return new RedirectView("/viewProduct");
     }
 
 }

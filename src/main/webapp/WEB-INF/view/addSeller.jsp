@@ -235,8 +235,8 @@
 														<select class="form-control" id="sellerStatus"
 															name="sellerStatus">
 															<option value="">Select</option>
-															<option value="Yes">Yes</option>
-															<option value="No">No</option>
+															<option value="Active">Active</option>
+															<option value="In Active">In Active</option>
 														</select>
 													</div>
 												</div>
@@ -249,8 +249,8 @@
 										<div class="col-md-6 col-sm-6 col-xs-12 col-md-offset-3">
 											<button class="btn btn-primary" onClick="history.go(0);"
 												type="button">Cancel</button>
-											<button class="btn btn-primary"
-												onClick="window.location.reload();" type="reset">Reset</button>
+<%--											<button class="btn btn-primary"--%>
+<%--												onClick="window.location.reload();" type="reset">Reset</button>--%>
 											<button type="submit" class="btn btn-success">Submit</button>
 										</div>
 									</div>

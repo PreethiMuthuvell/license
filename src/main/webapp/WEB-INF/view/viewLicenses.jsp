@@ -241,7 +241,7 @@
 									<ul class="nav navbar-right panel_toolbox">
 										<li><a><b>Total Records : <font color="red">${fn:length(listLicense)}</font></b></a></li>
 										<li><a><b>Expired Records : <font color="red" id="expiredRecordsCount"></font></b></a></li>
-										<li><a><b>Expired Soon : <font color="red" id="expiredSoonRecordsCount"></font></b></a></li>
+										<li><a><b>Expiring Soon : <font color="red" id="expiredSoonRecordsCount"></font></b></a></li>
 									</ul>
 									<div class="clearfix"></div>
 								</div>
@@ -270,6 +270,7 @@
 															<th class="column-title">Balance ValidDays</th>
 															<th class="column-title">Activate From</th>
 															<th class="column-title no-link last">Status</th>
+															<th class="column-title">Delete</th>
 														</tr>
 													</thead>
 													<tbody>
@@ -286,6 +287,11 @@
 																<td class="balance-valid-days">${license.balanceDays}</td>
 																<td>${license.activateFrom}</td>
 																<td>${license.licenseStatus}</td>
+																<td>
+																<form action="/licenseDelete/<c:out value='${license.id}'/>" method="get" style="display:inline;">
+																	<input type="submit" value="Delete" onclick="return confirm('Are you sure you want to delete this License?');" />
+																</form>
+																</td>
 															</tr>
 														</c:forEach>
 													</tbody>

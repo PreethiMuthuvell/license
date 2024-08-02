@@ -185,10 +185,9 @@
 														</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<select class="form-control" id="productStatus" name="productStatus">
-															<option selected value="${product.productStatus}" >${product.productStatus}</option>
 															<option value="">Select</option>
-															<option value="Yes">Yes</option>
-															<option value="No">No</option>
+															<option value="Active" ${product.productStatus== 'Active' ? 'selected' : ''}>Active</option>
+															<option value="In Active" ${product.productStatus == 'In Active' ? 'selected' : ''}>In Active</option>
 														</select>
 													</div>
 												</div>
@@ -201,8 +200,8 @@
 										<div class="col-md-6 col-sm-6 col-xs-12 col-md-offset-3">
 											<button class="btn btn-primary" onClick="history.go(0);"
 												type="button">Cancel</button>
-											<button class="btn btn-primary"
-												onClick="window.location.reload();" type="reset">Reset</button>
+<%--											<button class="btn btn-primary"--%>
+<%--												onClick="window.location.reload();" type="reset">Reset</button>--%>
 											<button type="submit" class="btn btn-success">Submit</button>
 										</div>
 									</div>

@@ -14,6 +14,8 @@ import org.springframework.stereotype.Repository;
 
 import com.beebox.license.entity.UserLimits;
 
+import static java.time.LocalTime.now;
+
 @Repository
 public class UserLimitsDaoImp implements UserLimitsDao {
 
@@ -37,7 +39,7 @@ public class UserLimitsDaoImp implements UserLimitsDao {
                         }
                         if (!licenseExceeded(rs.getString("essential_id"), rs.getInt("userlimit"))) {
                             String sql = "INSERT INTO userlimits ( licensekey, motherbordid, harddriveid, networkid, machinename, macaddressid, status, ent_by, ent_date ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, NOW() );";
-                            int counter = jdbcTemplate.update(sql, new Object[] { rs.getString("essential_id"), userLimitReq.getMotherbordId(), userLimitReq.getHarddriveId(), userLimitReq.getNetworkId(), userLimitReq.getMachineName(), userLimitReq.getMacAddressId(), "Yes", "admin" });
+                            int counter = jdbcTemplate.update(sql, new Object[] { rs.getString("essential_id"), userLimitReq.getMotherbordId(), userLimitReq.getHarddriveId(), userLimitReq.getMacAddressId(), userLimitReq.getMachineName(), userLimitReq.getMacAddressId(), "Active", "admin" });
                             if (counter == 0) {
                                 userLimit = new UserLimits();
                                 userLimit.setCode(500);
@@ -45,7 +47,7 @@ public class UserLimitsDaoImp implements UserLimitsDao {
                                 return userLimit;
                             }
                             sql = "UPDATE license SET userlimit =?, status =?, mod_by =?, mod_date =? WHERE id =?";
-                            counter = jdbcTemplate.update(sql, new Object[] { rs.getInt("userlimit") - 1, "1", "admin", rs.getString("id") });
+                            counter = jdbcTemplate.update(sql, new Object[] { rs.getInt("userlimit") - 1, "1", "admin",new Date(),rs.getString("id") });
                         } else {
                             userLimit = new UserLimits();
                             userLimit.setCode(422);
@@ -57,6 +59,7 @@ public class UserLimitsDaoImp implements UserLimitsDao {
                         userLimit.setExpiryDate(rs.getString("expirydate"));
                         userLimit.setCode(201);
                         userLimit.setMessage("Licence Successfully Activated. !!");
+                        System.out.println("Licence Successfully Activated. !!");
                         return userLimit;
                     }
                     return userLimit;
@@ -103,9 +106,13 @@ public class UserLimitsDaoImp implements UserLimitsDao {
     }
 
     private boolean invalidKey(UserLimits userLimits) {
-        String sql = "select essential_id from license where essential_id='" + userLimits.getLicenseKey() + "'";
-        String key = (String) jdbcTemplate.queryForObject(sql, String.class);
-        return key.equalsIgnoreCase(userLimits.getLicenseKey());
+//        String sql = "select count(*) from license where essential_id='" + userLimits.getLicenseKey() + "'";
+//        String key = (String) jdbcTemplate.queryForObject(sql, String.class);
+//        return key.equalsIgnoreCase(userLimits.getLicenseKey());
+            String sql = "SELECT COUNT(*) FROM license WHERE essential_id ='" + userLimits.getLicenseKey() + "'";
+            int count = jdbcTemplate.queryForObject(sql, Integer.class);
+            return count != 0; // If count is 0, the key is invalid
+
     }
 
     private boolean licenseExceeded(String key, int count) {

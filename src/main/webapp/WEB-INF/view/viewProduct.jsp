@@ -197,7 +197,7 @@
 												<label class="control-label col-md-3 col-sm-3 col-xs-12">
 												</label>
 												<div class="col-md-9 col-sm-9 col-xs-12">
-													<span id="my-error-message-container"
+													<span id="my-error-message-container1"
 														style="display: none; color: red;"></span>
 												</div>
 											</div>
@@ -248,6 +248,7 @@
 															<th class="column-title">Code</th>
 															<th class="column-title no-link last">Status</th>
 															<th class="column-title">License Sold</th>
+															<th class="column-title">Delete</th>
 														</tr>
 													</thead>
 													<tbody>
@@ -258,6 +259,12 @@
 																<td><a style="color: blue;" href="productUpdate/<c:out value='${listProductTemp.id}'/>">${listProductTemp.name}</a></td>
 																<td>${listProductTemp.code}</td>
 																<td>${listProductTemp.productStatus}</td>
+																<td>${""}</td>
+															<td>
+																<form action="/productDelete/<c:out value='${listProductTemp.id}'/>" method="get" style="display:inline;">
+																	<input type="submit" value="Delete" onclick="return confirm('Are you sure you want to delete this Product?');" />
+																</form>
+															</td>
 															</tr>
 														</c:forEach>
 													</tbody>
