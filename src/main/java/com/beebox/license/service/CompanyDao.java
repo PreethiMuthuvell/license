@@ -12,9 +12,11 @@ public interface CompanyDao {
 
     Company findCompanyById(int id);
 
-    void deleteCompany(int id);
+//    void deleteCompany(int id);
 
     List<Company> findAllByCompany(String individualSearch);
 
-	
+
+
+    void deleteCompanyByCode(String code);
 }

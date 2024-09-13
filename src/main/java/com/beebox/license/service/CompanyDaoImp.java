@@ -46,10 +46,11 @@ public class CompanyDaoImp implements CompanyDao {
         return company;
     }
 
-    @Override
-    public void deleteCompany(int id) {
-        String sql = "DELETE FROM company WHERE id='" + id + "'";
-        jdbcTemplate.update(sql);
+
+      @Override
+      public void deleteCompanyByCode(String code) {
+          String sql = "DELETE FROM warrant.company WHERE code = ?";
+          jdbcTemplate.update(sql, code);
     }
 
     @Override
@@ -58,5 +59,6 @@ public class CompanyDaoImp implements CompanyDao {
         List<Company> company = jdbcTemplate.query(sql, new CompanyRowMapper());
         return company;
     }
+
 
 }

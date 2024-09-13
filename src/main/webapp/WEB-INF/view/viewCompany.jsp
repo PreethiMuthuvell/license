@@ -278,9 +278,12 @@
 																<td>${listCompanyTemp.emailId}</td>
 																<td>${listCompanyTemp.statusc}</td>
 																<td>
-																	<form action="/delete/<c:out value='${listCompanyTemp.id}'/>" method="get" style="display:inline;">
+																	<form action="/delete/${listCompanyTemp.code}" method="post" style="display:inline;">
+
 																		<input type="submit" value="Delete" onclick="return confirm('Are you sure you want to delete this company?');" />
+																		<input type="hidden" name="_method" value="delete" />
 																	</form>
+
 																</td>
 															</tr>
 														</c:forEach>

@@ -7,15 +7,12 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
 import com.beebox.license.entity.Company;
 import com.beebox.license.service.CompanyDao;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.web.servlet.view.RedirectView;
 
 @Controller
@@ -81,10 +78,16 @@ public class CompanyController {
         return "editCompany";
     }
 
-    @GetMapping(value = "/delete/{id}")
-    public RedirectView deleteCompany(@PathVariable("id") int id) {
-        companyDao.deleteCompany(id);
-        return new RedirectView("/viewCompany");
-    }
+//    @GetMapping(value = "/delete/{id}")
+//    public RedirectView deleteCompany(@PathVariable("id") int id) {
+//        companyDao.deleteCompany(id);
+//        return new RedirectView("/viewCompany");
+//    }
 
+    @PostMapping("/delete/{code}")
+    public String deleteCompany(@PathVariable("code") String code, RedirectAttributes redirectAttributes) {
+        companyDao.deleteCompanyByCode(code);
+        redirectAttributes.addFlashAttribute("message", "Company deleted successfully!");
+        return "redirect:/viewCompany";
+    }
 }
