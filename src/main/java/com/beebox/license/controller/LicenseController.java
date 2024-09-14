@@ -9,14 +9,11 @@ import java.util.Map;
 import com.google.common.collect.Table;
 import org.json.simple.JSONArray;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
 import com.beebox.license.entity.License;
@@ -89,11 +86,21 @@ public class LicenseController {
         return "editLicense";
     }
 
-    @GetMapping(value = "/licenseDelete/{id}")
-    public RedirectView deleteLicense(@PathVariable("id") String id) {
-        licenseDao.deleteLicense(id);
-        return  new RedirectView("/viewLicense");
+//    @GetMapping(value = "/licenseDelete/{id}")
+//    public RedirectView deleteLicense(@PathVariable("id") String id) {
+//        licenseDao.deleteLicense(id);
+//        return  new RedirectView("/viewLicense");
+//    }
+@DeleteMapping(value = "/licenseDelete/{id}")
+public ResponseEntity<Integer> deleteLicense(@PathVariable("id") String id) {
+    int deleteCount = licenseDao.deleteLicense(id);
+    if (deleteCount > 0) {
+        return ResponseEntity.ok(deleteCount);
+    } else {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(deleteCount);
     }
+}
+
 
     @GetMapping(value = "/getAllCompany")
     @ResponseBody

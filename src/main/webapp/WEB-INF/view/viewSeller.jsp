@@ -216,9 +216,7 @@
 									<h2>Seller List</h2>
 									<ul class="nav navbar-right panel_toolbox">
 										<li class="dropdown"><a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
-											<form id="memberExport">
 												<button onClick="exportTableToExcel()">Export to Excel</button>
-											</form>
 										</a></li>
 									</ul>
 									<ul class="nav navbar-right panel_toolbox">
@@ -260,8 +258,9 @@
 																<td>${listSellerTemp.sellerStatus}</td>
 																<td>${""}</td>
 																<td>
-																	<form action="/deleteSeller/<c:out value='${listSellerTemp.id}'/>" method="get" style="display:inline;">
-																		<input type="submit" value="Delete" onclick="return confirm('Are you sure you want to delete this seller?');" />
+																	<form id="deleteForm-${listSellerTemp.id}" style="display:inline;">
+																		<input type="button" value="Delete"
+																			   onclick="deleteSeller(${listSellerTemp.id})" />
 																	</form>
 																</td>
 															</tr>
@@ -333,6 +332,23 @@
 			if (selectedValue == "2") {
 				$('#membershipNo').val("AM");
 				$(".status").html("");
+			}
+		}
+		function deleteSeller(id) {
+			const contextPath = '<%= request.getContextPath() %>';
+			if (confirm('Are you sure you want to delete this seller?')) {
+				fetch(contextPath + '/deleteSeller/' + id, {
+					method: 'DELETE'
+				})
+						.then(response => response.json())
+						.then(data => {
+							if (data > 0) {
+								window.location.href = contextPath + '/viewSeller';
+							} else {
+								alert('Failed to delete seller');
+							}
+						})
+						.catch(error => console.error('Error:', error));
 			}
 		}
 

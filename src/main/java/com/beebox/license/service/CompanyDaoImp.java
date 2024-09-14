@@ -46,12 +46,13 @@ public class CompanyDaoImp implements CompanyDao {
         return company;
     }
 
-
-      @Override
-      public void deleteCompanyByCode(String code) {
-          String sql = "DELETE FROM warrant.company WHERE code = ?";
-          jdbcTemplate.update(sql, code);
+    @Override
+    public int deleteCompany(int id) {
+        String sql = "DELETE FROM warrant.company WHERE id = ?";
+        int count=jdbcTemplate.update(sql, id);
+        return count;
     }
+
 
     @Override
     public List<Company> findAllByCompany(String individualSearch) {

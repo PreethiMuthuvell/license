@@ -46,9 +46,12 @@ public class SellerDaoImp implements SellerDao {
     }
 
     @Override
-    public void deleteSeller(int id) {
-        String sql = "DELETE FROM seller WHERE id='" + id + "'";
-        jdbcTemplate.update(sql);
+    public int deleteSeller(int id) {
+//        String sql = "DELETE FROM seller WHERE id='" + id + "'";
+//        jdbcTemplate.update(sql);
+        String sql = "DELETE FROM seller WHERE id = ?";
+        int count=jdbcTemplate.update(sql, id);
+        return count;
     }
 
     @Override

@@ -15,7 +15,7 @@ public interface ProductDao {
 
     Product findProductById(int id);
 
-    void deleteProduct(int id);
+    int deleteProduct(int id);
 
     List<Product> findAllProduct(String productName);
 

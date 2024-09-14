@@ -46,9 +46,10 @@ public class ProductDaoImp implements ProductDao {
     }
 
     @Override
-    public void deleteProduct(int id) {
-        String sql = "DELETE FROM product WHERE id='" + id + "'";
-        jdbcTemplate.update(sql);
+    public int deleteProduct(int id) {
+        String sql = "DELETE FROM product  WHERE id = ?";
+        int count=jdbcTemplate.update(sql, id);
+        return count;
     }
 
     @Override

@@ -228,9 +228,7 @@
 									<h2>Company List</h2>
 									<ul class="nav navbar-right panel_toolbox">
 										<li class="dropdown"><a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
-											<form id="memberExport">
 												<button onClick="exportTableToExcel()">Export to Excel</button>
-											</form>
 										</a></li>
 									</ul>
 									<ul class="nav navbar-right panel_toolbox">
@@ -278,12 +276,10 @@
 																<td>${listCompanyTemp.emailId}</td>
 																<td>${listCompanyTemp.statusc}</td>
 																<td>
-																	<form action="/delete/${listCompanyTemp.code}" method="post" style="display:inline;">
-
-																		<input type="submit" value="Delete" onclick="return confirm('Are you sure you want to delete this company?');" />
-																		<input type="hidden" name="_method" value="delete" />
+																	<form id="deleteForm-${listCompanyTemp.id}" style="display:inline;">
+																		<input type="button" value="Delete"
+																			   onclick="deleteCompany('${listCompanyTemp.id}')" />
 																	</form>
-
 																</td>
 															</tr>
 														</c:forEach>
@@ -354,6 +350,23 @@
 			if (selectedValue == "2") {
 				$('#membershipNo').val("AM");
 				$(".status").html("");
+			}
+		}
+		function deleteCompany(code) {
+			const contextPath = '<%= request.getContextPath() %>';
+			if (confirm('Are you sure you want to delete this company?')) {
+				fetch(contextPath + '/delete/' + code, {
+					method: 'DELETE'
+				})
+						.then(response => response.json())
+						.then(data => {
+							if (data > 0) {
+								window.location.href = contextPath + '/viewCompany';
+							} else {
+								alert('Failed to delete company');
+							}
+						})
+						.catch(error => console.error('Error:', error));
 			}
 		}
 

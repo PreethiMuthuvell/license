@@ -5,6 +5,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -84,10 +86,14 @@ public class CompanyController {
 //        return new RedirectView("/viewCompany");
 //    }
 
-    @PostMapping("/delete/{code}")
-    public String deleteCompany(@PathVariable("code") String code, RedirectAttributes redirectAttributes) {
-        companyDao.deleteCompanyByCode(code);
-        redirectAttributes.addFlashAttribute("message", "Company deleted successfully!");
-        return "redirect:/viewCompany";
+    @DeleteMapping(value = "/delete/{id}")
+    public ResponseEntity<Integer> deleteCompany(@PathVariable("id") int id) {
+        int deleteCount = companyDao.deleteCompany(id);
+        if (deleteCount > 0) {
+            return ResponseEntity.ok(deleteCount);
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(deleteCount);
+        }
     }
+
 }

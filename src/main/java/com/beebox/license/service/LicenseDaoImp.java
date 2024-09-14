@@ -118,9 +118,10 @@ public class LicenseDaoImp implements LicenseDao {
     }
 
     @Override
-    public void deleteLicense(String id) {
-        String sql = "DELETE FROM license WHERE id='" + id + "'";
-        jdbcTemplate.update(sql);
+    public int deleteLicense(String id) {
+        String sql = "DELETE FROM license WHERE id = ?";
+        int count=jdbcTemplate.update(sql, id);
+        return count;
     }
 
     @SuppressWarnings("unchecked")

@@ -181,15 +181,15 @@
 									<div class="x_content">
 										<br />
 										<div class="form-horizontal form-label-left input_mask">
-											
+
 											<div class="col-md-2 col-sm-2 col-xs-12 form-group">
-												<a class="title" href="#">Company Name</a> 
+												<a class="title" href="#">Company Name</a>
 												<select class="form-control" id="companyId"  name="companyId">
 													<option value="">Select</option>
 												</select>
 											</div>
 											<div class="col-md-2 col-sm-2 col-xs-12 form-group">
-												<a class="title" href="#">Seller Name</a> 
+												<a class="title" href="#">Seller Name</a>
 												<select class="form-control" id="sellerCode" name="sellerCode">
 												<option value="">Select</option>
 											</select>
@@ -199,7 +199,7 @@
 												<select class="form-control" id="productCode" name="productCode">
 												<option value="">Select</option>
 											</select>
-											</div>											
+											</div>
 <%--											<div class="form-group">--%>
 <%--												<label class="control-label col-md-3 col-sm-3 col-xs-12">--%>
 <%--												</label>--%>
@@ -232,7 +232,6 @@
 									<h2>License List</h2>
 									<ul class="nav navbar-right panel_toolbox">
 										<li class="dropdown"><a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
-												<form id="memberExport">
 													<button onClick="exportTableToExcel()">Export to Excel</button>
 												</form>
 										</a></li>
@@ -288,9 +287,10 @@
 																<td>${license.activateFrom}</td>
 																<td>${license.licenseStatus}</td>
 																<td>
-																<form action="/licenseDelete/<c:out value='${license.id}'/>" method="get" style="display:inline;">
-																	<input type="submit" value="Delete" onclick="return confirm('Are you sure you want to delete this License?');" />
-																</form>
+																	<form id="deleteForm-${license.id}" style="display:inline;">
+																		<input type="button" value="Delete"
+																			   onclick="deleteLicense('${license.id}')" />
+																	</form>
 																</td>
 															</tr>
 														</c:forEach>
@@ -341,54 +341,56 @@
 	<!-- jQuery -->
 	<script type="text/javascript">
 
-	$( document ).ready(function() {
-	console.log( "ready!" );
-	getCompanyDropdown();
-	getProductDropdown();
-	getSellerDropdown();
-});
-     function getCompanyDropdown() {
-    $.ajax({
-		url : "${pageContext.request.contextPath}/getAllCompany",
-		type : "get",
-        success : function(data) {
-			$('#companyId').empty();
-			$("#companyId").append("<option value=Select>Select</option>");
-            $.each(data, function(i, val) {
-                $("#companyId").append("<option value=" + val.companyId + ">" + val.companyName+ "</option>");
-            });
-        }
-    });
-} 
+		$(document).ready(function () {
+			console.log("ready!");
+			getCompanyDropdown();
+			getProductDropdown();
+			getSellerDropdown();
+		});
 
-function getProductDropdown() {
-    $.ajax({
-		url : "${pageContext.request.contextPath}/getAllProduct",
-		type : "get",
-        success : function(data) {
-			$('#productCode').empty();
-			$("#productCode").append("<option value=Select>Select</option>");
-            $.each(data, function(i, val) {
-                $("#productCode").append("<option value=" + val.productId + ">" + val.productName+ "</option>");
-            });
-        }
-    });
-} 
+		function getCompanyDropdown() {
+			   $.ajax({
+					             url : "${pageContext.request.contextPath}/getAllCompany",
+					              type : "get",
+					       success : function(data) {
+				                   $('#companyId').empty();
+				                     $("#companyId").append("<option value=Select>Select</option>");
+				         $.each(data, function(i, val) {
+					                $("#companyId").append("<option value=" + val.companyId + ">" + val.companyName+ "</option>");
+					          });
+				       }
+			  });
+			}
 
-function getSellerDropdown() {
-    $.ajax({
-		url : "${pageContext.request.contextPath}/getAllSeller",
-		type : "get",
-        success : function(data) {
-			$('#sellerCode').empty();
-			$("#sellerCode").append("<option value=Select>Select</option>");
-            $.each(data, function(i, val) {
-                $("#sellerCode").append("<option value=" + val.sellerId + ">" + val.sellerName+ "</option>");
-            });
-        }
-    });
-}
-	function fetchRecords() {
+
+		function getProductDropdown() {
+			    $.ajax({
+					url : "${pageContext.request.contextPath}/getAllProduct",
+					type : "get",
+					success : function(data) {
+						$('#productCode').empty();
+						$("#productCode").append("<option value=Select>Select</option>");
+				            $.each(data, function(i, val) {
+				               $("#productCode").append("<option value=" + val.productId + ">" + val.productName+ "</option>");
+				            });
+				        }
+			 });
+			}
+
+		function getSellerDropdown() {
+			$.ajax({
+				url : "${pageContext.request.contextPath}/getAllSeller",
+				type : "get",
+				success : function(data) {
+					$('#sellerCode').empty();
+					$("#sellerCode").append("<option value=Select>Select</option>");
+					$.each(data, function(i, val) {
+						$("#sellerCode").append("<option value=" + val.sellerId + ">" + val.sellerName+ "</option>");
+					});
+				}
+			});
+		}
+		function fetchRecords() {
 		$.ajax({
 			url: "${pageContext.request.contextPath}/records",
 			type: "get",
@@ -432,7 +434,23 @@ function getSellerDropdown() {
 		}
 	</script>
 	<script>
-
+		function deleteLicense(id) {
+			const contextPath = '<%= request.getContextPath() %>';
+			if (confirm('Are you sure you want to delete this License?')) {
+				fetch(contextPath + '/licenseDelete/' + id, {
+					method: 'DELETE'
+				})
+						.then(response => response.json())
+						.then(data => {
+							if (data > 0) {
+								window.location.href = contextPath + '/viewLicense';
+							} else {
+								alert('Failed to delete license');
+							}
+						})
+						.catch(error => console.error('Error:', error));
+			}
+		}
 			function exportTableToExcel() {
 			var table = document.getElementById("viewMemberList");
 			var workbook = XLSX.utils.table_to_book(table, {sheet: "Sheet1"});

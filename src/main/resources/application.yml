@@ -19,8 +19,5 @@ spring:
     - production
 
 
-  server:
-    error:
-      whitelabel:
-        enabled: false
+
 

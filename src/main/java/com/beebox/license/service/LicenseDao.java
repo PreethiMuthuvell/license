@@ -15,7 +15,7 @@ public interface LicenseDao {
 
     License findLicenseById(String id);
 
-    void deleteLicense(String id);
+    int deleteLicense(String id);
 
     JSONArray getCompanyId();
 

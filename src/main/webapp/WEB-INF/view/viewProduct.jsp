@@ -217,9 +217,7 @@
 									<h2>Product List</h2>
 									<ul class="nav navbar-right panel_toolbox">
 										<li class="dropdown"><a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
-											<form id="memberExport">
 												<button onClick="exportTableToExcel()">Export to Excel</button>
-											</form>
 										</a></li>
 									</ul>
 									<ul class="nav navbar-right panel_toolbox">
@@ -261,8 +259,9 @@
 																<td>${listProductTemp.productStatus}</td>
 																<td>${""}</td>
 															<td>
-																<form action="/productDelete/<c:out value='${listProductTemp.id}'/>" method="get" style="display:inline;">
-																	<input type="submit" value="Delete" onclick="return confirm('Are you sure you want to delete this Product?');" />
+																<form id="deleteForm-${listProductTemp.id}" style="display:inline;">
+																	<input type="button" value="Delete"
+																		   onclick="deleteProduct(${listProductTemp.id})" />
 																</form>
 															</td>
 															</tr>
@@ -334,6 +333,23 @@
 			if (selectedValue == "2") {
 				$('#membershipNo').val("AM");
 				$(".status").html("");
+			}
+		}
+		function deleteProduct(id) {
+			const contextPath = '<%= request.getContextPath() %>';
+			if (confirm('Are you sure you want to delete this Product?')) {
+				fetch(contextPath + '/productDelete/' + id, {
+					method: 'DELETE'
+				})
+						.then(response => response.json())
+						.then(data => {
+							if (data > 0) {
+								window.location.href = contextPath + '/viewProduct';
+							} else {
+								alert('Failed to delete product');
+							}
+						})
+						.catch(error => console.error('Error:', error));
 			}
 		}
 		function exportTableToExcel() {

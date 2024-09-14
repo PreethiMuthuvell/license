@@ -12,7 +12,7 @@ public interface SellerDao {
 
     Seller findSellerById(int id);
 
-    void deleteSeller(int id);
+    int deleteSeller(int id);
 
     List<Seller> findAllSeller(String sellerName);
 
