@@ -73,7 +73,7 @@
 					<div class="navbar nav_title" style="border: 0;">
 						<a href="#" class="site_title"><img
 							src="${pageContext.request.contextPath}/resources/img/tantis_logo.png"
-							height="50" /><span>&nbsp;B-License</span></a>
+							height="50" /><span>&nbsp;Anvil License</span></a>
 					</div>
 
 					<div class="clearfix"></div>
@@ -98,13 +98,11 @@
 										<li><a href="${pageContext.request.contextPath}/addSellers">Add Seller</a></li>
 										<li><a href="${pageContext.request.contextPath}/viewSeller">View Seller</a></li>
 									</ul></li>
-								<li><a><i class="fa fa-desktop"></i> Product Info <span
-										class="fa fa-chevron-down"></span></a>
-									<ul class="nav child_menu">
-										<li><a href="${pageContext.request.contextPath}/addProducts">Add Prodcut</a></li>
-										<li><a href="${pageContext.request.contextPath}/viewProduct">View Prodcut</a></li>
-
-									</ul></li>
+								<li>
+									<a href="${pageContext.request.contextPath}/addProducts">
+										<i class="fa fa-desktop"></i> Product Info
+									</a>
+								</li>
 								<li><a><i class="fa fa-table"></i> Activation <span
 										class="fa fa-chevron-down"></span></a>
 									<ul class="nav child_menu">
@@ -150,74 +148,12 @@
 				<div class="">
 					<div class="row">
 						<div class="col-md-12 col-sm-12 col-xs-12">
-							<form action="searchProduct" method="post" name="searchProduct"
-								id="searchProduct">
-								<div class="x_panel">
-									<div class="x_title">
-										<h2>
-											Search Product<span id="SecondsUntilExpire"></span>
-										</h2>
-										<ul class="nav navbar-right panel_toolbox">
-											<li><a class="collapse-link"><i
-													class="fa fa-chevron-up"></i></a></li>
-											<li class="dropdown"><a href="#" class="dropdown-toggle"
-												data-toggle="dropdown" role="button" aria-expanded="false"><i
-													class="fa fa-wrench"></i></a>
-												<ul class="dropdown-menu" role="menu">
-													<li><a href="#">Settings 1</a></li>
-													<li><a href="#">Settings 2</a></li>
-												</ul></li>
-											<li><a class="close-link"><i class="fa fa-close"></i></a></li>
-										</ul>
-										<div class="clearfix"></div>
-									</div>
-									<div class="x_content">
-										<br />
-										<div class="form-horizontal form-label-left input_mask">
-											
-										
-											<div class="col-md-2 col-sm-2 col-xs-12 form-group">
-												<a class="title" href="#">Product Name</a> <input type="text"
-													class="form-control"
-													name="productName" id="productName" maxlength="60" />
-
-											</div>
-
-											<div class="col-md-2 col-sm-2 col-xs-12 form-group">
-												<br>
-												<a type="reset"
-													href="${pageContext.request.contextPath}/viewProduct"
-													onclick="window.location.reload();"
-													class="btn btn-primary">Reset</a> <input type="submit"
-													name="butn" value="Submit" title="Search the Records"
-													class="btn btn-success" onclick="return(validate());" />
-											</div>
-																				
-											<div class="form-group">
-												<label class="control-label col-md-3 col-sm-3 col-xs-12">
-												</label>
-												<div class="col-md-9 col-sm-9 col-xs-12">
-													<span id="my-error-message-container1"
-														style="display: none; color: red;"></span>
-												</div>
-											</div>
-
-											
-										</div>
-									</div>
-								</div>
-							</form>
-						</div>
-					</div>
-					<div class="clearfix"></div>
-					<div class="row">
-						<div class="col-md-12 col-sm-12 col-xs-12">
 							<div class="x_panel">
 								<div class="x_title">
 									<h2>Product List</h2>
 									<ul class="nav navbar-right panel_toolbox">
 										<li class="dropdown"><a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
-												<button onClick="exportTableToExcel()">Export to Excel</button>
+												<button onClick="exportTableToExcel()" class="btn btn-primary">Export to Excel</button>
 										</a></li>
 									</ul>
 									<ul class="nav navbar-right panel_toolbox">
@@ -244,9 +180,8 @@
 															<th class="column-title">No</th>
 															<th class="column-title">Product Name</th>
 															<th class="column-title">Code</th>
-															<th class="column-title no-link last">Status</th>
 															<th class="column-title">License Sold</th>
-															<th class="column-title">Delete</th>
+															<th class="column-title no-link last">Status</th>
 														</tr>
 													</thead>
 													<tbody>
@@ -256,14 +191,8 @@
 																<td>${status.index + 1}</td>
 																<td><a style="color: blue;" href="productUpdate/<c:out value='${listProductTemp.id}'/>">${listProductTemp.name}</a></td>
 																<td>${listProductTemp.code}</td>
-																<td>${listProductTemp.productStatus}</td>
 																<td>${""}</td>
-															<td>
-																<form id="deleteForm-${listProductTemp.id}" style="display:inline;">
-																	<input type="button" value="Delete"
-																		   onclick="deleteProduct(${listProductTemp.id})" />
-																</form>
-															</td>
+																<td>${listProductTemp.productStatus}</td>
 															</tr>
 														</c:forEach>
 													</tbody>
@@ -333,23 +262,6 @@
 			if (selectedValue == "2") {
 				$('#membershipNo').val("AM");
 				$(".status").html("");
-			}
-		}
-		function deleteProduct(id) {
-			const contextPath = '<%= request.getContextPath() %>';
-			if (confirm('Are you sure you want to delete this Product?')) {
-				fetch(contextPath + '/productDelete/' + id, {
-					method: 'DELETE'
-				})
-						.then(response => response.json())
-						.then(data => {
-							if (data > 0) {
-								window.location.href = contextPath + '/viewProduct';
-							} else {
-								alert('Failed to delete product');
-							}
-						})
-						.catch(error => console.error('Error:', error));
 			}
 		}
 		function exportTableToExcel() {

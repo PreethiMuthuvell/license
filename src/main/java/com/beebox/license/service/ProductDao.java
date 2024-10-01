@@ -2,6 +2,7 @@ package com.beebox.license.service;
 
 import java.util.List;
 
+import com.beebox.license.entity.Company;
 import org.springframework.stereotype.Service;
 
 import com.beebox.license.entity.Product;
@@ -17,7 +18,7 @@ public interface ProductDao {
 
     int deleteProduct(int id);
 
-    List<Product> findAllProduct(String productName);
+    List<Product> getAllProducts();
 
-	
+    boolean isCodeExists(String code);
 }

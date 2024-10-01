@@ -61,7 +61,7 @@
 					<div class="navbar nav_title" style="border: 0;">
 						<a href="#" class="site_title"><img
 							src="${pageContext.request.contextPath}/resources/img/tantis_logo.png"
-							height="50" /><span>&nbsp;B-License</span></a>
+							height="50" /><span>&nbsp;Anvil License</span></a>
 					</div>
 
 					<div class="clearfix"></div>
@@ -86,13 +86,11 @@
 										<li><a href="${pageContext.request.contextPath}/addSellers">Add Seller</a></li>
 										<li><a href="${pageContext.request.contextPath}/viewSeller">View Seller</a></li>
 									</ul></li>
-								<li><a><i class="fa fa-desktop"></i> Product Info <span
-										class="fa fa-chevron-down"></span></a>
-									<ul class="nav child_menu">
-										<li><a href="${pageContext.request.contextPath}/addProducts">Add Prodcut</a></li>
-										<li><a href="${pageContext.request.contextPath}/viewProduct">View Prodcut</a></li>
-
-									</ul></li>
+								<li>
+									<a href="${pageContext.request.contextPath}/addProducts">
+										<i class="fa fa-desktop"></i> Product Info
+									</a>
+								</li>
 								<li><a><i class="fa fa-table"></i> Activation <span
 										class="fa fa-chevron-down"></span></a>
 									<ul class="nav child_menu">
@@ -141,7 +139,7 @@
 						<div class="col-md-12 col-sm-12 col-xs-12">
 							<div class="x_panel">
 								<div class="x_title">
-									<h2>Add Product</h2>
+									<h2>Edit Product</h2>
 									<div class="clearfix"></div>
 								</div>
 								<form method="POST" name="${pageContext.request.contextPath}/addProduct" id="addProduct"
@@ -168,7 +166,7 @@
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control"
 															name="code" maxlength="60" id="code" value="${product.code}"
-															>
+															   onblur="checkCode()">
 														<span id="codeError" class="error"></span>
 													</div>
 												</div>
@@ -198,7 +196,7 @@
 									<div class="ln_solid"></div>
 									<div class="form-group">
 										<div class="col-md-6 col-sm-6 col-xs-12 col-md-offset-3">
-											<button class="btn btn-primary" onClick="history.go(0);"
+											<button class="btn btn-primary" onClick="window.location.href='${pageContext.request.contextPath}/viewProduct';"
 												type="button">Cancel</button>
 <%--											<button class="btn btn-primary"--%>
 <%--												onClick="window.location.reload();" type="reset">Reset</button>--%>
@@ -453,14 +451,18 @@
 						required: true,
 						maxlength: 300
 					},
+					productStatus: {
+						required: true,
+						maxlength: 300
+					},
 				},
 				messages: {
 					name: {
-						required: "Please enter the company name",
+						required: "Please enter the product name",
 						maxlength: "Name can be a maximum of 60 characters"
 					},
 					code: {
-						required: "Please enter the company code",
+						required: "Please enter the product code",
 						maxlength: "Code can be a maximum of 60 characters"
 					},
 					mobile: {
@@ -473,6 +475,10 @@
 						required: "Please enter the address",
 						maxlength: "Address can be a maximum of 300 characters"
 					},
+					productStatus: {
+						required: "Please select the status",
+						maxlength: "Status can be a maximum of 60 characters"
+					},
 				},
 				errorPlacement: function(error, element) {
 					var errorMsg = element.attr('id') + "Error";
@@ -480,6 +486,31 @@
 				}
 			});
 		});
+
+		function checkCode() {
+			const code = $('#code').val();
+			const contextPath = '<%= request.getContextPath() %>';
+			if (code) {
+				$.ajax({
+					url: `${contextPath}/checkProductCode`,
+					type: 'GET',
+					data: { code: code },
+					success: function(data) {
+						if (data) {
+							alert("Code already exists!");
+						} else {
+							console.log("Code is unique.");
+						}
+					},
+					error: function(xhr, status, error) {
+						console.error('Error:', error);
+					}
+				});
+			} else {
+				console.log("Code input is empty.");
+
+			}
+		}
 	</script>
 
 	<style>
@@ -489,6 +520,9 @@
 		.error {
 			color: red;
 			display: block;
+		}
+		.form-control {
+			color: black;
 		}
 	</style>
 </body>

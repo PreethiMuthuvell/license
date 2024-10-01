@@ -15,6 +15,7 @@ public class ProductRowMapper implements RowMapper<Product> {
         product.setName(rs.getString("name"));
         product.setCode(rs.getString("code"));
         product.setProductStatus(rs.getString("status"));
+        product.setProductSold(rs.getString("productSold"));
         return product;
     }
 

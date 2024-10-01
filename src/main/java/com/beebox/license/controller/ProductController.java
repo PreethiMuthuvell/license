@@ -26,7 +26,7 @@ public class ProductController {
         productDao.saveOrUpdate(c);
         List<Product> product = productDao.findAll();
         model.addObject("listProduct", product);
-        model.setViewName("viewProduct");
+        model.setViewName("addProduct");
         return model;
     }
 
@@ -35,16 +35,8 @@ public class ProductController {
         ModelAndView productModel = new ModelAndView();
         List<Product> product = productDao.findAll();
         productModel.addObject("listProduct", product);
-        productModel.setViewName("viewProduct");
+        productModel.setViewName("addProduct");
         return productModel;
-    }
-
-    @PostMapping(value = "/searchProduct")
-    public ModelAndView findMemberByMutiple(@RequestParam("productName") String productName, ModelAndView model) throws IOException {
-        List<Product> product = productDao.findAllProduct(productName);
-        model.addObject("listProduct", product);
-        model.setViewName("viewProduct");
-        return model;
     }
 
     @GetMapping(value = "/productUpdate/{id}")
@@ -62,6 +54,12 @@ public class ProductController {
         } else {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(deleteCount);
         }
+    }
+    @GetMapping("/checkProductCode")
+    public ResponseEntity<Boolean> checkProductrCodeExists(@RequestParam("code") String code) {
+        System.out.println("Received phone number for checking: " + code);
+        boolean codeExists = productDao.isCodeExists(code);
+        return ResponseEntity.ok(codeExists); // Return true if GST exists, false otherwise
     }
 
 

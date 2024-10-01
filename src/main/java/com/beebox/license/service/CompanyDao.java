@@ -17,4 +17,17 @@ public interface CompanyDao {
     List<Company> findAllByCompany(String individualSearch);
 
 
+    List<Company> getAllCompanies();
+
+    List<Company> findActive();
+
+    boolean isPhoneExists(String phone);
+
+    boolean isGstExists(String gst);
+
+    boolean isCodeExists(String code);
+
+    boolean isPhoneExists1(String phone);
+
+    boolean isPanExists(String pan);
 }

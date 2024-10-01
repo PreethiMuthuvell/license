@@ -61,7 +61,7 @@
 					<div class="navbar nav_title" style="border: 0;">
 						<a href="#" class="site_title"><img
 							src="${pageContext.request.contextPath}/resources/img/tantis_logo.png"
-							height="50" /><span>&nbsp;B-License</span></a>
+							height="50" /><span>&nbsp; Anvil License</span></a>
 					</div>
 
 					<div class="clearfix"></div>
@@ -86,13 +86,11 @@
 										<li><a href="${pageContext.request.contextPath}/addSellers">Add Seller</a></li>
 										<li><a href="${pageContext.request.contextPath}/viewSeller">View Seller</a></li>
 									</ul></li>
-								<li><a><i class="fa fa-desktop"></i> Product Info <span
-										class="fa fa-chevron-down"></span></a>
-									<ul class="nav child_menu">
-										<li><a href="${pageContext.request.contextPath}/addProducts">Add Prodcut</a></li>
-										<li><a href="${pageContext.request.contextPath}/viewProduct">View Prodcut</a></li>
-
-									</ul></li>
+								<li>
+									<a href="${pageContext.request.contextPath}/addProducts">
+										<i class="fa fa-desktop"></i> Product Info
+									</a>
+								</li>
 								<li><a><i class="fa fa-table"></i> Activation <span
 										class="fa fa-chevron-down"></span></a>
 									<ul class="nav child_menu">
@@ -142,7 +140,7 @@
 						<div class="col-md-12 col-sm-12 col-xs-12">
 							<div class="x_panel">
 								<div class="x_title">
-									<h2>Add Company</h2>
+									<h2>Add Company <span class="required" style="color: red;">*</span></h2>
 									<div class="clearfix"></div>
 								</div>
 								<form method="POST" name="addCompany" id="addCompany"
@@ -154,7 +152,6 @@
 											<div class="form-horizontal form-label-left">
 												<div class="form-group">
 													<label class="control-label col-md-3 col-sm-3 col-xs-12">Name
-														<span class="required">*</span>
 													</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control"
@@ -164,33 +161,33 @@
 													</div>
 												</div>
 												<div class="form-group">
-													<label class="control-label col-md-3 col-sm-3 col-xs-12">Code <span class="required">*</span>
+													<label class="control-label col-md-3 col-sm-3 col-xs-12">Code
 													</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control"
-															name="code" maxlength="60" id="code"
+															name="code" maxlength="60" id="code" onblur="checkCode()"
 															>
 														<span id="codeError" class="error"></span>
 													</div>
 												</div>
 												<div class="form-group">
 													<label class="control-label col-md-3 col-sm-3 col-xs-12">
-														Mobile No<span class="required">*</span>
+														Mobile No
 													</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control"
-															name="mobile" id="mobile"
+															name="mobile" id="mobile" onblur="checkPhone()"
 															>
 														<span id="mobileError" class="error"></span>
 													</div>
 												</div>
-
+												<p id="phoneDisplay"></p>
 												<div class="form-group">
 													<label class="control-label col-md-3 col-sm-3 col-xs-12">Alternative No
 													</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control" name="mobile1"
-															id="mobile1" maxlength="10" >
+															id="mobile1"  onblur="checkPhone1()" >
 
 													</div>
 												</div>
@@ -201,12 +198,12 @@
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control" maxlength="60"
 															name="emailId" id="emailId" >
+                                                        <span id="emailIdError" class="error"></span>
 													</div>
 												</div>
 
                                                 <div class="form-group">
 													<label class="control-label col-md-3 col-sm-3 col-xs-12">Address
-														<span class="required">*</span>
 													</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<textarea class="form-control" name="address" rows="3"
@@ -229,6 +226,7 @@
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control" name="city"
 															maxlength="20" id="city" >
+														<span id="cityError" class="error"></span>
 													</div>
 												</div>
 												<div class="form-group">
@@ -238,6 +236,7 @@
 														<input type="text" class="form-control" maxlength="60"
 															name="pincode" id="pincode"
 															>
+														<span id="pincodeError" class="error"></span>
 													</div>
 												</div>
 												<div class="form-group">
@@ -247,6 +246,7 @@
 														<input type="text" class="form-control" maxlength="60"
 															name="state" id="state"
 															>
+														<span id="stateError" class="error"></span>
 													</div>
 												</div>
 												<div class="form-group">
@@ -254,8 +254,9 @@
 														</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control" maxlength="60"
-															name="panno" id="panno"
+															name="panno" id="panno" onblur="checkPan()"
 															>
+														<span id="pannoError" class="error"></span>
 													</div>
 												</div>
 												<div class="form-group">
@@ -263,8 +264,9 @@
 													</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control" maxlength="60"
-															name="gstin" id="gstin"
+															name="gstin" id="gstin" onblur="checkGst()"
 															>
+														<span id="gstinError" class="error"></span>
 													</div>
 												</div>
 
@@ -275,6 +277,7 @@
 														<input type="text" class="form-control" maxlength="60"
 															name="userName" id="userName"
 															>
+														<span id="userNameError" class="error"></span>
 													</div>
 												</div>
 
@@ -285,12 +288,13 @@
 														<input type="text" class="form-control" maxlength="60"
 															name="userContact" id="userContact"
 															>
+														<span id="userContactError" class="error"></span>
 													</div>
 												</div>
 
 												<div class="form-group">
 													<label class="control-label col-md-3 col-sm-3 col-xs-12">Status
-														</label>
+													</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<select class="form-control" id="statusc"
 															name="statusc">
@@ -298,6 +302,7 @@
 															<option value="Active">Active</option>
 															<option value="In Active">In Active</option>
 														</select>
+														<span id="statuscError" class="error"></span>
 													</div>
 												</div>
 											</div>
@@ -387,187 +392,6 @@
 	<script type='text/javascript'
 		src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.5.0/js/bootstrap-datepicker.min.js"></script>
 	<script src="${contextPath}/resources/build/js/custom.min.js"></script>
-<%--	<script type="text/javascript">--%>
-<%--		function GetSelectedPayMode(ddlSuggestion) {--%>
-<%--			var selectedValue = modeofPayment.value;--%>
-<%--			if (selectedValue == "Cheque") {--%>
-<%--				document.getElementById("chequeDiv").style.display = "block";--%>
-<%--			} else {--%>
-<%--				document.getElementById("chequeDiv").style.display = "none";--%>
-<%--			}--%>
-
-<%--			if (selectedValue == "CreditCard") {--%>
-<%--				document.getElementById("creditCardDiv").style.display = "block";--%>
-<%--			} else {--%>
-<%--				document.getElementById("creditCardDiv").style.display = "none";--%>
-<%--			}--%>
-
-<%--			if (selectedValue == "DD") {--%>
-<%--				document.getElementById("ddDiv").style.display = "block";--%>
-<%--			} else {--%>
-<%--				document.getElementById("ddDiv").style.display = "none";--%>
-<%--			}--%>
-
-<%--			if (selectedValue == "NEFT") {--%>
-<%--				document.getElementById("neftDiv").style.display = "";--%>
-<%--			} else {--%>
-<%--				document.getElementById("neftDiv").style.display = "none";--%>
-<%--			}--%>
-<%--		}--%>
-<%--		$(".classdate").datepicker({--%>
-<%--			calendarWeeks : true,--%>
-<%--			todayHighlight : true,--%>
-<%--			autoclose : true,--%>
-<%--			format : 'dd-mm-yyyy',--%>
-<%--		})--%>
-<%--		$(window)--%>
-<%--				.load(--%>
-<%--						function() {--%>
-<%--							$("input[name='register']")--%>
-<%--									.click(--%>
-<%--											function() {--%>
-<%--												$('#registerHide')--%>
-<%--														.css(--%>
-<%--																'display',--%>
-<%--																($(this).val() === 'register') ? 'block'--%>
-<%--																		: 'none');--%>
-<%--												$('#registerShow')--%>
-<%--														.css(--%>
-<%--																'display',--%>
-<%--																($(this).val() === 'register') ? 'block'--%>
-<%--																		: 'none');--%>
-
-<%--											});--%>
-<%--						});--%>
-<%--		$(document)--%>
-<%--				.ready(--%>
-<%--						function() {--%>
-<%--							$("#createApplication")--%>
-<%--									.validate(--%>
-<%--											{--%>
-<%--												rules : {--%>
-<%--													memberName : "required",--%>
-<%--													applicationNo : "required",--%>
-<%--													applicationDate : "required",--%>
-<%--													emailId : "required",--%>
-<%--													applicationFees : "required",--%>
-<%--													applicantNo : "required",--%>
-<%--													applicantNo : {--%>
-<%--														required : true,--%>
-<%--														minlength : 10,--%>
-<%--														maxlength : 10,--%>
-<%--														number : true--%>
-<%--													},--%>
-<%--													modeofPayment : "required",--%>
-<%--													total : "required",--%>
-<%--													chequeNo : "required",--%>
-<%--													chequeDate : "required",--%>
-<%--													chequeBankname : "required",--%>
-<%--													chequeBranchname : "required",--%>
-<%--													ddNo : "required",--%>
-<%--													ddDate : "required",--%>
-<%--													ddBankname : "required",--%>
-<%--													neftDate : "required",--%>
-<%--													neftTransNo : "required",--%>
-<%--													ccDate : "required",--%>
-<%--													ccTransNo : "required"--%>
-<%--												},--%>
-<%--												messages : {--%>
-<%--													memberName : "Please enter your member Name",--%>
-<%--													applicationNo : "Please enter your Application No",--%>
-<%--													applicationDate : "Please enter your Application Date",--%>
-<%--													emailId : "Please enter your email Id",--%>
-<%--													applicationFees : "Please enter your Fee",--%>
-<%--													applicantNo : "Please enter your mobile number",--%>
-<%--													applicantNo : {--%>
-<%--														required : "Please enter a mobile number",--%>
-<%--														minlength : "Please enter valid mobile number",--%>
-<%--														maxlength : "Please enter maximum 10 number",--%>
-<%--														number : "Enter number only"--%>
-<%--													},--%>
-<%--													modeofPayment : "Please Select your Payment Mode",--%>
-<%--													total : "Please enter your total",--%>
-<%--													chequeDate : "Please select your  Cheque Date",--%>
-<%--													chequeBankname : "Please enter your  Bank Name",--%>
-<%--													chequeBranchname : "Please enter your  Branch Name",--%>
-<%--													ddNo : "Please enter your  ddNo",--%>
-<%--													ddDate : "Please select your  ddDate",--%>
-<%--													ddBankname : "Please enter your  ddBankname",--%>
-<%--													neftDate : "Please select your  neftDate",--%>
-<%--													neftTransNo : "Please enter your  neftTransNo",--%>
-<%--													ccDate : "Please select your  ccDate",--%>
-<%--													ccTransNo : "Please enter your  ccTransNo",--%>
-<%--													amount : "Please enter your  amount",--%>
-<%--													modeofPayment : "Please select your amount",--%>
-<%--													total : "Please enter your total amount"--%>
-<%--												},--%>
-<%--												errorElement : "em",--%>
-<%--												errorPlacement : function(--%>
-<%--														error, element) {--%>
-<%--													// Add the `help-block` class to the error element--%>
-<%--													error--%>
-<%--															.addClass("help-block");--%>
-
-<%--													if (element.prop("type") === "checkbox") {--%>
-<%--														error--%>
-<%--																.insertAfter(element--%>
-<%--																		.parent("label"));--%>
-<%--													} else {--%>
-<%--														error--%>
-<%--																.insertAfter(element);--%>
-<%--													}--%>
-<%--												},--%>
-<%--												highlight : function(element,--%>
-<%--														errorClass, validClass) {--%>
-<%--													$(element)--%>
-<%--															.parents(--%>
-<%--																	".col-sm-9")--%>
-<%--															.addClass(--%>
-<%--																	"has-error")--%>
-<%--															.removeClass(--%>
-<%--																	"has-success");--%>
-<%--												},--%>
-<%--												unhighlight : function(element,--%>
-<%--														errorClass, validClass) {--%>
-<%--													$(element)--%>
-<%--															.parents(--%>
-<%--																	".col-sm-9")--%>
-<%--															.addClass(--%>
-<%--																	"has-success")--%>
-<%--															.removeClass(--%>
-<%--																	"has-error");--%>
-<%--												}--%>
-<%--											});--%>
-<%--						});--%>
-<%--	</script>--%>
-<%--	<script>--%>
-<%--		document.getElementById('addCompany').addEventListener('submit', function(event) {--%>
-<%--			event.preventDefault();--%>
-<%--			document.getElementById('nameError').textContent = '';--%>
-<%--			var name = document.getElementById('name').value.trim();--%>
-<%--			var code = document.getElementById('code').value.trim();--%>
-<%--			var mobile = document.getElementById('mobile').value.trim();--%>
-<%--			var address = document.getElementById('address').value.trim();--%>
-<%--			var isValid = true;--%>
-<%--			if (name === '') {--%>
-<%--				document.getElementById('nameError').textContent = 'Name is required';--%>
-<%--				isValid = false;--%>
-<%--			}--%>
-<%--			if (code === '') {--%>
-<%--				document.getElementById('codeError').textContent = 'Code is required';--%>
-<%--				isValid = false;--%>
-<%--			}--%>
-<%--			if (mobile === '') {--%>
-<%--				document.getElementById('mobileError').textContent = 'Mobile is required';--%>
-<%--				isValid = false;--%>
-<%--			}--%>
-<%--			if (address === '') {--%>
-<%--				document.getElementById('addressError').textContent = 'Address is required';--%>
-<%--				isValid = false;--%>
-<%--			}--%>
-
-<%--		});--%>
-<%--	</script>--%>
 	<script>
 		$(document).ready(function() {
 			$("#addCompany").validate({
@@ -586,14 +410,52 @@
 						minlength: 10,
 						maxlength: 10
 					},
+					mobile1: {
+						required: true,
+						number: true,
+						minlength: 10,
+						maxlength: 10
+					},
 					address: {
 						required: true,
 						maxlength: 300
 					},
+					statusc: {
+						required: true,
+						maxlength: 300
+					},
 					emailId: {
-						email: true,
+						required: true,
 						maxlength: 60
-					}
+					},
+					city:{
+						required: true,
+						maxlength: 60
+					},
+					pincode:{
+						required: true,
+						maxlength: 60
+					},
+					state:{
+						required: true,
+						maxlength: 60
+					},
+					panno:{
+						required: true,
+						maxlength: 60
+					},
+					gstin:{
+						required: true,
+						maxlength: 60
+					},
+					userName:{
+						required: true,
+						maxlength: 60
+					},
+					userContact:{
+						required: true,
+						maxlength: 60
+					},
 				},
 				messages: {
 					name: {
@@ -610,14 +472,54 @@
 						minlength: "Mobile number should be 10 digits",
 						maxlength: "Mobile number should be 10 digits"
 					},
+					mobile1: {
+						required: "Please enter the mobile number",
+						number: "Please enter a valid mobile number",
+						minlength: "Mobile number should be 10 digits",
+						maxlength: "Mobile number should be 10 digits"
+					},
+
 					address: {
 						required: "Please enter the address",
 						maxlength: "Address can be a maximum of 300 characters"
 					},
+
+					statusc: {
+						required: "Please select the status",
+						maxlength: "Status can be a maximum of 60 characters"
+					},
 					emailId: {
 						email: "Please enter a valid email address",
 						maxlength: "Email can be a maximum of 60 characters"
-					}
+					},
+					city: {
+						city: "Please enter a city",
+						maxlength: "Email can be a maximum of 60 characters"
+					},
+					pincode: {
+						pincode: "Please enter a pincode",
+						maxlength: "Email can be a maximum of 60 characters"
+					},
+					state: {
+						email: "Please enter a state",
+						maxlength: "Email can be a maximum of 60 characters"
+					},
+					panno: {
+						email: "Please enter a panno",
+						maxlength: "Email can be a maximum of 60 characters"
+					},
+					gstin: {
+						email: "Please enter a gstin",
+						maxlength: "Email can be a maximum of 60 characters"
+					},
+					userName: {
+						email: "Please enter a userName",
+						maxlength: "Email can be a maximum of 60 characters"
+					},
+					userContact: {
+						email: "Please enter a userContact",
+						maxlength: "Email can be a maximum of 60 characters"
+					},
 				},
 				errorPlacement: function(error, element) {
 					var errorMsg = element.attr('id') + "Error";
@@ -625,7 +527,132 @@
 				}
 			});
 		});
+
+			function checkGst() {
+				const gstin = $('#gstin').val();
+				const contextPath = '<%= request.getContextPath() %>';
+				if (gstin) {
+					$.ajax({
+						url: `${contextPath}/checkgst`,
+						type: 'GET',
+						data: { gstin: gstin },
+						success: function(data) {
+							if (data) {
+								alert("Gst already exists!");
+							} else {
+								console.log("Gst is unique.");
+							}
+						},
+						error: function(xhr, status, error) {
+							console.error('Error:', error);
+						}
+					});
+				} else {
+					console.log("Gst input is empty.");
+
+				}
+		}
+		function checkCode() {
+			const code = $('#code').val();
+			const contextPath = '<%= request.getContextPath() %>';
+			if (code) {
+				$.ajax({
+					url: `${contextPath}/checkcode`,
+					type: 'GET',
+					data: { code: code },
+					success: function(data) {
+						if (data) {
+							alert("Code already exists!");
+						} else {
+							console.log("Code is unique.");
+						}
+					},
+					error: function(xhr, status, error) {
+						console.error('Error:', error);
+					}
+				});
+			} else {
+				console.log("Code input is empty.");
+
+			}
+		}
+
+		function checkPhone() {
+			const phone = $('#mobile').val();
+			const contextPath = '<%= request.getContextPath() %>';
+			if (phone) {
+				$.ajax({
+					url: `${contextPath}/checkphone`,
+					type: 'GET',
+					data: { phone: phone },
+					success: function(data) {
+						if (data) { // Check if the phone exists
+							alert("Phone already exists!");
+						} else {
+							console.log("Phone number is unique.");
+						}
+					},
+					error: function(xhr, status, error) {
+						console.error('Error:', error);
+					}
+				});
+			} else {
+				console.log("Phone number input is empty.");
+				$('#phoneDisplay').text("");
+			}
+		}
+		function checkPhone1() {
+			const phone = $('#mobile1').val();
+			const contextPath = '<%= request.getContextPath() %>';
+			if (phone) {
+				$.ajax({
+					url: `${contextPath}/checkphone1`,
+					type: 'GET',
+					data: { phone: phone },
+					success: function(data) {
+						if (data) { // Check if the phone exists
+							alert("Phone already exists!");
+						} else {
+							console.log("Phone number is unique.");
+						}
+					},
+					error: function(xhr, status, error) {
+						console.error('Error:', error);
+					}
+				});
+			} else {
+				console.log("Phone number input is empty.");
+				$('#phoneDisplay').text("");
+			}
+		}
+		function checkPan() {
+			const panno = $('#panno').val();
+			const contextPath = '<%= request.getContextPath() %>';
+			if (panno) {
+				$.ajax({
+					url: `${contextPath}/checkpan`,
+					type: 'GET',
+					data: { panno: panno },
+					success: function(data) {
+						if (data) { // Check if the pan exists
+							alert("Pan Number already exists!");
+						} else {
+							console.log("Pan Number is unique.");
+						}
+					},
+					error: function(xhr, status, error) {
+						console.error('Error:', error);
+					}
+				});
+			} else {
+				console.log("Pan number input is empty.");
+				$('#phoneDisplay').text("");
+			}
+		}
+
+
 	</script>
+
 
 	<style>
 	.required {
@@ -634,6 +661,9 @@
 	.error {
 		color: red;
 		display: block;
+	}
+	.form-control {
+		color: black;
 	}
 </style>
 

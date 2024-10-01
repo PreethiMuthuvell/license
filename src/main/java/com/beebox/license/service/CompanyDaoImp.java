@@ -1,5 +1,6 @@
 package com.beebox.license.service;
 
+import java.util.Collections;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -7,6 +8,8 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 import com.beebox.license.entity.Company;
+
+import javax.management.Query;
 
 @Repository
 public class CompanyDaoImp implements CompanyDao {
@@ -61,5 +64,53 @@ public class CompanyDaoImp implements CompanyDao {
         return company;
     }
 
+    @Override
+    public List<Company> getAllCompanies() {
+        String sql = "SELECT * FROM warrant.company";
+        List<Company> companyList = jdbcTemplate.query(sql, new CompanyRowMapper());
+        return companyList;
+    }
+
+    @Override
+    public List<Company> findActive() {
+        String sql = "SELECT id, name, code, mobile, mobile1, address, city, pincode, state, emailid, panno, tanno, gstin, username, usercontact, status, ent_by, ent_date, mod_by, mod_date FROM warrant.company WHERE status='Active'";
+        List<Company> company = jdbcTemplate.query(sql, new CompanyRowMapper());
+        return company;
+    }
+
+    @Override
+    public boolean isPhoneExists(String mobile) {
+        String sql = "SELECT COUNT(*) FROM warrant.company WHERE mobile = ?";
+        Integer count = jdbcTemplate.queryForObject(sql, new Object[]{mobile}, Integer.class);
+        return count != null && count > 0;
+    }
+
+    @Override
+    public boolean isGstExists(String gstin) {
+        String sql = "SELECT COUNT(*) FROM warrant.company WHERE gstin = ?";
+        Integer count = jdbcTemplate.queryForObject(sql, new Object[]{gstin}, Integer.class);
+        return count != null && count > 0;
+    }
+
+    @Override
+    public boolean isCodeExists(String code) {
+        String sql = "SELECT COUNT(*) FROM warrant.company WHERE code = ?";
+        Integer count = jdbcTemplate.queryForObject(sql, new Object[]{code}, Integer.class);
+        return count != null && count > 0;
+    }
+
+    @Override
+    public boolean isPhoneExists1(String mobile1) {
+        String sql = "SELECT COUNT(*) FROM warrant.company WHERE mobile1 = ?";
+        Integer count = jdbcTemplate.queryForObject(sql, new Object[]{mobile1}, Integer.class);
+        return count != null && count > 0;
+    }
+
+    @Override
+    public boolean isPanExists(String panno) {
+        String sql = "SELECT COUNT(*) FROM warrant.company WHERE panno = ?";
+        Integer count = jdbcTemplate.queryForObject(sql, new Object[]{panno}, Integer.class);
+        return count != null && count > 0;
+    }
 
 }

@@ -75,7 +75,7 @@
 					<div class="navbar nav_title" style="border: 0;">
 						<a href="#" class="site_title"><img
 							src="${pageContext.request.contextPath}/resources/img/tantis_logo.png"
-							height="50" /><span>&nbsp;B-License</span></a>
+							height="50" /><span>&nbsp;Anvil License</span></a>
 					</div>
 
 					<div class="clearfix"></div>
@@ -100,13 +100,11 @@
 										<li><a href="${pageContext.request.contextPath}/addSellers">Add Seller</a></li>
 										<li><a href="${pageContext.request.contextPath}/viewSeller">View Seller</a></li>
 									</ul></li>
-								<li><a><i class="fa fa-desktop"></i> Product Info <span
-										class="fa fa-chevron-down"></span></a>
-									<ul class="nav child_menu">
-										<li><a href="${pageContext.request.contextPath}/addProducts">Add Prodcut</a></li>
-										<li><a href="${pageContext.request.contextPath}/viewProduct">View Prodcut</a></li>
-
-									</ul></li>
+								<li>
+									<a href="${pageContext.request.contextPath}/addProducts">
+										<i class="fa fa-desktop"></i> Product Info
+									</a>
+								</li>
 								<li><a><i class="fa fa-table"></i> Activation <span
 										class="fa fa-chevron-down"></span></a>
 									<ul class="nav child_menu">
@@ -160,15 +158,6 @@
 											Search Company<span id="SecondsUntilExpire"></span>
 										</h2>
 										<ul class="nav navbar-right panel_toolbox">
-											<li><a class="collapse-link"><i
-													class="fa fa-chevron-up"></i></a></li>
-											<li class="dropdown"><a href="#" class="dropdown-toggle"
-												data-toggle="dropdown" role="button" aria-expanded="false"><i
-													class="fa fa-wrench"></i></a>
-												<ul class="dropdown-menu" role="menu">
-													<li><a href="#">Settings 1</a></li>
-													<li><a href="#">Settings 2</a></li>
-												</ul></li>
 											<li><a class="close-link"><i class="fa fa-close"></i></a></li>
 										</ul>
 										<div class="clearfix"></div>
@@ -227,13 +216,20 @@
 								<div class="x_title">
 									<h2>Company List</h2>
 									<ul class="nav navbar-right panel_toolbox">
-										<li class="dropdown"><a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
-												<button onClick="exportTableToExcel()">Export to Excel</button>
-										</a></li>
+										<li>
+											<button onClick="exportTableToExcel()" class="btn btn-primary">Export to Excel</button>
+										</li>
 									</ul>
+
 									<ul class="nav navbar-right panel_toolbox">
-										<li><a><b>Total Records : <font color="red">${fn:length(listCompany)}</font></b></a></li>
+										<li>
+											<a><b>Total Records: <font color="red">${fn:length(listCompany)}</font></b></a>
+										</li>
+										<li>
+											<a><b>Active Customers: <font color="red">${fn:length(activeCompany)}</font></b></a>
+										</li>
 									</ul>
+
 									<div class="clearfix"></div>
 								</div>
 								<div class="x_content">
@@ -255,12 +251,10 @@
 															<th class="column-title">No</th>
 															<th class="column-title">Name</th>
 															<th class="column-title">Code</th>
-															<th class="column-title">UserName</th>
-															<th class="column-title">UserContact</th>
+															<th class="column-title">User Name</th>
 															<th class="column-title">Mobile</th>
 															<th class="column-title">Email Id</th>
 															<th class="column-title no-link last">Status</th>
-                                                            <th class="column-title">Delete</th>
 														</tr>
 													</thead>
 													<tbody>
@@ -271,16 +265,9 @@
 																<td><a style="color: blue;" href="update/<c:out value='${listCompanyTemp.id}'/>">${listCompanyTemp.name}</a></td>
 																<td>${listCompanyTemp.code}</td>
 																<td>${listCompanyTemp.userName}</td>
-																<td>${listCompanyTemp.userContact}</td>
 																<td>${listCompanyTemp.mobile}</td>
 																<td>${listCompanyTemp.emailId}</td>
 																<td>${listCompanyTemp.statusc}</td>
-																<td>
-																	<form id="deleteForm-${listCompanyTemp.id}" style="display:inline;">
-																		<input type="button" value="Delete"
-																			   onclick="deleteCompany('${listCompanyTemp.id}')" />
-																	</form>
-																</td>
 															</tr>
 														</c:forEach>
 													</tbody>
@@ -352,24 +339,6 @@
 				$(".status").html("");
 			}
 		}
-		function deleteCompany(code) {
-			const contextPath = '<%= request.getContextPath() %>';
-			if (confirm('Are you sure you want to delete this company?')) {
-				fetch(contextPath + '/delete/' + code, {
-					method: 'DELETE'
-				})
-						.then(response => response.json())
-						.then(data => {
-							if (data > 0) {
-								window.location.href = contextPath + '/viewCompany';
-							} else {
-								alert('Failed to delete company');
-							}
-						})
-						.catch(error => console.error('Error:', error));
-			}
-		}
-
 		function exportTableToExcel() {
 			var table = document.getElementById("viewMemberList");
 			var workbook = XLSX.utils.table_to_book(table, {sheet: "Sheet1"});

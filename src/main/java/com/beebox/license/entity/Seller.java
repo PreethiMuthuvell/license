@@ -17,4 +17,5 @@ public class Seller {
     private String entDate;
     private String modBy;
     private String modDate;
+    private String sellerSold;
 }

@@ -50,6 +50,7 @@
 <!-- Custom Theme Style -->
 <link href="${contextPath}/resources/build/css/custom.min.css"
 	rel="stylesheet">
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 
 <body class="nav-md">
@@ -60,7 +61,7 @@
 					<div class="navbar nav_title" style="border: 0;">
 						<a href="#" class="site_title"><img
 							src="${pageContext.request.contextPath}/resources/img/tantis_logo.png"
-							height="50" /><span>&nbsp;B-License</span></a>
+							height="50" /><span>&nbsp;Anvil License</span></a>
 					</div>
 
 					<div class="clearfix"></div>
@@ -85,13 +86,11 @@
 										<li><a href="${pageContext.request.contextPath}/addSellers">Add Seller</a></li>
 										<li><a href="${pageContext.request.contextPath}/viewSeller">View Seller</a></li>
 									</ul></li>
-								<li><a><i class="fa fa-desktop"></i> Product Info <span
-										class="fa fa-chevron-down"></span></a>
-									<ul class="nav child_menu">
-										<li><a href="${pageContext.request.contextPath}/addProducts">Add Prodcut</a></li>
-										<li><a href="${pageContext.request.contextPath}/viewProduct">View Prodcut</a></li>
-
-									</ul></li>
+								<li>
+									<a href="${pageContext.request.contextPath}/addProducts">
+										<i class="fa fa-desktop"></i> Product Info
+									</a>
+								</li>
 								<li><a><i class="fa fa-table"></i> Activation <span
 										class="fa fa-chevron-down"></span></a>
 									<ul class="nav child_menu">
@@ -153,12 +152,13 @@
 
 											<div class="form-horizontal form-label-left">
 												<div class="form-group">
-													<label class="control-label col-md-3 col-sm-3 col-xs-12">Company
+													<label class="control-label col-md-3 col-sm-3 col-xs-12">Company Name
 														</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<select class="form-control" id="companyId" name="companyId">
 															<option value="">Select</option>
 														</select>
+														<span id="companyIdError" class="error"></span>
 													</div>
 												</div>
 												<div class="form-group">
@@ -167,16 +167,18 @@
 														<select class="form-control" id="sellerCode" name="sellerCode">
 															<option value="">Select</option>
 														</select>
+														<span id="sellerCodeError" class="error"></span>
 													</div>
 												</div>
 												<div class="form-group">
-													<label class="control-label col-md-3 col-sm-3 col-xs-12">Product Code
+													<label class="control-label col-md-3 col-sm-3 col-xs-12">Product Name
 														</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<select class="form-control" id="productCode"
 															name="productCode">
 															<option value="">Select</option>
 														</select>
+														<span id="productCodeError" class="error"></span>
 													</div>
 												</div>
 												<div class="form-group">
@@ -185,6 +187,7 @@
 												    </div>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control" id="key" name="key" readonly>
+														<span id="keyError" class="error"></span>
 													</div>
 												</div>
 
@@ -200,6 +203,7 @@
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control" maxlength="60"
 															name="userLimit" id="userLimit" >
+														<span id="userLimitError" class="error"></span>
 													</div>
 												</div>
 
@@ -211,6 +215,7 @@
 														<input type="text" class="form-control" maxlength="60"
 															name="validDays" id="validDays"
 															>
+														<span id="validDaysError" class="error"></span>
 													</div>
 												</div>
 
@@ -219,6 +224,7 @@
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control classdate" maxlength="60"
 															name="activateFrom" id="activateFrom" >
+														<span id="activateFromError" class="error"></span>
 													</div>
 												</div>
 
@@ -232,6 +238,7 @@
 															<option value="Active">Active</option>
 															<option value="In Active">In Active</option>
 														</select>
+														<span id="licenseStatusError" class="error"></span>
 													</div>
 												</div>
 											</div>
@@ -245,7 +252,8 @@
 												type="button">Cancel</button>
 <%--											<button class="btn btn-primary"--%>
 <%--												onClick="window.location.reload();" type="reset">Reset</button>--%>
-											<button type="submit" class="btn btn-success">Submit</button>
+											<button type="submit" id="submitButton" class="btn btn-primary">Submit</button>
+
 										</div>
 									</div>
 								</form>
@@ -320,10 +328,10 @@
 	<!-- Custom Theme Scripts -->
 	<script type='text/javascript'
 		src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.5.0/js/bootstrap-datepicker.min.js"></script>
+
 	<script src="${contextPath}/resources/build/js/custom.min.js"></script>
 	<script type="text/javascript">
 $( document ).ready(function() {
-    console.log( "ready!" );
 	getCompanyDropdown();
 	getProductDropdown();
 	getSellerDropdown();
@@ -335,7 +343,7 @@ $( document ).ready(function() {
 		type : "get",
         success : function(data) {
 			$('#companyId').empty();
-			$("#companyId").append("<option value=Select>Select</option>");
+			$("#companyId").append("<option value=''>Select</option>");
             $.each(data, function(i, val) {
                 $("#companyId").append("<option value=" + val.companyId + ">" + val.companyName+ "</option>");
             });
@@ -344,18 +352,20 @@ $( document ).ready(function() {
 }
 
 function getProductDropdown() {
-    $.ajax({
-		url : "${pageContext.request.contextPath}/getAllProduct",
-		type : "get",
-        success : function(data) {
+	$.ajax({
+		url: "${pageContext.request.contextPath}/getAllProduct",
+		type: "get",
+		success: function(data) {
 			$('#productCode').empty();
-			$("#productCode").append("<option value=Select>Select</option>");
-            $.each(data, function(i, val) {
-                $("#productCode").append("<option value=" + val.productId + ">" + val.productName+ "</option>");
-            });
-        }
-    });
+			$("#productCode").append("<option value=''>Select</option>");
+			$.each(data, function(i, val) {
+				// Change this line to store productCode instead of productId
+				$("#productCode").append("<option value='" + val.productCode + "'>" + val.productName + "</option>");
+			});
+		}
+	});
 }
+
 
 function getSellerDropdown() {
 	$.ajax({
@@ -372,166 +382,82 @@ function getSellerDropdown() {
 }
 
 
-		function GetSelectedPayMode(ddlSuggestion) {
-			var selectedValue = modeofPayment.value;
-			if (selectedValue == "Cheque") {
-				document.getElementById("chequeDiv").style.display = "block";
-			} else {
-				document.getElementById("chequeDiv").style.display = "none";
-			}
+$(document).ready(function() {
+	$("#addLicense").validate({
+		rules: {
+			companyId:{
+				required: true
+			},
+			sellerCode: {
+				required: true,
+				maxlength: 60
+			},
+			productCode: {
+				required: true,
+				maxlength: 60
+			},
+			generateBtn: {
+				required: true
+			},
+			userLimit: {
+				required: true,
+			},
+			validDays: {
+				required: true,
+			},
+			activateFrom: {
+				required: true,
+			},
 
-			if (selectedValue == "CreditCard") {
-				document.getElementById("creditCardDiv").style.display = "block";
-			} else {
-				document.getElementById("creditCardDiv").style.display = "none";
-			}
+			licenseStatus: {
+				required: true,
+			},
 
-			if (selectedValue == "DD") {
-				document.getElementById("ddDiv").style.display = "block";
+		},
+		messages: {
+			companyId:{
+				required: "Please enter the company name"
+			},
+			sellerCode: {
+				required: "Please enter the seller name"
+			},
+			productCode: {
+				required: "Please enter the product name"
+			},
+			generateBtn: {
+				required: "Please click generate button"
+			},
+			userLimit: {
+				required: "Please enter user limit",
+			},
+			validDays: {
+				required: "Please enter valid days",
+			},
+			activateFrom: {
+				required: "Please enter activate date",
+			},
+			licenseStatus: {
+				required: "Please select the status",
+			},
+		},
+		errorPlacement: function(error, element) {
+			var errorMsg = element.attr('id') + "Error";
+			if ($("#" + errorMsg).length) {
+				error.appendTo("#" + errorMsg);
 			} else {
-				document.getElementById("ddDiv").style.display = "none";
-			}
-
-			if (selectedValue == "NEFT") {
-				document.getElementById("neftDiv").style.display = "";
-			} else {
-				document.getElementById("neftDiv").style.display = "none";
+				error.insertAfter(element);
 			}
 		}
-		$(".classdate").datepicker({
-			calendarWeeks : true,
-			todayHighlight : true,
-			autoclose : true,
-			format : 'dd-mm-yyyy',
-		})
-		$(window)
-				.load(
-						function() {
-							$("input[name='register']")
-									.click(
-											function() {
-												$('#registerHide')
-														.css(
-																'display',
-																($(this).val() === 'register') ? 'block'
-																		: 'none');
-												$('#registerShow')
-														.css(
-																'display',
-																($(this).val() === 'register') ? 'block'
-																		: 'none');
-
-											});
-						});
-		$(document)
-				.ready(
-						function() {
-							$("#createApplication")
-									.validate(
-											{
-												rules : {
-													memberName : "required",
-													applicationNo : "required",
-													applicationDate : "required",
-													emailId : "required",
-													applicationFees : "required",
-													applicantNo : "required",
-													applicantNo : {
-														required : true,
-														minlength : 10,
-														maxlength : 10,
-														number : true
-													},
-													modeofPayment : "required",
-													total : "required",
-													chequeNo : "required",
-													chequeDate : "required",
-													chequeBankname : "required",
-													chequeBranchname : "required",
-													ddNo : "required",
-													ddDate : "required",
-													ddBankname : "required",
-													neftDate : "required",
-													neftTransNo : "required",
-													ccDate : "required",
-													ccTransNo : "required"
-												},
-												messages : {
-													memberName : "Please enter your member Name",
-													applicationNo : "Please enter your Application No",
-													applicationDate : "Please enter your Application Date",
-													emailId : "Please enter your email Id",
-													applicationFees : "Please enter your Fee",
-													applicantNo : "Please enter your mobile number",
-													applicantNo : {
-														required : "Please enter a mobile number",
-														minlength : "Please enter valid mobile number",
-														maxlength : "Please enter maximum 10 number",
-														number : "Enter number only"
-													},
-													modeofPayment : "Please Select your Payment Mode",
-													total : "Please enter your total",
-													chequeDate : "Please select your  Cheque Date",
-													chequeBankname : "Please enter your  Bank Name",
-													chequeBranchname : "Please enter your  Branch Name",
-													ddNo : "Please enter your  ddNo",
-													ddDate : "Please select your  ddDate",
-													ddBankname : "Please enter your  ddBankname",
-													neftDate : "Please select your  neftDate",
-													neftTransNo : "Please enter your  neftTransNo",
-													ccDate : "Please select your  ccDate",
-													ccTransNo : "Please enter your  ccTransNo",
-													amount : "Please enter your  amount",
-													modeofPayment : "Please select your amount",
-													total : "Please enter your total amount"
-												},
-												errorElement : "em",
-												errorPlacement : function(
-														error, element) {
-													// Add the `help-block` class to the error element
-													error
-															.addClass("help-block");
-
-													if (element.prop("type") === "checkbox") {
-														error
-																.insertAfter(element
-																		.parent("label"));
-													} else {
-														error
-																.insertAfter(element);
-													}
-												},
-												highlight : function(element,
-														errorClass, validClass) {
-													$(element)
-															.parents(
-																	".col-sm-9")
-															.addClass(
-																	"has-error")
-															.removeClass(
-																	"has-success");
-												},
-												unhighlight : function(element,
-														errorClass, validClass) {
-													$(element)
-															.parents(
-																	".col-sm-9")
-															.addClass(
-																	"has-success")
-															.removeClass(
-																	"has-error");
-												}
-											});
-						});
+	});
+});
 	</script>
+
+
 	<script>
 		$(document).ready(function() {
 			$('#generateBtn').click(function(event) {
-				event.preventDefault(); // Prevent default form submission
-
-				// Debugging: Log the URL and request type
+				event.preventDefault();
 				console.log('Sending request to:', '${pageContext.request.contextPath}/generate');
-
 				$.ajax({
 					url: '${pageContext.request.contextPath}/generate',
 					type: 'POST',
@@ -546,6 +472,27 @@ function getSellerDropdown() {
 		});
 
 	</script>
-
+	<style>
+		.required {
+			color: red;
+		}
+		.error {
+			color: red;
+			display: block;
+		}
+		select.error {
+			color: black;
+		}
+		select.error option {
+			color: black;
+		}
+		.error {
+			display: block !important;
+			color: red;
+		}
+		.form-control {
+			color: black;
+		}
+	</style>
 </body>
 </html>

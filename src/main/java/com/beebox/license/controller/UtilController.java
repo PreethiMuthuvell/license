@@ -1,12 +1,15 @@
 package com.beebox.license.controller;
 
 import java.io.IOException;
+import java.util.List;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
+import com.beebox.license.entity.Product;
+import com.beebox.license.service.ProductDao;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -24,6 +27,9 @@ public class UtilController {
 
     @Autowired
     UserDao userDao;
+
+    @Autowired
+    ProductDao productDao;
 
     @RequestMapping(value = "/", method = RequestMethod.GET)
     public ModelAndView goIndex() {
@@ -56,8 +62,12 @@ public class UtilController {
     }
 
     @RequestMapping("/addProducts")
-    public String addProducts(Model model) {
-        return "addProduct";
+    public ModelAndView addProducts(Model model) {
+        ModelAndView productModel = new ModelAndView();
+        List<Product> product = productDao.findAll();
+        productModel.addObject("listProduct", product);
+        productModel.setViewName("addProduct");
+        return productModel;
     }
 
     @RequestMapping("/addSellers")

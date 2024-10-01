@@ -12,18 +12,18 @@ import com.beebox.license.entity.Product;
 public class ProductDaoImp implements ProductDao {
 
     @Autowired
-    JdbcTemplate jdbcTemplate;
+    private JdbcTemplate jdbcTemplate;  // Ensure this is properly initialized
 
     @Override
     public int saveOrUpdate(Product e) {
-        String sqlInsert = "INSERT INTO product ( name, code, status, ent_by, ent_date ) VALUES ( ?, ?, ?, ?, now());";
-        String sqlUpdate = "UPDATE product SET name =?, code =?, status =?, mod_by =?, mod_date =now() WHERE id =?";
+        String sqlInsert = "INSERT INTO product (name, code, status, ent_by, ent_date) VALUES (?, ?, ?, ?, now())";
+        String sqlUpdate = "UPDATE product SET name = ?, code = ?, status = ?, mod_by = ?, mod_date = now() WHERE id = ?";
         int counter = 0;
         try {
             if (e.getId() != null) {
-                counter = jdbcTemplate.update(sqlUpdate, new Object[] { e.getName(), e.getCode(), e.getProductStatus(), "admin", e.getId() });
+                counter = jdbcTemplate.update(sqlUpdate, e.getName(), e.getCode(), e.getProductStatus(), "admin", e.getId());
             } else {
-                counter = jdbcTemplate.update(sqlInsert, new Object[] { e.getName(), e.getCode(), e.getProductStatus(), "admin" });
+                counter = jdbcTemplate.update(sqlInsert, e.getName(), e.getCode(), e.getProductStatus(), "admin");
             }
         } catch (Exception ex) {
             ex.printStackTrace();
@@ -33,30 +33,32 @@ public class ProductDaoImp implements ProductDao {
 
     @Override
     public List<Product> findAll() {
-        String sql = "SELECT id, name, code, status, ent_by, ent_date, mod_by, mod_date FROM product";
-        List<Product> product = jdbcTemplate.query(sql, new ProductRowMapper());
-        return product;
+        String sql = "SELECT id, name, code, status, ent_by, ent_date, mod_by, mod_date, (SELECT COUNT(*) FROM license li WHERE li.productCode = code) AS productSold FROM product";
+        return jdbcTemplate.query(sql, new ProductRowMapper());
     }
 
     @Override
     public Product findProductById(int id) {
-        String sql = "SELECT id, name, code, status, ent_by, ent_date, mod_by, mod_date FROM product where id =?";
-        Product product = (Product) jdbcTemplate.queryForObject(sql, new ProductRowMapper(), id);
-        return product;
+        String sql = "SELECT id, name, code, status, ent_by, ent_date, mod_by, mod_date, (SELECT COUNT(*) FROM license li WHERE li.productCode = code) AS productSold FROM product WHERE id = ?";
+        return jdbcTemplate.queryForObject(sql, new ProductRowMapper(), id);
     }
 
     @Override
     public int deleteProduct(int id) {
-        String sql = "DELETE FROM product  WHERE id = ?";
-        int count=jdbcTemplate.update(sql, id);
-        return count;
+        String sql = "DELETE FROM product WHERE id = ?";
+        return jdbcTemplate.update(sql, id);
     }
 
     @Override
-    public List<Product> findAllProduct(String productName) {
-        String sql = "SELECT id, name, code, status, ent_by, ent_date, mod_by, mod_date FROM product where name='" + productName + "'";
-        List<Product> product = jdbcTemplate.query(sql, new ProductRowMapper());
-        return product;
+    public List<Product> getAllProducts() {
+        String sql = "SELECT *, (SELECT COUNT(*) FROM license li WHERE li.productCode = code) AS productSold FROM product";
+        return jdbcTemplate.query(sql, new ProductRowMapper());
     }
 
+    @Override
+    public boolean isCodeExists(String code) {
+        String sql = "SELECT COUNT(*) FROM warrant.product WHERE code = ?";
+        Integer count = jdbcTemplate.queryForObject(sql, new Object[]{code}, Integer.class);
+        return count != null && count > 0;
+    }
 }

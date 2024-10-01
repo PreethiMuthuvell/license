@@ -28,6 +28,8 @@ public class CompanyController {
         companyDao.saveOrUpdate(c);
         List<Company> company = companyDao.findAll();
         model.addObject("listCompany", company);
+        List<Company> activeCompanyy = companyDao.findActive();
+        model.addObject("activeCompany", activeCompanyy);
         model.setViewName("viewCompany");
         return model;
     }
@@ -69,6 +71,8 @@ public class CompanyController {
         ModelAndView companyModel = new ModelAndView();
         List<Company> company = companyDao.findAll();
         companyModel.addObject("listCompany", company);
+        List<Company> activeCompanyy = companyDao.findActive();
+        companyModel.addObject("activeCompany", activeCompanyy);
         companyModel.setViewName("viewCompany");
         return companyModel;
     }
@@ -80,20 +84,46 @@ public class CompanyController {
         return "editCompany";
     }
 
-//    @GetMapping(value = "/delete/{id}")
-//    public RedirectView deleteCompany(@PathVariable("id") int id) {
-//        companyDao.deleteCompany(id);
-//        return new RedirectView("/viewCompany");
-//    }
-
-    @DeleteMapping(value = "/delete/{id}")
-    public ResponseEntity<Integer> deleteCompany(@PathVariable("id") int id) {
-        int deleteCount = companyDao.deleteCompany(id);
-        if (deleteCount > 0) {
-            return ResponseEntity.ok(deleteCount);
-        } else {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(deleteCount);
-        }
+    @GetMapping("/checkphone")
+    public ResponseEntity<Boolean> checkPhoneExists(@RequestParam("phone") String phone) {
+        System.out.println("Received phone number for checking: " + phone);
+        boolean phoneExists = companyDao.isPhoneExists(phone);
+        System.out.println("Phone exists: " + phoneExists);
+        return ResponseEntity.ok(phoneExists); // Return true if phone exists, false otherwise
     }
+    @GetMapping("/checkphone1")
+    public ResponseEntity<Boolean> checkPhone1Exists(@RequestParam("phone") String phone) {
+        System.out.println("Received phone number for checking: " + phone);
+        boolean phoneExists = companyDao.isPhoneExists1(phone);
+        System.out.println("Phone exists: " + phoneExists);
+        return ResponseEntity.ok(phoneExists); // Return true if phone exists, false otherwise
+    }
+    @GetMapping("/checkgst")
+    public ResponseEntity<Boolean> checkGstExists(@RequestParam("gstin") String gstin) {
+        boolean gstExists = companyDao.isGstExists(gstin);
+        return ResponseEntity.ok(gstExists); // Return true if GST exists, false otherwise
+    }
+    @GetMapping("/checkcode")
+    public ResponseEntity<Boolean> checkCodeExists(@RequestParam("code") String code) {
+        System.out.println("Received phone number for checking: " + code);
+        boolean codeExists = companyDao.isCodeExists(code);
+        return ResponseEntity.ok(codeExists); // Return true if GST exists, false otherwise
+    }
+    @GetMapping("/checkpan")
+    public ResponseEntity<Boolean> checkPanExists(@RequestParam("panno") String panno) {
+        System.out.println("Received phone number for checking: " + panno);
+        boolean codeExists = companyDao.isPanExists(panno);
+        return ResponseEntity.ok(codeExists); // Return true if GST exists, false otherwise
+    }
+
+//    @DeleteMapping(value = "/delete/{id}")
+//    public ResponseEntity<Integer> deleteCompany(@PathVariable("id") int id) {
+//        int deleteCount = companyDao.deleteCompany(id);
+//        if (deleteCount > 0) {
+//            return ResponseEntity.ok(deleteCount);
+//        } else {
+//            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(deleteCount);
+//        }
+//    }
 
 }

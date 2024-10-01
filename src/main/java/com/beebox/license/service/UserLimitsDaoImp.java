@@ -5,11 +5,13 @@ import java.sql.SQLException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.ResultSetExtractor;
+import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
 import com.beebox.license.entity.UserLimits;
@@ -25,15 +27,21 @@ public class UserLimitsDaoImp implements UserLimitsDao {
     @Override
     public UserLimits register(UserLimits userLimitReq) {
         if (invalidKey(userLimitReq)) {
-            String sql = "SELECT id, essential_id, company_id, productcode, sellercode, userlimit, validdays, expirydate, activatefrom, status, ent_by, ent_date, mod_by, mod_date from license where essential_id='" + userLimitReq.getLicenseKey() + "'";
+            String sql = "SELECT id, essential_id, company_id, productcode, sellercode, userlimit,baluserlimit, validdays, expirydate, activatefrom, status, ent_by, ent_date, mod_by, mod_date from license where essential_id='" + userLimitReq.getLicenseKey() + "'";
             return jdbcTemplate.query(sql, new ResultSetExtractor<UserLimits>() {
                 @Override
                 public UserLimits extractData(ResultSet rs) throws SQLException, DataAccessException {
                     UserLimits userLimit = new UserLimits();
                     if (rs.next()) {
+                        if (!productValid((rs.getString("productcode")),userLimitReq.getProductCode())) {
+                            userLimit = new UserLimits();
+                            userLimit.setCode(424);
+                            userLimit.setMessage("Product Invalid");
+                            return userLimit;
+                        }
                         if (keyExpired(rs.getString("expirydate"))) {
                             userLimit = new UserLimits();
-                            userLimit.setCode(422);
+                            userLimit.setCode(423);
                             userLimit.setMessage("Licence Key Expired");
                             return userLimit;
                         }
@@ -46,8 +54,8 @@ public class UserLimitsDaoImp implements UserLimitsDao {
                                 userLimit.setMessage("Please connect support team");
                                 return userLimit;
                             }
-                            sql = "UPDATE license SET userlimit =?, status =?, mod_by =?, mod_date =? WHERE id =?";
-                            counter = jdbcTemplate.update(sql, new Object[] { rs.getInt("userlimit") - 1, "1", "admin",new Date(),rs.getString("id") });
+                            sql = "UPDATE license SET baluserlimit =?, status =?, mod_by =?, mod_date =? WHERE id =?";
+                            counter = jdbcTemplate.update(sql, new Object[] { rs.getInt("baluserlimit") - 1, "Active", "admin",new Date(),rs.getString("id") });
                         } else {
                             userLimit = new UserLimits();
                             userLimit.setCode(422);
@@ -73,6 +81,10 @@ public class UserLimitsDaoImp implements UserLimitsDao {
         }
     }
 
+    private boolean productValid(String productcode, String productCode1) {
+        return productcode.equals(productCode1);
+    }
+
     @Override
     public UserLimits login(UserLimits userLimitReq) {
         String sql = "SELECT l.essential_id, ul.licensekey, l.company_id, l.productcode, l.sellercode, l.userlimit, l.validdays, l.expirydate, l.activatefrom FROM userlimits ul INNER JOIN license l ON ul.licensekey = l.essential_id where ul.motherbordid='" + userLimitReq.getMotherbordId() + "' or ul.harddriveid ='" + userLimitReq.getHarddriveId() + "' or ul.networkid ='" + userLimitReq.getNetworkId() + "' or machinename ='" + userLimitReq.getMachineName() + "' or ul.macaddressid='" + userLimitReq.getMacAddressId() + "'";
@@ -83,7 +95,7 @@ public class UserLimitsDaoImp implements UserLimitsDao {
                 if (rs.next()) {
                     if (keyExpired(rs.getString("l.expirydate"))) {
                         userLimitResponse = new UserLimits();
-                        userLimitResponse.setCode(422);
+                        userLimitResponse.setCode(423);
                         userLimitResponse.setMessage("Licence Key Expired");
                         return userLimitResponse;
                     }
@@ -106,18 +118,14 @@ public class UserLimitsDaoImp implements UserLimitsDao {
     }
 
     private boolean invalidKey(UserLimits userLimits) {
-//        String sql = "select count(*) from license where essential_id='" + userLimits.getLicenseKey() + "'";
-//        String key = (String) jdbcTemplate.queryForObject(sql, String.class);
-//        return key.equalsIgnoreCase(userLimits.getLicenseKey());
-            String sql = "SELECT COUNT(*) FROM license WHERE essential_id ='" + userLimits.getLicenseKey() + "'";
-            int count = jdbcTemplate.queryForObject(sql, Integer.class);
-            return count != 0; // If count is 0, the key is invalid
-
+        String sql = "SELECT COUNT(*) FROM license WHERE essential_id ='" + userLimits.getLicenseKey() + "'";
+        int count = jdbcTemplate.queryForObject(sql, Integer.class);
+        return count != 0;
     }
 
     private boolean licenseExceeded(String key, int count) {
-        int lcount = jdbcTemplate.queryForObject("select count(*) from license where essential_id='" + key + "'", Integer.class);
-        return count < lcount;
+        int lcount = jdbcTemplate.queryForObject("select count(*) from userlimits where licensekey='" + key + "'", Integer.class);
+        return count <= lcount;
     }
 
     private boolean keyExpired(String expiryDate) {
@@ -133,4 +141,20 @@ public class UserLimitsDaoImp implements UserLimitsDao {
         return false;
     }
 
+    @Override
+    public List<UserLimits> findAllUser(String licenseKey) {
+        String sql = "SELECT machinename, macaddressid, ent_date, status FROM userlimits WHERE licensekey = ?";
+        List<UserLimits> userLimitsList = jdbcTemplate.query(sql, new RowMapper<UserLimits>() {
+            @Override
+            public UserLimits mapRow(ResultSet rs, int rowNum) throws SQLException {
+                UserLimits userLimits = new UserLimits();
+                userLimits.setMachineName(rs.getString("machinename"));
+                userLimits.setMacAddressId(rs.getString("macaddressid"));
+                userLimits.setEntDate(rs.getString("ent_date"));
+                userLimits.setStatus(rs.getString("status"));
+                return userLimits;
+            }
+        }, licenseKey);
+        return userLimitsList;
+    }
 }

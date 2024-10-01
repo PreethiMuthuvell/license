@@ -63,7 +63,7 @@
 					<div class="navbar nav_title" style="border: 0;">
 						<a href="#" class="site_title"><img
 							src="${pageContext.request.contextPath}/resources/img/tantis_logo.png"
-							height="50" /><span>&nbsp;B-License</span></a>
+							height="50" /><span>&nbsp;Anvil License</span></a>
 					</div>
 
 					<div class="clearfix"></div>
@@ -88,13 +88,11 @@
 										<li><a href="${pageContext.request.contextPath}/addSellers">Add Seller</a></li>
 										<li><a href="${pageContext.request.contextPath}/viewSeller">View Seller</a></li>
 									</ul></li>
-								<li><a><i class="fa fa-desktop"></i> Product Info <span
-										class="fa fa-chevron-down"></span></a>
-									<ul class="nav child_menu">
-										<li><a href="${pageContext.request.contextPath}/addProducts">Add Prodcut</a></li>
-										<li><a href="${pageContext.request.contextPath}/viewProduct">View Prodcut</a></li>
-
-									</ul></li>
+								<li>
+									<a href="${pageContext.request.contextPath}/addProducts">
+										<i class="fa fa-desktop"></i> Product Info
+									</a>
+								</li>
 								<li><a><i class="fa fa-table"></i> Activation <span
 										class="fa fa-chevron-down"></span></a>
 									<ul class="nav child_menu">
@@ -141,7 +139,7 @@
 						<div class="col-md-12 col-sm-12 col-xs-12">
 							<div class="x_panel">
 								<div class="x_title">
-									<h2>Edit Company</h2>
+									<h2>Edit Company <span class="required" style="color: red;">*</span></h2>
 									<div class="clearfix"></div>
 								</div>
                                 <form method="POST" name="${pageContext.request.contextPath}/addCompany" id="addCompany" action="${pageContext.request.contextPath}/addCompany" >
@@ -151,7 +149,6 @@
 											<div class="form-horizontal form-label-left">
 												<div class="form-group">
 													<label class="control-label col-md-3 col-sm-3 col-xs-12">Name
-														<span class="required">*</span>
 													</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control"
@@ -161,23 +158,23 @@
 													</div>
 												</div>
 												<div class="form-group">
-													<label class="control-label col-md-3 col-sm-3 col-xs-12">Code <span class="required">*</span>
+													<label class="control-label col-md-3 col-sm-3 col-xs-12">Code
 													</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control"
 															name="code" maxlength="60" id="code"  value="${company.code}"
-															>
+															   onblur="checkCode()">
 														<span id="codeError" class="error"></span>
 													</div>
 												</div>
 												<div class="form-group">
 													<label class="control-label col-md-3 col-sm-3 col-xs-12">
-														Mobile No<span class="required">*</span>
+														Mobile No
 													</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control"
 															name="mobile" id="mobile" value="${company.mobile}"
-															>
+															   onblur="checkPhone()">
 														<span id="mobileError" class="error"></span>
 													</div>
 												</div>
@@ -187,7 +184,8 @@
 													</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control" name="mobile1" value="${company.mobile1}"
-															id="mobile1" maxlength="10" >
+															id="mobile1" onblur="checkPhone1()" >
+														<span id="mobile1Error" class="error"></span>
 													</div>
 												</div>
 										
@@ -197,13 +195,13 @@
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control" maxlength="60" value="${company.emailId}"
 															name="emailId" id="emailId" >
+														<span id="emailIdError" class="error"></span>
 
 													</div>
 												</div>
 
                                                 <div class="form-group">
 													<label class="control-label col-md-3 col-sm-3 col-xs-12">Address
-														<span class="required">*</span>
 													</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<textarea class="form-control" name="address" rows="3"
@@ -227,6 +225,7 @@
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control" name="city" value="${company.city}"
 															maxlength="20" id="city" >
+														<span id="cityError" class="error"></span>
 													</div>
 												</div>
 												<div class="form-group">
@@ -236,6 +235,7 @@
 														<input type="text" class="form-control" maxlength="60"
 															name="pincode" id="pincode" value="${company.pincode}"
 															>
+														<span id="pincodeError" class="error"></span>
 													</div>
 												</div>
 												<div class="form-group">
@@ -245,6 +245,7 @@
 														<input type="text" class="form-control" maxlength="60"
 															name="state" id="state" value="${company.state}"
 															placeholder="State">
+														<span id="stateError" class="error"></span>
 													</div>
 												</div>
 												<div class="form-group">
@@ -253,7 +254,8 @@
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control" maxlength="60"
 															name="panno" id="panno" value="${company.panno}"
-															>
+															   onblur="checkPan()">
+														<span id="pannoError" class="error"></span>
 													</div>
 												</div>
 												<div class="form-group">
@@ -262,7 +264,8 @@
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control" maxlength="60"
 															name="gstin" id="gstin" value="${company.gstin}"
-															>
+															   onblur="checkGst()">
+														<span id="gstinError" class="error"></span>
 													</div>
 												</div>
 												<div class="form-group">
@@ -272,6 +275,7 @@
 														<input type="text" class="form-control" maxlength="60"
 															name="userName" id="userName"  value="${company.userName}"
 															>
+														<span id="userNameError" class="error"></span>
 													</div>
 												</div>
 
@@ -282,19 +286,21 @@
 														<input type="text" class="form-control" maxlength="60"
 															name="userContact" id="userContact" value="${company.userContact}"
 															>
+														<span id="userContactError" class="error"></span>
 													</div>
 												</div>
 												<input type="hidden" name="id" maxlength="60" id="id" value="${company.id}">
 
 												<div class="form-group">
 													<label class="control-label col-md-3 col-sm-3 col-xs-12">Status
-														</label>
+													</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<select class="form-control" id="statusc" name="statusc">
 															<option value="">Select</option>
 															<option value="Active" ${company.statusc == 'Active' ? 'selected' : ''}>Active</option>
 															<option value="In Active" ${company.statusc == 'In Active' ? 'selected' : ''}>In Active</option>
 														</select>
+														<span id="statuscError" class="error"></span>
 													</div>
 												</div>
 											</div>
@@ -304,7 +310,7 @@
 									<div class="ln_solid"></div>
 									<div class="form-group">
 										<div class="col-md-6 col-sm-6 col-xs-12 col-md-offset-3">
-											<button class="btn btn-primary" onClick="history.go(0);"
+											<button class="btn btn-primary" onClick="window.location.href='${pageContext.request.contextPath}/viewCompany';"
 												type="button">Cancel</button>
 <%--											<button class="btn btn-primary"--%>
 <%--												onClick="window.location.reload();" type="reset">Reset</button>--%>
@@ -560,14 +566,53 @@
 						minlength: 10,
 						maxlength: 10
 					},
+					mobile1: {
+						required: true,
+						number: true,
+						minlength: 10,
+						maxlength: 10
+					},
 					address: {
 						required: true,
 						maxlength: 300
 					},
+					statusc: {
+						required: true,
+						maxlength: 300
+					},
 					emailId: {
-						email: true,
+						required: true,
 						maxlength: 60
-					}
+					},
+					city:{
+						required: true,
+						maxlength: 60
+					},
+					pincode:{
+						required: true,
+						maxlength: 60
+					},
+					state:{
+						required: true,
+						maxlength: 60
+					},
+					panno:{
+						required: true,
+						maxlength: 60
+					},
+					gstin:{
+						required: true,
+						maxlength: 60
+					},
+					userName:{
+						required: true,
+						maxlength: 60
+					},
+					userContact:{
+						required: true,
+						maxlength: 60
+					},
+
 				},
 				messages: {
 					name: {
@@ -584,14 +629,52 @@
 						minlength: "Mobile number should be 10 digits",
 						maxlength: "Mobile number should be 10 digits"
 					},
+					mobile1: {
+						required: "Please enter the mobile number",
+						number: "Please enter a valid mobile number",
+						minlength: "Mobile number should be 10 digits",
+						maxlength: "Mobile number should be 10 digits"
+					},
 					address: {
 						required: "Please enter the address",
 						maxlength: "Address can be a maximum of 300 characters"
 					},
+					statusc: {
+						required: "Please enter the status",
+						maxlength: "Status can be a maximum of 60 characters"
+					},
 					emailId: {
 						email: "Please enter a valid email address",
 						maxlength: "Email can be a maximum of 60 characters"
-					}
+					},
+					city: {
+						city: "Please enter a city",
+						maxlength: "Email can be a maximum of 60 characters"
+					},
+					pincode: {
+						pincode: "Please enter a pincode",
+						maxlength: "Email can be a maximum of 60 characters"
+					},
+					state: {
+						email: "Please enter a state",
+						maxlength: "Email can be a maximum of 60 characters"
+					},
+					panno: {
+						email: "Please enter a panno",
+						maxlength: "Email can be a maximum of 60 characters"
+					},
+					gstin: {
+						email: "Please enter a gstin",
+						maxlength: "Email can be a maximum of 60 characters"
+					},
+					userName: {
+						email: "Please enter a userName",
+						maxlength: "Email can be a maximum of 60 characters"
+					},
+					userContact: {
+						email: "Please enter a userContact",
+						maxlength: "Email can be a maximum of 60 characters"
+					},
 				},
 				errorPlacement: function(error, element) {
 					var errorMsg = element.attr('id') + "Error";
@@ -599,6 +682,131 @@
 				}
 			});
 		});
+
+		function checkGst() {
+			const gstin = $('#gstin').val();
+			const contextPath = '<%= request.getContextPath() %>';
+			if (gstin) {
+				$.ajax({
+					url: `${contextPath}/checkgst`,
+					type: 'GET',
+					data: { gstin: gstin },
+					success: function(data) {
+						if (data) {
+							alert("Gst already exists!");
+						} else {
+							console.log("Gst is unique.");
+						}
+					},
+					error: function(xhr, status, error) {
+						console.error('Error:', error);
+					}
+				});
+			} else {
+				console.log("Gst input is empty.");
+
+			}
+		}
+		function checkCode() {
+			const code = $('#code').val();
+			const contextPath = '<%= request.getContextPath() %>';
+			if (code) {
+				$.ajax({
+					url: `${contextPath}/checkcode`,
+					type: 'GET',
+					data: { code: code },
+					success: function(data) {
+						if (data) {
+							alert("Code already exists!");
+						} else {
+							console.log("Code is unique.");
+						}
+					},
+					error: function(xhr, status, error) {
+						console.error('Error:', error);
+					}
+				});
+			} else {
+				console.log("Code input is empty.");
+
+			}
+		}
+
+		function checkPhone() {
+			const phone = $('#mobile').val();
+			const contextPath = '<%= request.getContextPath() %>';
+			if (phone) {
+				$.ajax({
+					url: `${contextPath}/checkphone`,
+					type: 'GET',
+					data: { phone: phone },
+					success: function(data) {
+						if (data) { // Check if the phone exists
+							alert("Phone already exists!");
+						} else {
+							console.log("Phone number is unique.");
+						}
+					},
+					error: function(xhr, status, error) {
+						console.error('Error:', error);
+					}
+				});
+			} else {
+				console.log("Phone number input is empty.");
+				$('#phoneDisplay').text("");
+			}
+		}
+		function checkPhone1() {
+			const phone = $('#mobile1').val();
+			const contextPath = '<%= request.getContextPath() %>';
+			if (phone) {
+				$.ajax({
+					url: `${contextPath}/checkphone1`,
+					type: 'GET',
+					data: { phone: phone },
+					success: function(data) {
+						if (data) { // Check if the phone exists
+							alert("Phone already exists!");
+						} else {
+							console.log("Phone number is unique.");
+						}
+					},
+					error: function(xhr, status, error) {
+						console.error('Error:', error);
+					}
+				});
+			} else {
+				console.log("Phone number input is empty.");
+				$('#phoneDisplay').text("");
+			}
+		}
+		function checkPan() {
+			const panno = $('#panno').val();
+			const contextPath = '<%= request.getContextPath() %>';
+			if (panno) {
+				$.ajax({
+					url: `${contextPath}/checkpan`,
+					type: 'GET',
+					data: { panno: panno },
+					success: function(data) {
+						if (data) { // Check if the pan exists
+							alert("Pan Number already exists!");
+						} else {
+							console.log("Pan Number is unique.");
+						}
+					},
+					error: function(xhr, status, error) {
+						console.error('Error:', error);
+					}
+				});
+			} else {
+				console.log("Pan number input is empty.");
+				$('#phoneDisplay').text("");
+			}
+		}
+
+
+
 	</script>
 	<style>
 		.required {
@@ -607,6 +815,9 @@
 		.error {
 			color: red;
 			display: block;
+		}
+		.form-control {
+			color: black;
 		}
 	</style>
 </body>

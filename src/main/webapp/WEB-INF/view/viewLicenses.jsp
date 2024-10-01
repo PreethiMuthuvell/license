@@ -40,33 +40,19 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
     <script type="text/javascript">
-	function RemoveErrorMessageFromPage() {
-		var IDofContainer = "my-error-message-container";
-		document.getElementById(IDofContainer).innerHTML = "";
-		document.getElementById(IDofContainer).style.display = "none";
-	}
-
-	function InsertErrorMessageIntoPage(content) {
-		var IDofContainer = "my-error-message-container";
-		document.getElementById(IDofContainer).style.display = "";
-		document.getElementById(IDofContainer).innerHTML = content;
-	}
-
-	function validate() {
-		RemoveErrorMessageFromPage();
-		if ((document.getElementById("membershipDetails").value === "" || document
-				.getElementById("membershipNo").value === "")
-				&& document.getElementById("dateofenroll").value === ""
-				&& document.getElementById("category").value === ""
-				&& document.getElementById("memberMobileNo").value === ""
-				&& document.getElementById("memberType").value === ""
-				&& document.getElementById("memberName").value === "") {
-			InsertErrorMessageIntoPage("Fields cannot be empty !!");
-			return false;
+		function RemoveErrorMessageFromPage() {
+			var IDofContainer = "my-error-message-container";
+			document.getElementById(IDofContainer).innerHTML = "";
+			document.getElementById(IDofContainer).style.display = "none";
 		}
-		return (true);
-	}
-</script>
+
+		function InsertErrorMessageIntoPage(content) {
+			var IDofContainer = "my-error-message-container";
+			document.getElementById(IDofContainer).style.display = "";
+			document.getElementById(IDofContainer).innerHTML = content;
+		}
+
+	</script>
 	<title>License View</title>
 	<style>
 		.highlight-yellow {
@@ -76,45 +62,44 @@
 </head>
 
 <body class="nav-md">
-	<div class="container body">
-		<div class="main_container">
-			<div class="col-md-3 left_col">
-				<div class="left_col scroll-view">
-					<div class="navbar nav_title" style="border: 0;">
-						<a href="#" class="site_title"><img
+<div class="container body">
+	<div class="main_container">
+		<div class="col-md-3 left_col">
+			<div class="left_col scroll-view">
+				<div class="navbar nav_title" style="border: 0;">
+					<a href="#" class="site_title"><img
 							src="${pageContext.request.contextPath}/resources/img/tantis_logo.png"
-							height="50" /><span>&nbsp;B-License</span></a>
-					</div>
+							height="50"/><span>&nbsp;Anvil License</span></a>
+				</div>
 
-					<div class="clearfix"></div>
-					<!-- sidebar menu -->
-					<div id="sidebar-menu"
-						class="main_menu_side hidden-print main_menu">
-						<div class="menu_section">
-							<ul class="nav side-menu">
-								<li><a><i class="fa fa-home"></i> Company Info <span
-										class="fa fa-chevron-down"></span></a>
-									<ul class="nav child_menu">
-										<li><a
+				<div class="clearfix"></div>
+				<!-- sidebar menu -->
+				<div id="sidebar-menu"
+					 class="main_menu_side hidden-print main_menu">
+					<div class="menu_section">
+						<ul class="nav side-menu">
+							<li><a><i class="fa fa-home"></i> Company Info <span
+									class="fa fa-chevron-down"></span></a>
+								<ul class="nav child_menu">
+									<li><a
 											href="${pageContext.request.contextPath}/addCompanys">Add
-												Company</a></li>
-										<li><a
+										Company</a></li>
+									<li><a
 											href="${pageContext.request.contextPath}/viewCompany">View
-												Company</a></li>
-									</ul></li>
-								<li><a><i class="fa fa-edit"></i>Seller Info <span
+										Company</a></li>
+								</ul>
+							</li>
+							<li><a><i class="fa fa-edit"></i>Seller Info <span
 										class="fa fa-chevron-down"></span></a>
 									<ul class="nav child_menu">
 										<li><a href="${pageContext.request.contextPath}/addSellers">Add Seller</a></li>
 										<li><a href="${pageContext.request.contextPath}/viewSeller">View Seller</a></li>
 									</ul></li>
-								<li><a><i class="fa fa-desktop"></i> Product Info <span
-										class="fa fa-chevron-down"></span></a>
-									<ul class="nav child_menu">
-										<li><a href="${pageContext.request.contextPath}/addProducts">Add Prodcut</a></li>
-										<li><a href="${pageContext.request.contextPath}/viewProduct">View Prodcut</a></li>
-
-									</ul></li>
+							<li>
+								<a href="${pageContext.request.contextPath}/addProducts">
+									<i class="fa fa-desktop"></i> Product Info
+								</a>
+							</li>
 								<li><a><i class="fa fa-table"></i> Activation <span
 										class="fa fa-chevron-down"></span></a>
 									<ul class="nav child_menu">
@@ -214,7 +199,8 @@
 													<a type="reset"
 														href="${pageContext.request.contextPath}/viewLicense"
 														onclick="window.location.reload();"
-														class="btn btn-primary">Reset</a> <input type="submit"
+														class="btn btn-primary">Reset</a>
+												<input type="submit"
 														name="butn" value="Submit" title="Search the Records"
 														class="btn btn-success" onclick="return(validate());" />
 												</div>
@@ -232,15 +218,14 @@
 									<h2>License List</h2>
 									<ul class="nav navbar-right panel_toolbox">
 										<li class="dropdown"><a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
-													<button onClick="exportTableToExcel()">Export to Excel</button>
+													<button onClick="exportTableToExcel()" class="btn btn-primary">Export to Excel</button>
 												</form>
 										</a></li>
 									</ul>
-
 									<ul class="nav navbar-right panel_toolbox">
-										<li><a><b>Total Records : <font color="red">${fn:length(listLicense)}</font></b></a></li>
-										<li><a><b>Expired Records : <font color="red" id="expiredRecordsCount"></font></b></a></li>
-										<li><a><b>Expiring Soon : <font color="red" id="expiredSoonRecordsCount"></font></b></a></li>
+										<li><a><b style="color:black; font-weight:bold;">Total Records:</b> <font color="red"><b>${fn:length(listLicense)}</b></font></a></li>
+										<li><a><b style="color:black; font-weight:bold;">Expired Records:</b> <font color="red"><b id="expiredRecordsCount"></b></font></a></li>
+										<li><a><b style="color:black; font-weight:bold;">Expiring Soon:</b> <font color="red"><b id="expiredSoonRecordsCount"></b></font></a></li>
 									</ul>
 									<div class="clearfix"></div>
 								</div>
@@ -264,12 +249,12 @@
 															<th class="column-title">Product Name</th>
 															<th class="column-title">Seller Name</th>
 															<th class="column-title">User limit</th>
-															<th class="column-title">Balance UserLimit</th>
+															<th class="column-title">Balance Limit</th>
 															<th class="column-title">Valid Days</th>
-															<th class="column-title">Balance ValidDays</th>
+															<th class="column-title">Balance Days</th>
 															<th class="column-title">Activate From</th>
+                                                            <th class="column-title">Expiry Date</th>
 															<th class="column-title no-link last">Status</th>
-															<th class="column-title">Delete</th>
 														</tr>
 													</thead>
 													<tbody>
@@ -277,7 +262,10 @@
 															varStatus="status">
 															<tr  id="row-${status.index}" class="">
 																<td>${status.index + 1}</td>
-																<td><a style="color: blue;" href="licenseUpdate/<c:out value='${license.id}'/>">${license.companyId}</a></td>
+																<td><a style="color: blue;" href="licenseUpdate/${fn:escapeXml(license.id)}">
+																		${fn:escapeXml(license.companyId)}
+																</a>
+																</td>
 																<td>${license.productCode}</td>
 																<td>${license.sellerCode}</td>
 																<td>${license.userLimit}</td>
@@ -285,13 +273,8 @@
 																<td>${license.validDays}</td>
 																<td class="balance-valid-days">${license.balanceDays}</td>
 																<td>${license.activateFrom}</td>
+																<td>${license.expirydate}</td>
 																<td>${license.licenseStatus}</td>
-																<td>
-																	<form id="deleteForm-${license.id}" style="display:inline;">
-																		<input type="button" value="Delete"
-																			   onclick="deleteLicense('${license.id}')" />
-																	</form>
-																</td>
 															</tr>
 														</c:forEach>
 													</tbody>
@@ -341,12 +324,12 @@
 	<!-- jQuery -->
 	<script type="text/javascript">
 
-		$(document).ready(function () {
+		 $(document).ready(function () {
 			console.log("ready!");
-			getCompanyDropdown();
+		 	getCompanyDropdown();
 			getProductDropdown();
 			getSellerDropdown();
-		});
+		 });
 
 		function getCompanyDropdown() {
 			   $.ajax({
@@ -396,7 +379,6 @@
 			type: "get",
 			dataType: "json",
 			success: function(data) {
-
 				$('#expiredRecordsCount').text(data.expiredRecordsCount);
 				$('#expiredSoonRecordsCount').text(data.expiredSoonRecordsCount);
 			},
@@ -434,40 +416,61 @@
 		}
 	</script>
 	<script>
-		function deleteLicense(id) {
-			const contextPath = '<%= request.getContextPath() %>';
-			if (confirm('Are you sure you want to delete this License?')) {
-				fetch(contextPath + '/licenseDelete/' + id, {
-					method: 'DELETE'
-				})
-						.then(response => response.json())
-						.then(data => {
-							if (data > 0) {
-								window.location.href = contextPath + '/viewLicense';
-							} else {
-								alert('Failed to delete license');
-							}
-						})
-						.catch(error => console.error('Error:', error));
-			}
-		}
 			function exportTableToExcel() {
 			var table = document.getElementById("viewMemberList");
 			var workbook = XLSX.utils.table_to_book(table, {sheet: "Sheet1"});
 			XLSX.writeFile(workbook, "license_data.xlsx");
 		}
+			// function validate() {
+			// 	// Get dropdown elements
+			// 	var companyIdElement = document.getElementById("companyId");
+			// 	var sellerCodeElement = document.getElementById("sellerCode");
+			// 	var productCodeElement = document.getElementById("productCode");
+			//
+			// 	// Get values
+			// 	var companyId = companyIdElement.value;
+			// 	var sellerCode = sellerCodeElement.value;
+			// 	var productCode = productCodeElement.value;
+			//
+			// 	// Clear previous error message
+			// 	var errorContainer = document.getElementById("my-error-message-container");
+			// 	errorContainer.innerHTML = "";
+			// 	errorContainer.style.display = "none";
+			//
+			// 	// Check if at least one field is filled
+			// 	if (companyId === "" && sellerCode === "" && productCode === "") {
+			// 		errorContainer.innerHTML = "At least one field must be filled!";
+			// 		errorContainer.style.display = "block";
+			//
+			// 		return false; // Prevent form submission
+			// 	}
+			//
+			// 	// If validation passes
+			// 	return true; // Allow form submission
+			// }
 	</script>
 	<script>
 		document.addEventListener("DOMContentLoaded", function() {
-			var rows = document.querySelectorAll("#viewMemberList tbody tr");
-			rows.forEach(function(row) {
-				var balanceDaysText = row.querySelector(".balance-valid-days").textContent.trim();
-				var balanceDays = parseInt(balanceDaysText, 10);
-				if (!isNaN(balanceDays) && balanceDays < 30) {
-					row.style.backgroundColor = 'yellow';
-				}
+			function highlightRows() {
+				var rows = document.querySelectorAll("#viewMemberList tbody tr");
+				rows.forEach(function(row) {
+					var balanceDaysText = row.querySelector(".balance-valid-days").textContent.trim();
+					var balanceDays = parseInt(balanceDaysText, 10);
+					if (!isNaN(balanceDays) && balanceDays < 30 && balanceDays>0) {
+						row.style.backgroundColor = '#F9EBAE';;
+					}
+					else if(balanceDays<=0){
+						row.style.backgroundColor = '#FFB6B6';
+					}
+				});
+			}
+			highlightRows();
+			var table = $('#viewMemberList').DataTable();
+			table.on('draw', function() {
+				highlightRows();
 			});
 		});
+
 	</script>
 
 </body>

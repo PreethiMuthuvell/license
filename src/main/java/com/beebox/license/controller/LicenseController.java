@@ -6,6 +6,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import com.beebox.license.entity.*;
+import com.beebox.license.service.*;
 import com.google.common.collect.Table;
 import org.json.simple.JSONArray;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,8 +18,6 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
-import com.beebox.license.entity.License;
-import com.beebox.license.service.LicenseDao;
 import org.springframework.web.servlet.view.RedirectView;
 
 import javax.servlet.http.HttpServletResponse;
@@ -27,6 +27,14 @@ public class LicenseController {
 
     @Autowired
     LicenseDao licenseDao;
+    @Autowired
+    UserLimitsDao userLimitsDao;
+    @Autowired
+    CompanyDao companyDao;
+    @Autowired
+    ProductDao productDao;
+    @Autowired
+    SellerDao sellerDao;
 
     @PostMapping(value = "/addLicense")
     public ModelAndView addLicense(@ModelAttribute License c, ModelAndView model) {
@@ -80,27 +88,20 @@ public class LicenseController {
 
     @GetMapping(value = "/licenseUpdate/{id}")
     public String updateLicense(Model model, @PathVariable("id") String id) {
-        System.out.println(id);
+        System.out.println("id is"+id);
         License license = licenseDao.findLicenseById(id);
         model.addAttribute("license", license);
+        String licenseKey = license.getKey();
+        List<UserLimits> userLimitsList = userLimitsDao.findAllUser(licenseKey);
+        model.addAttribute("userLimitsList", userLimitsList);
+        List<Company>  companyList = companyDao.getAllCompanies();
+        model.addAttribute("companyList", companyList);
+        List<Seller>  sellerList = sellerDao.getAllSellers();
+        model.addAttribute("sellerList", sellerList);
+        List<Product>  productList = productDao.getAllProducts();
+        model.addAttribute("productList",productList );
         return "editLicense";
     }
-
-//    @GetMapping(value = "/licenseDelete/{id}")
-//    public RedirectView deleteLicense(@PathVariable("id") String id) {
-//        licenseDao.deleteLicense(id);
-//        return  new RedirectView("/viewLicense");
-//    }
-@DeleteMapping(value = "/licenseDelete/{id}")
-public ResponseEntity<Integer> deleteLicense(@PathVariable("id") String id) {
-    int deleteCount = licenseDao.deleteLicense(id);
-    if (deleteCount > 0) {
-        return ResponseEntity.ok(deleteCount);
-    } else {
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(deleteCount);
-    }
-}
-
 
     @GetMapping(value = "/getAllCompany")
     @ResponseBody
@@ -134,4 +135,13 @@ public ResponseEntity<Integer> deleteLicense(@PathVariable("id") String id) {
         Map<String, Long> response=licenseDao.getRecords();
         return response;
     }
+//    @DeleteMapping(value = "/delete")
+//    public ResponseEntity<Integer> deleteCompany() {
+//        int deleteCount = licenseDao.deleteCompany();
+//        if (deleteCount > 0) {
+//            return ResponseEntity.ok(deleteCount);
+//        } else {
+//            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(deleteCount);
+//        }
+//    }
 }

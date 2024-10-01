@@ -73,7 +73,7 @@
 					<div class="navbar nav_title" style="border: 0;">
 						<a href="#" class="site_title"><img
 							src="${pageContext.request.contextPath}/resources/img/tantis_logo.png"
-							height="50" /><span>&nbsp;B-License</span></a>
+							height="50" /><span>&nbsp;Anvil License</span></a>
 					</div>
 
 					<div class="clearfix"></div>
@@ -98,13 +98,11 @@
 										<li><a href="${pageContext.request.contextPath}/addSellers">Add Seller</a></li>
 										<li><a href="${pageContext.request.contextPath}/viewSeller">View Seller</a></li>
 									</ul></li>
-								<li><a><i class="fa fa-desktop"></i> Product Info <span
-										class="fa fa-chevron-down"></span></a>
-									<ul class="nav child_menu">
-										<li><a href="${pageContext.request.contextPath}/addProducts">Add Prodcut</a></li>
-										<li><a href="${pageContext.request.contextPath}/viewProduct">View Prodcut</a></li>
-
-									</ul></li>
+								<li>
+									<a href="${pageContext.request.contextPath}/addProducts">
+										<i class="fa fa-desktop"></i> Product Info
+									</a>
+								</li>
 								<li><a><i class="fa fa-table"></i> Activation <span
 										class="fa fa-chevron-down"></span></a>
 									<ul class="nav child_menu">
@@ -216,7 +214,7 @@
 									<h2>Seller List</h2>
 									<ul class="nav navbar-right panel_toolbox">
 										<li class="dropdown"><a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
-												<button onClick="exportTableToExcel()">Export to Excel</button>
+												<button onClick="exportTableToExcel()" class="btn btn-primary">Export to Excel</button>
 										</a></li>
 									</ul>
 									<ul class="nav navbar-right panel_toolbox">
@@ -243,9 +241,8 @@
 															<th class="column-title">No</th>
 															<th class="column-title">Name</th>
 															<th class="column-title">Code</th>
-															<th class="column-title no-link last">Status</th>
 															<th class="column-title">Sold License</th>
-															<th class="column-title">Delete</th>
+															<th class="column-title no-link last">Status</th>
 														</tr>
 													</thead>
 													<tbody>
@@ -255,13 +252,8 @@
 																<td>${status.index + 1}</td>
 																<td><a style="color: blue;" href="sellerUpdate/<c:out value='${listSellerTemp.id}'/>">${listSellerTemp.name}</a></td>
 																<td>${listSellerTemp.code}</td>
+																<td>${listSellerTemp.sellerSold}</td>
 																<td>${listSellerTemp.sellerStatus}</td>
-																<td>${""}</td>
-																<td>
-																	<form id="deleteForm-${listSellerTemp.id}" style="display:inline;">
-																		<input type="button" value="Delete"
-																			   onclick="deleteSeller(${listSellerTemp.id})" />
-																	</form>
 																</td>
 															</tr>
 														</c:forEach>
@@ -334,24 +326,6 @@
 				$(".status").html("");
 			}
 		}
-		function deleteSeller(id) {
-			const contextPath = '<%= request.getContextPath() %>';
-			if (confirm('Are you sure you want to delete this seller?')) {
-				fetch(contextPath + '/deleteSeller/' + id, {
-					method: 'DELETE'
-				})
-						.then(response => response.json())
-						.then(data => {
-							if (data > 0) {
-								window.location.href = contextPath + '/viewSeller';
-							} else {
-								alert('Failed to delete seller');
-							}
-						})
-						.catch(error => console.error('Error:', error));
-			}
-		}
-
 		function exportTableToExcel() {
 			var table = document.getElementById("viewMemberList");
 			var workbook = XLSX.utils.table_to_book(table, {sheet: "Sheet1"});

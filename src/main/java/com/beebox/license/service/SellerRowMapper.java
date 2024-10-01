@@ -20,6 +20,7 @@ public class SellerRowMapper implements RowMapper<Seller> {
         seller.setCity(rs.getString("city"));
         seller.setSellerStatus(rs.getString("status"));
         seller.setGstin(rs.getString("gstin"));
+        seller.setSellerSold(rs.getString("sellerSold"));
         return seller;
     }
 }

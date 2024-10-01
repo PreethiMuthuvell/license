@@ -51,7 +51,15 @@
 	<!-- Custom Theme Style -->
 	<link href="${contextPath}/resources/build/css/custom.min.css"
 		  rel="stylesheet">
-
+	<style>
+	#viewUserList th {
+	font-size: 17px;
+		height: 30px;
+	}
+	#viewUserList td {
+	font-size: 13px;
+	}
+	</style>
 </head>
 
 <body class="nav-md">
@@ -62,7 +70,7 @@
 				<div class="navbar nav_title" style="border: 0;">
 					<a href="#" class="site_title"><img
 							src="${pageContext.request.contextPath}/resources/img/tantis_logo.png"
-							height="50" /><span>&nbsp;B-License</span></a>
+							height="50" /><span>&nbsp;Anvil License</span></a>
 				</div>
 
 				<div class="clearfix"></div>
@@ -87,13 +95,11 @@
 									<li><a href="${pageContext.request.contextPath}/addSellers">Add Seller</a></li>
 									<li><a href="${pageContext.request.contextPath}/viewSeller">View Seller</a></li>
 								</ul></li>
-							<li><a><i class="fa fa-desktop"></i> Product Info <span
-									class="fa fa-chevron-down"></span></a>
-								<ul class="nav child_menu">
-									<li><a href="${pageContext.request.contextPath}/addProducts">Add Prodcut</a></li>
-									<li><a href="${pageContext.request.contextPath}/viewProduct">View Prodcut</a></li>
-
-								</ul></li>
+							<li>
+								<a href="${pageContext.request.contextPath}/addProducts">
+									<i class="fa fa-desktop"></i> Product Info
+								</a>
+							</li>
 							<li><a><i class="fa fa-table"></i> Activation <span
 									class="fa fa-chevron-down"></span></a>
 								<ul class="nav child_menu">
@@ -142,7 +148,7 @@
 					<div class="col-md-12 col-sm-12 col-xs-12">
 						<div class="x_panel">
 							<div class="x_title">
-								<h2>Add License <span class="required" style="color: red;">*</span></h2>
+								<h2>Edit License <span class="required" style="color: red;">*</span></h2>
 								<div class="clearfix"></div>
 							</div>
 							<form method="POST" name="${pageContext.request.contextPath}/addLicense" id="addLicense"
@@ -150,80 +156,115 @@
 								<div class="x_content">
 									<br />
 									<div class="col-md-6 col-xs-12">
-
-										<div class="form-horizontal form-label-left">
+									<div class="form-horizontal form-label-left">
 											<div class="form-group">
-												<label class="control-label col-md-3 col-sm-3 col-xs-12">Company
-												</label>
+												<label class="control-label col-md-3 col-sm-3 col-xs-12">Company</label>
 												<div class="col-md-9 col-sm-9 col-xs-12">
-													<select class="form-control" id="companyId" name="companyId">
-														<option selected value="${license.companyId}" >${license.companyId}</option>
-													</select>
+<%--													<select class="form-control" id="companyId" name="companyId" disabled>--%>
+<%--&lt;%&ndash;														<c:forEach var="company" items="${companyList}">&ndash;%&gt;--%>
+<%--&lt;%&ndash;															<option value="${company.id}" ${company.id eq license.companyId ? 'selected' : ''}>${company.name}</option>&ndash;%&gt;--%>
+<%--&lt;%&ndash;														</c:forEach>&ndash;%&gt;--%>
+<%--	                                                <option value=${company.name}></option>--%>
+<%--													</select>--%>
+	                                              <%--<select class="form-control" id="companyId" name="companyId">
+		                                          <option value="${license.companyId}" selected>${license.companyId}</option>
+	                                              </select>--%>
+	<select class="form-control" id="companyId" name="companyId">
+		<c:forEach var="company" items="${companyList}">
+			<!-- Set the product ID in value, but display the product name -->
+			<option value="${company.id}" ${company.id eq license.companyId ? 'selected' : ''}>${company.name}</option>
+		</c:forEach>
+	</select>
+													<span id="companyIdError" class="error"></span>
 												</div>
 											</div>
 											<div class="form-group">
-												<label class="control-label col-md-3 col-sm-3 col-xs-12">Seller Code
-												</label>
+												<label class="control-label col-md-3 col-sm-3 col-xs-12">Seller Code</label>
 												<div class="col-md-9 col-sm-9 col-xs-12">
-													<select class="form-control" id="sellerCode" name="sellerCode">
-														<option selected value="${license.sellerCode}" >${license.sellerCode}</option>
-													</select>
+<%--													<select class="form-control" id="sellerCode" name="sellerCode" disabled>--%>
+<%--&lt;%&ndash;														<c:forEach var="seller" items="${sellerList}">&ndash;%&gt;--%>
+<%--&lt;%&ndash;															<option value="${seller.code}" ${seller.code eq license.sellerCode ? 'selected' : ''}>${"abc"}</option>&ndash;%&gt;--%>
+<%--															<option value="abc">abc</option>--%>
+<%--&lt;%&ndash;														</c:forEach>&ndash;%&gt;--%>
+<%--													</select>--%>
+	                                        <%--<select class="form-control" id="sellerCode" name="sellerCode" >
+		                                    <option value="${license.sellerCode}" selected>${license.sellerCode}</option>
+	                                        </select>--%>
+	<select class="form-control" id="sellerCode" name="sellerCode">
+		<c:forEach var="seller" items="${sellerList}">
+			<!-- Set the product ID in value, but display the product name -->
+			<option value="${seller.code}" ${seller.code eq license.sellerCode ? 'selected' : ''}>${seller.name}</option>
+		</c:forEach>
+	</select>
+													<span id="sellerCodeError" class="error"></span>
 												</div>
 											</div>
 											<div class="form-group">
-												<label class="control-label col-md-3 col-sm-3 col-xs-12">Product Code
-												</label>
+												<label class="control-label col-md-3 col-sm-3 col-xs-12">Product Code</label>
 												<div class="col-md-9 col-sm-9 col-xs-12">
+<%--													<select class="form-control" id="productCode" name="productCode" disabled>--%>
+<%--														<c:forEach var="product" items="${productList}">--%>
+<%--															<option value="${product.code}" ${product.code eq license.productCode ? 'selected' : ''}>${product.name}</option>--%>
+<%--														</c:forEach>--%>
+<%--													</select>--%>
+<%--	                                            <select class="form-control" id="productCode" name="productCode">--%>
+<%--		                                        <option value="${license.productCode}" selected>${license.productCode}</option>--%>
+<%--	                                            </select>--%>
 													<select class="form-control" id="productCode" name="productCode">
-														<option selected value="${license.productCode}" >${license.productCode}</option>
+														<c:forEach var="product" items="${productList}">
+															<!-- Set the product ID in value, but display the product name -->
+															<option value="${product.code}" ${product.code eq license.productCode ? 'selected' : ''}>${product.name}</option>
+														</c:forEach>
 													</select>
+													<span id="productCodeError" class="error"></span>
 												</div>
 											</div>
-
-											<div class="form-group">
-												<label class="control-label col-md-3 col-sm-3 col-xs-12">
-													License Key </label>
-												<div class="col-md-9 col-sm-9 col-xs-12">
-													<input type="text" class="form-control" maxlength="60"
-														   name="licenseKey" id="licenseKey" value="${license.key}"
-													>
-												</div>
-											</div>
-
+										<div class="form-group">
+											  <label class="control-label col-md-3 col-sm-3 col-xs-12">
+											     License Key </label>
+											     	  <div class="col-md-9 col-sm-9 col-xs-12">
+											           <input type="text" class="form-control" maxlength="60"
+														 name="licenseKeyDisplay" id="licenseKey" value="${license.key}"
+															  disabled >
+											          </div>
 										</div>
 									</div>
+									</div>
 									<div class="col-md-6 col-xs-12">
-
 										<div class="form-horizontal form-label-left">
-
 											<div class="form-group">
 												<label class="control-label col-md-3 col-sm-3 col-xs-12">User Limit</label>
 												<div class="col-md-9 col-sm-9 col-xs-12">
 													<input type="text" class="form-control" maxlength="60" value="${license.userLimit}"
 														   name="userLimit" id="userLimit" >
+													<span id="userLimitError" class="error"></span>
 												</div>
 											</div>
-
 
 											<div class="form-group">
 												<label class="control-label col-md-3 col-sm-3 col-xs-12">
 													Valid Days </label>
 												<div class="col-md-9 col-sm-9 col-xs-12">
 													<input type="text" class="form-control" maxlength="60"
-														   name="validDays" id="validDays" value="${license.validDays}"
-													>
+														   name="validDays" id="validDays" value="${license.validDays}">
+													<span id="validDaysError" class="error"></span>
 												</div>
 											</div>
-
 											<div class="form-group">
 												<label class="control-label col-md-3 col-sm-3 col-xs-12">Activate From</label>
 												<div class="col-md-9 col-sm-9 col-xs-12">
 													<input type="text" class="form-control classdate" maxlength="60" value="${license.activateFrom}"
-														   name="activateFrom" id="activateFrom" >
+														   name="activateFromDisplay" id="activateFrom" disabled>
+
+													<!-- Hidden input to submit the value -->
+													<input type="hidden" name="activateFrom" value="${license.activateFrom}">
+
+													<span id="activateFromError" class="error"></span>
 												</div>
 											</div>
 											<input type="hidden" class="form-control" maxlength="60" value="${license.id}"	name="id" id="id">
 											<input type="hidden" class="form-control" maxlength="60" value="${license.key}"	name="key" id="key" >
+											<%--<input type="hidden" name="sellerCode" value="${license.sellerCode}">--%>
 											<div class="form-group">
 												<label class="control-label col-md-3 col-sm-3 col-xs-12">Status
 												</label>
@@ -233,7 +274,7 @@
 														<option value="Active" ${license.licenseStatus == 'Active' ? 'selected' : ''}>Active</option>
 														<option value="In Active" ${license.licenseStatus == 'In Active' ? 'selected' : ''}>In Active</option>
 													</select>
-
+													<span id="licenseStatusError" class="error"></span>
 												</div>
 											</div>
 										</div>
@@ -243,14 +284,59 @@
 								<div class="ln_solid"></div>
 								<div class="form-group">
 									<div class="col-md-6 col-sm-6 col-xs-12 col-md-offset-3">
-										<button class="btn btn-primary" onClick="history.go(0);"
+										<button class="btn btn-primary" onClick="window.location.href='${pageContext.request.contextPath}/viewLicense';"
 												type="button">Cancel</button>
-										<%--											<button class="btn btn-primary"--%>
-										<%--												onClick="window.location.reload();" type="reset">Reset</button>--%>
 										<button type="submit" class="btn btn-success">Submit</button>
 									</div>
 								</div>
 							</form>
+						</div>
+					</div>
+				</div>
+				<div class="clearfix"></div>
+				<div class="row">
+					<div class="col-md-12 col-sm-12 col-xs-12">
+						<div class="x_panel">
+							<div class="x_title">
+								<h2>User List</h2>
+								<ul class="nav navbar-right panel_toolbox">
+									<li class="dropdown">
+										<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">
+											<button onClick="exportTableToExcel()" class="btn btn-primary">Export to Excel</button>
+										</a>
+									</li>
+								</ul>
+								<div class="clearfix"></div>
+							</div>
+							</div>
+							<div class="x_content">
+								<div class="table-responsive">
+									<table id="viewUserList"
+										   class="table table-striped jambo_table bulk_action">
+										<thead>
+										<tr class="headings">
+											<th class="column-title">No</th>
+											<th class="column-title">Machine Name</th>
+											<th class="column-title">Mac Address Id</th>
+											<th class="column-title">Activate From</th>
+											<th class="column-title no-link last">Status</th>
+										</tr>
+										</thead>
+										<tbody>
+										<c:forEach var="user" items="${userLimitsList}"
+												   varStatus="status">
+											<tr  id="row-${status.index}" class="">
+												<td>${status.index + 1}</td>
+												<td>${user.machineName}</td>
+												<td>${user.macAddressId}</td>
+												<td>${user.entDate}</td>
+												<td>${user.status}</td>
+											</tr>
+										</c:forEach>
+										</tbody>
+									</table>
+								</div>
+							</div>
 						</div>
 					</div>
 				</div>
@@ -326,12 +412,12 @@
 <script src="${contextPath}/resources/build/js/custom.min.js"></script>
 <script type="text/javascript">
 
-	$(document).ready(function () {
-		console.log("ready!");
-		getCompanyDropdown();
-		getProductDropdown();
-		getSellerDropdown();
-	});
+	// $(document).ready(function () {
+	// 	console.log("ready!");
+	// 	getCompanyDropdown();
+	// 	getProductDropdown();
+	// 	getSellerDropdown();
+	// });
 
 	function getCompanyDropdown() {
 		$.ajax({
@@ -372,159 +458,102 @@
 			}
 		});
 	}
+	$(document).ready(function() {
+		$("#addLicense").validate({
+			rules: {
+				companyId:{
+					required: true
+				},
+				sellerCode: {
+					required: true,
+					maxlength: 60
+				},
+				productCode: {
+					required: true,
+					maxlength: 60
+				},
+				generateBtn: {
+					required: true
+				},
+				userLimit: {
+					required: true,
+				},
+				validDays: {
+					required: true,
+				},
+				activateFrom: {
+					required: true,
+				},
 
-	function GetSelectedPayMode(ddlSuggestion) {
-		var selectedValue = modeofPayment.value;
-		if (selectedValue == "Cheque") {
-			document.getElementById("chequeDiv").style.display = "block";
-		} else {
-			document.getElementById("chequeDiv").style.display = "none";
-		}
+				licenseStatus: {
+					required: true,
+				},
 
-		if (selectedValue == "CreditCard") {
-			document.getElementById("creditCardDiv").style.display = "block";
-		} else {
-			document.getElementById("creditCardDiv").style.display = "none";
-		}
-
-		if (selectedValue == "DD") {
-			document.getElementById("ddDiv").style.display = "block";
-		} else {
-			document.getElementById("ddDiv").style.display = "none";
-		}
-
-		if (selectedValue == "NEFT") {
-			document.getElementById("neftDiv").style.display = "";
-		} else {
-			document.getElementById("neftDiv").style.display = "none";
-		}
+			},
+			messages: {
+				companyId:{
+					required: "Please enter the company name"
+				},
+				sellerCode: {
+					required: "Please enter the seller name"
+				},
+				productCode: {
+					required: "Please enter the product name"
+				},
+				generateBtn: {
+					required: "Please click generate button"
+				},
+				userLimit: {
+					required: "Please enter user limit",
+				},
+				validDays: {
+					required: "Please enter valid days",
+				},
+				activateFrom: {
+					required: "Please enter activate date",
+				},
+				licenseStatus: {
+					required: "Please select the status",
+				},
+			},
+			errorPlacement: function(error, element) {
+				var errorMsg = element.attr('id') + "Error";
+				if ($("#" + errorMsg).length) {
+					error.appendTo("#" + errorMsg);
+				} else {
+					error.insertAfter(element);
+				}
+			}
+		});
+	});
+	function exportTableToExcel() {
+		var table = document.getElementById("viewUserList");
+		var workbook = XLSX.utils.table_to_book(table, {sheet: "Sheet1"});
+		XLSX.writeFile(workbook, "user_data.xlsx");
 	}
-
-	$(".classdate").datepicker({
-		calendarWeeks: true,
-		todayHighlight: true,
-		autoclose: true,
-		format: 'dd-mm-yyyy',
-	})
-	$(window)
-			.load(
-					function () {
-						$("input[name='register']")
-								.click(
-										function () {
-											$('#registerHide')
-													.css(
-															'display',
-															($(this).val() === 'register') ? 'block'
-																	: 'none');
-											$('#registerShow')
-													.css(
-															'display',
-															($(this).val() === 'register') ? 'block'
-																	: 'none');
-
-										});
-					});
-	$(document)
-			.ready(
-					function () {
-						$("#createApplication")
-								.validate(
-										{
-											rules: {
-												memberName: "required",
-												applicationNo: "required",
-												applicationDate: "required",
-												emailId: "required",
-												applicationFees: "required",
-												applicantNo: "required",
-												applicantNo: {
-													required: true,
-													minlength: 10,
-													maxlength: 10,
-													number: true
-												},
-												modeofPayment: "required",
-												total: "required",
-												chequeNo: "required",
-												chequeDate: "required",
-												chequeBankname: "required",
-												chequeBranchname: "required",
-												ddNo: "required",
-												ddDate: "required",
-												ddBankname: "required",
-												neftDate: "required",
-												neftTransNo: "required",
-												ccDate: "required",
-												ccTransNo: "required"
-											},
-											messages: {
-												memberName: "Please enter your member Name",
-												applicationNo: "Please enter your Application No",
-												applicationDate: "Please enter your Application Date",
-												emailId: "Please enter your email Id",
-												applicationFees: "Please enter your Fee",
-												applicantNo: "Please enter your mobile number",
-												applicantNo: {
-													required: "Please enter a mobile number",
-													minlength: "Please enter valid mobile number",
-													maxlength: "Please enter maximum 10 number",
-													number: "Enter number only"
-												},
-												modeofPayment: "Please Select your Payment Mode",
-												total: "Please enter your total",
-												chequeDate: "Please select your  Cheque Date",
-												chequeBankname: "Please enter your  Bank Name",
-												chequeBranchname: "Please enter your  Branch Name",
-												ddNo: "Please enter your  ddNo",
-												ddDate: "Please select your  ddDate",
-												ddBankname: "Please enter your  ddBankname",
-												neftDate: "Please select your  neftDate",
-												neftTransNo: "Please enter your  neftTransNo",
-												ccDate: "Please select your  ccDate",
-												ccTransNo: "Please enter your  ccTransNo",
-												amount: "Please enter your  amount",
-												modeofPayment: "Please select your amount",
-												total: "Please enter your total amount"
-											},
-											errorElement: "em",
-											errorPlacement: function (
-													error, element) {
-												// Add the `help-block` class to the error element
-												error
-														.addClass("help-block");
-
-												if (element.prop("type") === "checkbox") {
-													error
-															.insertAfter(element
-																	.parent("label"));
-												} else {
-													error
-															.insertAfter(element);
-												}
-											},
-											highlight: function (element,
-																 errorClass, validClass) {
-												$(element)
-														.parents(
-																".col-sm-9")
-														.addClass(
-																"has-error")
-														.removeClass(
-																"has-success");
-											},
-											unhighlight: function (element,
-																   errorClass, validClass) {
-												$(element)
-														.parents(
-																".col-sm-9")
-														.addClass(
-																"has-success")
-														.removeClass(
-																"has-error");
-											}
-										});
-					});
 </script>
+<style>
+	.required {
+		color: red;
+	}
+	.error {
+		color: red;
+		display: block;
+	}
+	select.error {
+		color: black;
+	}
+	select.error option {
+		color: black;
+	}
+	.error {
+		display: block !important;
+		color: red;
+	}
+	.form-control {
+		color: black;
+	}
+</style>
+</style>
 </body>
 </html>

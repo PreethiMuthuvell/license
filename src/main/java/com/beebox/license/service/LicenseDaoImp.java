@@ -4,10 +4,12 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import com.beebox.license.entity.UserLimits;
 import com.google.common.collect.Table;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
@@ -31,15 +33,16 @@ public class LicenseDaoImp implements LicenseDao {
 
     @Override
     public int saveOrUpdate(License e) {
-        String sqlInsert = "INSERT INTO license (essential_id, company_id, productcode, sellercode, userlimit, validdays, expirydate, activatefrom,  status, ent_by, ent_date ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,now() );";
-        String sqlUpdate = "UPDATE license SET essential_id=?, company_id =?, productcode =?, sellercode =?, userlimit =?, validdays =?, expirydate=?, activatefrom=?, status =?, mod_by =?, mod_date =now() WHERE id =?";
+        String sqlInsert = "INSERT INTO license (essential_id, company_id, productcode, sellercode, userlimit, validdays, expirydate, activatefrom,  status, ent_by, ent_date,baluserlimit ) VALUES ( ?,?, ?, ?, ?, ?, ?, ?, ?, ?,now(),? );";
+        String sqlUpdate = "UPDATE license SET essential_id=?, company_id =?, productcode =?, sellercode =?, userlimit =?, validdays =?, expirydate=?, activatefrom=?, status =?, mod_by =?, mod_date =now(),baluserlimit=? WHERE id =?";
         int counter = 0;
         try {
             if (e.getId() != null) {
-                counter = jdbcTemplate.update(sqlUpdate, new Object[]{e.getKey(), e.getCompanyId(), e.getProductCode(), e.getSellerCode(), e.getUserLimit(), e.getValidDays(), Utills.expiryDate(e.getValidDays(), e.getActivateFrom()), e.getActivateFrom(), e.getLicenseStatus(), "admin", e.getId()});
+                int lcount = jdbcTemplate.queryForObject("select count(*) from userlimits where licensekey='" + e.getKey() + "'", Integer.class);
+                int balUserLimit = Integer.parseInt(e.getUserLimit()) - lcount;
+                counter = jdbcTemplate.update(sqlUpdate, new Object[]{e.getKey(), e.getCompanyId(), e.getProductCode(), e.getSellerCode(), e.getUserLimit(), e.getValidDays(), Utills.expiryDate(e.getValidDays(), e.getActivateFrom()), e.getActivateFrom(), e.getLicenseStatus(), "admin",balUserLimit, e.getId()});
             } else {
-
-                counter = jdbcTemplate.update(sqlInsert, new Object[]{e.getKey(), e.getCompanyId(), e.getProductCode(), e.getSellerCode(), e.getUserLimit(), e.getValidDays(), Utills.expiryDate(e.getValidDays(), e.getActivateFrom()), e.getActivateFrom(), e.getLicenseStatus(), "admin"});
+                counter = jdbcTemplate.update(sqlInsert, new Object[]{e.getKey(), e.getCompanyId(), e.getProductCode(), e.getSellerCode(), e.getUserLimit(), e.getValidDays(), Utills.expiryDate(e.getValidDays(), e.getActivateFrom()), e.getActivateFrom(), e.getLicenseStatus(), "admin",e.getUserLimit()});
             }
         } catch (Exception ex) {
             ex.printStackTrace();
@@ -50,7 +53,7 @@ public class LicenseDaoImp implements LicenseDao {
     @Override
     public List<License> findAll() {
         String sql = "SELECT l.id, l.essential_id, l.company_id, l.productcode,l.expirydate, l.sellercode, l.userlimit, \n" +
-                "       l.validdays, l.activatefrom, l.status, l.ent_by, l.ent_date, l.mod_by, l.mod_date,\n" +
+                "       l.validdays, l.activatefrom, l.status, l.ent_by, l.ent_date, l.mod_by, l.mod_date,l.baluserlimit,\n" +
                 "       (SELECT COUNT(*) FROM userlimits ul WHERE ul.licensekey = l.essential_id) AS used_users,\n" +
                 "       IF(l.activatefrom IS NULL, NULL, DATEDIFF( STR_TO_DATE(l.expirydate, '%d-%m-%Y'),CURDATE())) AS days_passed\n" +
                 "FROM license l;\n" +
@@ -81,7 +84,7 @@ public class LicenseDaoImp implements LicenseDao {
                 else
                     license.setBalanceDays(rs.getString("validdays"));
 
-                license.setBalanceUserLimit(rs.getString("used_users"));
+                license.setBalanceUserLimit(rs.getString("baluserlimit"));
                 return license;
             }
         });
@@ -98,11 +101,11 @@ public class LicenseDaoImp implements LicenseDao {
                 license.setId(rs.getString("id"));
                 license.setKey(rs.getString("essential_id"));
                 System.out.println(rs.getString("company_id"));
-                license.setCompanyId(getCompanyName(rs.getString("company_id")));
+                license.setCompanyId(rs.getString("company_id"));
                 System.out.println(rs.getString("productcode"));
-                license.setProductCode(getProductName(rs.getString("productcode")));
+                license.setProductCode(rs.getString("productcode"));
                 System.out.println(rs.getString("sellercode"));
-                license.setSellerCode(getSellerName(rs.getString("sellercode")));
+                license.setSellerCode(rs.getString("sellercode"));
                 license.setUserLimit(rs.getString("userlimit"));
                 license.setValidDays(rs.getInt("validdays"));
                 license.setActivateFrom(rs.getString("activatefrom"));
@@ -117,12 +120,6 @@ public class LicenseDaoImp implements LicenseDao {
         return license.get(0);
     }
 
-    @Override
-    public int deleteLicense(String id) {
-        String sql = "DELETE FROM license WHERE id = ?";
-        int count=jdbcTemplate.update(sql, id);
-        return count;
-    }
 
     @SuppressWarnings("unchecked")
     @Override
@@ -153,6 +150,7 @@ public class LicenseDaoImp implements LicenseDao {
                     JSONObject jsonobject = new JSONObject();
                     jsonobject.put("productId", rs.getString("id"));
                     jsonobject.put("productName", rs.getString("name"));
+                    jsonobject.put("productCode", rs.getString("code"));
                     jsonarray.add(jsonobject);
                 }
                 return jsonarray;
@@ -219,6 +217,13 @@ public class LicenseDaoImp implements LicenseDao {
         return response;
     }
 
+//    @Override
+//    public int deleteCompany() {
+//        String sql = "DELETE FROM warrant.license ";
+//        int count=jdbcTemplate.update(sql);
+//        return count;
+//    }
+
 
     public long countExpiredLicenses(List<License> licenses) {
         return licenses.stream()
@@ -233,7 +238,7 @@ public class LicenseDaoImp implements LicenseDao {
         return licenses.stream()
                 .filter(license -> {
                     int balanceValidDays = Integer.parseInt(license.getBalanceDays().toString());
-                    return balanceValidDays > 0 && balanceValidDays <= thresholdDays;
+                    return balanceValidDays > 0 && balanceValidDays < thresholdDays;
                 })
                 .count();
     }
@@ -254,7 +259,7 @@ public class LicenseDaoImp implements LicenseDao {
 
     public String getProductName(String id) {
         try {
-            String name = (String) jdbcTemplate.queryForObject("select name from product where id='" + id + "'", String.class);
+            String name = (String) jdbcTemplate.queryForObject("select name from product where code='" + id + "'", String.class);
             return name;
         } catch (EmptyResultDataAccessException e) {
             return null;
@@ -263,7 +268,7 @@ public class LicenseDaoImp implements LicenseDao {
 
     public String getSellerName(String id) {
         try{
-        String name = (String) jdbcTemplate.queryForObject("select name from seller where id='" + id + "'", String.class);
+        String name = (String) jdbcTemplate.queryForObject("select name from seller where code='" + id + "'", String.class);
         return name;
        } catch(
       EmptyResultDataAccessException e)

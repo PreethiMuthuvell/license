@@ -60,7 +60,7 @@
 					<div class="navbar nav_title" style="border: 0;">
 						<a href="#" class="site_title"><img
 							src="${pageContext.request.contextPath}/resources/img/tantis_logo.png"
-							height="50" /><span>&nbsp;B-License</span></a>
+							height="50" /><span>&nbsp;Anvil License</span></a>
 					</div>
 
 					<div class="clearfix"></div>
@@ -85,13 +85,11 @@
 										<li><a href="${pageContext.request.contextPath}/addSellers">Add Seller</a></li>
 										<li><a href="${pageContext.request.contextPath}/viewSeller">View Seller</a></li>
 									</ul></li>
-								<li><a><i class="fa fa-desktop"></i> Product Info <span
-										class="fa fa-chevron-down"></span></a>
-									<ul class="nav child_menu">
-										<li><a href="${pageContext.request.contextPath}/addProducts">Add Prodcut</a></li>
-										<li><a href="${pageContext.request.contextPath}/viewProduct">View Prodcut</a></li>
-
-									</ul></li>
+								<li>
+									<a href="${pageContext.request.contextPath}/addProducts">
+										<i class="fa fa-desktop"></i> Product Info
+									</a>
+								</li>
 								<li><a><i class="fa fa-table"></i> Activation <span
 										class="fa fa-chevron-down"></span></a>
 									<ul class="nav child_menu">
@@ -166,7 +164,7 @@
 													</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control"
-															name="code" maxlength="60" id="code"
+															name="code" maxlength="60" id="code"  onblur="checkCode()"
 															>
 														<span id="codeError" class="error"></span>
 													</div>
@@ -178,7 +176,7 @@
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control"
 															name="mobile" id="mobile"
-															>
+															   onblur="checkPhone()">
 														<span id="mobileError" class="error"></span>
 													</div>
 												</div>
@@ -188,7 +186,7 @@
 													</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control" name="mobile1"
-															id="mobile1" maxlength="10" >
+															id="mobile1"  onblur="checkPhone1()" maxlength="10" >
 													</div>
 												</div>
 										
@@ -224,13 +222,13 @@
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control" maxlength="60"
 															name="gstin" id="gstin"
-															>
+															   onblur="checkGst()">
 													</div>
 												</div>
 
 												<div class="form-group">
 													<label class="control-label col-md-3 col-sm-3 col-xs-12">Status
-														</label>
+														<span class="required">*</span></label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<select class="form-control" id="sellerStatus"
 															name="sellerStatus">
@@ -238,6 +236,7 @@
 															<option value="Active">Active</option>
 															<option value="In Active">In Active</option>
 														</select>
+														<span id="sellerStatusError" class="error"></span>
 													</div>
 												</div>
 											</div>
@@ -502,14 +501,22 @@
 						required: true,
 						maxlength: 300
 					},
+					address: {
+						required: true,
+						maxlength: 300
+					},
+					sellerStatus: {
+						required: true,
+						maxlength: 300
+					},
 				},
 				messages: {
 					name: {
-						required: "Please enter the company name",
+						required: "Please enter the seller name",
 						maxlength: "Name can be a maximum of 60 characters"
 					},
 					code: {
-						required: "Please enter the company code",
+						required: "Please enter the seller code",
 						maxlength: "Code can be a maximum of 60 characters"
 					},
 					mobile: {
@@ -522,6 +529,10 @@
 						required: "Please enter the address",
 						maxlength: "Address can be a maximum of 300 characters"
 					},
+					sellerStatus: {
+						required: "Please select the status",
+						maxlength: "Status can be a maximum of 300 characters"
+					},
 				},
 				errorPlacement: function(error, element) {
 					var errorMsg = element.attr('id') + "Error";
@@ -529,6 +540,104 @@
 				}
 			});
 		});
+
+		function checkGst() {
+			const gstin = $('#gstin').val();
+			const contextPath = '<%= request.getContextPath() %>';
+			if (gstin) {
+				$.ajax({
+					url: `${contextPath}/checkSellerGst`,
+					type: 'GET',
+					data: { gstin: gstin },
+					success: function(data) {
+						if (data) {
+							alert("Gst already exists!");
+						} else {
+							console.log("Gst is unique.");
+						}
+					},
+					error: function(xhr, status, error) {
+						console.error('Error:', error);
+					}
+				});
+			} else {
+				console.log("Gst input is empty.");
+
+			}
+		}
+		function checkCode() {
+			const code = $('#code').val();
+			const contextPath = '<%= request.getContextPath() %>';
+			if (code) {
+				$.ajax({
+					url: `${contextPath}/checkSellercode`,
+					type: 'GET',
+					data: { code: code },
+					success: function(data) {
+						if (data) {
+							alert("Code already exists!");
+						} else {
+							console.log("Code is unique.");
+						}
+					},
+					error: function(xhr, status, error) {
+						console.error('Error:', error);
+					}
+				});
+			} else {
+				console.log("Code input is empty.");
+
+			}
+		}
+
+		function checkPhone() {
+			const phone = $('#mobile').val();
+			const contextPath = '<%= request.getContextPath() %>';
+			if (phone) {
+				$.ajax({
+					url: `${contextPath}/checkSellerphone`,
+					type: 'GET',
+					data: { phone: phone },
+					success: function(data) {
+						if (data) { // Check if the phone exists
+							alert("Phone already exists!");
+						} else {
+							console.log("Phone number is unique.");
+						}
+					},
+					error: function(xhr, status, error) {
+						console.error('Error:', error);
+					}
+				});
+			} else {
+				console.log("Phone number input is empty.");
+				$('#phoneDisplay').text("");
+			}
+		}
+		function checkPhone1() {
+			const phone = $('#mobile1').val();
+			const contextPath = '<%= request.getContextPath() %>';
+			if (phone) {
+				$.ajax({
+					url: `${contextPath}/checkSellerphone1`,
+					type: 'GET',
+					data: { phone: phone },
+					success: function(data) {
+						if (data) { // Check if the phone exists
+							alert("Phone already exists!");
+						} else {
+							console.log("Phone number is unique.");
+						}
+					},
+					error: function(xhr, status, error) {
+						console.error('Error:', error);
+					}
+				});
+			} else {
+				console.log("Phone number input is empty.");
+				$('#phoneDisplay').text("");
+			}
+		}
 	</script>
 
 	<style>
@@ -538,6 +647,9 @@
 		.error {
 			color: red;
 			display: block;
+		}
+		.form-control {
+			color: black;
 		}
 	</style>
 

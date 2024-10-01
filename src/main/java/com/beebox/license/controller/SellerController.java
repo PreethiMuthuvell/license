@@ -68,4 +68,30 @@ public ResponseEntity<Integer> deleteSeller(@PathVariable("id") int id) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(deleteCount);
     }
 }
+    @GetMapping("/checkSellerphone")
+    public ResponseEntity<Boolean> checkSellerPhoneExists(@RequestParam("phone") String phone) {
+        System.out.println("Received phone number for checking: " + phone);
+        boolean phoneExists = sellerDao.isPhoneExists(phone);
+        System.out.println("Phone exists: " + phoneExists);
+        return ResponseEntity.ok(phoneExists); // Return true if phone exists, false otherwise
+    }
+    @GetMapping("/checkSellerphone1")
+    public ResponseEntity<Boolean> checkSellerPhone1Exists(@RequestParam("phone") String phone) {
+        System.out.println("Received phone number for checking: " + phone);
+        boolean phoneExists = sellerDao.isPhoneExists1(phone);
+        System.out.println("Phone exists: " + phoneExists);
+        return ResponseEntity.ok(phoneExists); // Return true if phone exists, false otherwise
+    }
+    @GetMapping("/checkSellerGst")
+    public ResponseEntity<Boolean> checkSellerGstExists(@RequestParam("gstin") String gstin) {
+        boolean gstExists = sellerDao.isGstExists(gstin);
+        return ResponseEntity.ok(gstExists); // Return true if GST exists, false otherwise
+    }
+    @GetMapping("/checkSellercode")
+    public ResponseEntity<Boolean> checkSellerCodeExists(@RequestParam("code") String code) {
+        System.out.println("Received phone number for checking: " + code);
+        boolean codeExists = sellerDao.isCodeExists(code);
+        return ResponseEntity.ok(codeExists); // Return true if GST exists, false otherwise
+    }
+
 }

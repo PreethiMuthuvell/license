@@ -3,6 +3,7 @@ package com.beebox.license.service;
 import java.util.List;
 import java.util.Map;
 
+import com.beebox.license.entity.UserLimits;
 import org.json.simple.JSONArray;
 
 import com.beebox.license.entity.License;
@@ -15,8 +16,6 @@ public interface LicenseDao {
 
     License findLicenseById(String id);
 
-    int deleteLicense(String id);
-
     JSONArray getCompanyId();
 
     JSONArray getSellerId();
@@ -28,4 +27,5 @@ public interface LicenseDao {
     Map<String, Long>  getRecords();
 
 
+//    int deleteCompany();
 }
