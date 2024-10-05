@@ -44,7 +44,7 @@ public class Utills {
             Date indate = dtInputFormatter.parse(inputDate);
             SimpleDateFormat dtOutputFormatter = new SimpleDateFormat("yyyy-MM-dd");
             LocalDate localDate = LocalDate.parse(dtOutputFormatter.format(indate));
-            LocalDate localDates = localDate.plusDays(vailday);
+            LocalDate localDates = localDate.plusDays((vailday));
             DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
             String formattedDate = localDates.format(dateTimeFormatter);
             return formattedDate;

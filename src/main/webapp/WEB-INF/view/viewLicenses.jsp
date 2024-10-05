@@ -354,7 +354,7 @@
 						$('#productCode').empty();
 						$("#productCode").append("<option value=Select>Select</option>");
 				            $.each(data, function(i, val) {
-				               $("#productCode").append("<option value=" + val.productId + ">" + val.productName+ "</option>");
+				               $("#productCode").append("<option value=" + val.productCode + ">" + val.productName+ "</option>");
 				            });
 				        }
 			 });
@@ -368,7 +368,7 @@
 					$('#sellerCode').empty();
 					$("#sellerCode").append("<option value=Select>Select</option>");
 					$.each(data, function(i, val) {
-						$("#sellerCode").append("<option value=" + val.sellerId + ">" + val.sellerName+ "</option>");
+						$("#sellerCode").append("<option value=" + val.sellerCode + ">" + val.sellerName+ "</option>");
 					});
 				}
 			});

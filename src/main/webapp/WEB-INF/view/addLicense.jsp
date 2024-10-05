@@ -375,7 +375,7 @@ function getSellerDropdown() {
 			$('#sellerCode').empty();
 			$("#sellerCode").append("<option value=''>Select</option>");
 			$.each(data, function(i, val) {
-				$("#sellerCode").append("<option value='" + val.sellerId + "'>" + val.sellerName + " (" + val.sellerCode + ")</option>");
+				$("#sellerCode").append("<option value='" + val.sellerCode + "'>" + val.sellerName + " (" + val.sellerCode + ")</option>");
 			});
 		}
 	});

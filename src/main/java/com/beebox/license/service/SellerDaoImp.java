@@ -58,7 +58,7 @@ public class SellerDaoImp implements SellerDao {
 
     @Override
     public List<Seller> findAllSeller(String sellerName) {
-        String sql = "SELECT id, name, code, mobile, mobile1, gstin, address, city, status, ent_by, ent_date, mod_by, mod_date FROM seller where name ='" + sellerName + "'";
+        String sql = "SELECT id, name, code, mobile, mobile1, gstin, address, city, status, ent_by, ent_date, mod_by, mod_date,(SELECT COUNT(*) FROM license li WHERE li.sellercode = code) AS sellerSold FROM seller where name ='" + sellerName + "'";
         List<Seller> seller = jdbcTemplate.query(sql, new SellerRowMapper());
         return seller;
     }

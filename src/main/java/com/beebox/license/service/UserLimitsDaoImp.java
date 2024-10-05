@@ -109,6 +109,7 @@ public class UserLimitsDaoImp implements UserLimitsDao {
                     userLimitResponse.setProductCode(rs.getString("productcode"));
                     userLimitResponse.setExpiryDate(rs.getString("expirydate"));
                     userLimitResponse.setCode(200);
+                    userLimitResponse.setKeyStatus("0");
                     userLimitResponse.setMessage("Licence Successfully Activated. !!");
                     return userLimitResponse;
                 }

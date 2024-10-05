@@ -179,7 +179,12 @@ public class LicenseDaoImp implements LicenseDao {
 
     @Override
     public List<License> findAllByLicense(String individualSearch) {
-        String sql = "SELECT id,essential_id,company_id,productcode,sellercode,userlimit,validdays,activatefrom,status,ent_by,ent_date,mod_by,mod_date FROM license where " + individualSearch + "";
+        String sql = "SELECT l.id, l.essential_id, l.company_id, l.productcode,l.expirydate, l.sellercode, l.userlimit, \n" +
+                "       l.validdays, l.activatefrom, l.status, l.ent_by, l.ent_date, l.mod_by, l.mod_date,l.baluserlimit,\n" +
+                "       (SELECT COUNT(*) FROM userlimits ul WHERE ul.licensekey = l.essential_id) AS used_users,\n" +
+                "       IF(l.activatefrom IS NULL, NULL, DATEDIFF( STR_TO_DATE(l.expirydate, '%d-%m-%Y'),CURDATE())) AS days_passed\n" +
+                "FROM license l where " + individualSearch ;
+//                "SELECT id,essential_id,company_id,productcode,sellercode,userlimit,validdays,activatefrom,status,ent_by,ent_date,mod_by,mod_date,expirydate FROM license where " + individualSearch + "";
         return jdbcTemplate.query(sql, new RowMapper<License>() {
             @Override
             public License mapRow(ResultSet rs, int rowNum) throws SQLException {
@@ -197,6 +202,17 @@ public class LicenseDaoImp implements LicenseDao {
                 license.setEntDate(rs.getString("ent_date"));
                 license.setModBy(rs.getString("mod_by"));
                 license.setModDate(rs.getString("mod_date"));
+                license.setExpirydate(rs.getString("expirydate"));
+                LocalDate currentDate = LocalDate.now();
+                String activateFromStr = rs.getString("activatefrom");
+                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+                LocalDate activateFromDate = LocalDate.parse(activateFromStr, formatter);
+                if (currentDate.isAfter(activateFromDate))
+                    license.setBalanceDays(rs.getString("days_passed"));
+                else
+                    license.setBalanceDays(rs.getString("validdays"));
+
+                license.setBalanceUserLimit(rs.getString("baluserlimit"));
                 return license;
             }
         });
@@ -257,18 +273,18 @@ public class LicenseDaoImp implements LicenseDao {
         }
     }
 
-    public String getProductName(String id) {
+    public String getProductName(String code) {
         try {
-            String name = (String) jdbcTemplate.queryForObject("select name from product where code='" + id + "'", String.class);
+            String name = (String) jdbcTemplate.queryForObject("select name from product where code='" + code + "'", String.class);
             return name;
         } catch (EmptyResultDataAccessException e) {
             return null;
         }
     }
 
-    public String getSellerName(String id) {
+    public String getSellerName(String code) {
         try{
-        String name = (String) jdbcTemplate.queryForObject("select name from seller where code='" + id + "'", String.class);
+        String name = (String) jdbcTemplate.queryForObject("select name from seller where code='" + code + "'", String.class);
         return name;
        } catch(
       EmptyResultDataAccessException e)

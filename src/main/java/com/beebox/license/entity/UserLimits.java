@@ -42,6 +42,9 @@ public class UserLimits {
     private String modDate;
 
     @JsonIgnore
+    private String KeyStatus;
+
+    @JsonIgnore
     private int code;
     
     @JsonIgnore

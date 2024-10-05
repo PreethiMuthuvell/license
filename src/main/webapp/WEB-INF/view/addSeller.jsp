@@ -138,7 +138,7 @@
 						<div class="col-md-12 col-sm-12 col-xs-12">
 							<div class="x_panel">
 								<div class="x_title">
-									<h2>Add Seller</h2>
+									<h2>Add Seller <span class="required" style="color: red;">*</span></h2>
 									<div class="clearfix"></div>
 								</div>
 								<form method="POST" name="addSeller" id="addSeller"
@@ -150,7 +150,6 @@
 											<div class="form-horizontal form-label-left">
 												<div class="form-group">
 													<label class="control-label col-md-3 col-sm-3 col-xs-12">Name
-														<span class="required">*</span>
 													</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control"
@@ -160,7 +159,7 @@
 													</div>
 												</div>
 												<div class="form-group">
-													<label class="control-label col-md-3 col-sm-3 col-xs-12">Code <span class="required">*</span>
+													<label class="control-label col-md-3 col-sm-3 col-xs-12">Code
 													</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control"
@@ -171,7 +170,7 @@
 												</div>
 												<div class="form-group">
 													<label class="control-label col-md-3 col-sm-3 col-xs-12">
-														Mobile No<span class="required">*</span>
+														Mobile No
 													</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control"
@@ -187,13 +186,13 @@
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control" name="mobile1"
 															id="mobile1"  onblur="checkPhone1()" maxlength="10" >
+														<span id="mobile1Error" class="error"></span>
 													</div>
 												</div>
 										
 												
                                                 <div class="form-group">
 													<label class="control-label col-md-3 col-sm-3 col-xs-12">Address
-														<span class="required">*</span>
 													</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<textarea class="form-control" name="address" rows="3"
@@ -214,6 +213,7 @@
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<input type="text" class="form-control" name="city"
 															maxlength="20" id="city" >
+														<span id="cityError" class="error"></span>
 													</div>
 												</div>
 												<div class="form-group">
@@ -223,12 +223,13 @@
 														<input type="text" class="form-control" maxlength="60"
 															name="gstin" id="gstin"
 															   onblur="checkGst()">
+														<span id="gstinError" class="error"></span>
 													</div>
 												</div>
 
 												<div class="form-group">
 													<label class="control-label col-md-3 col-sm-3 col-xs-12">Status
-														<span class="required">*</span></label>
+														</label>
 													<div class="col-md-9 col-sm-9 col-xs-12">
 														<select class="form-control" id="sellerStatus"
 															name="sellerStatus">
@@ -525,7 +526,21 @@
 						minlength: "Mobile number should be 10 digits",
 						maxlength: "Mobile number should be 10 digits"
 					},
+					mobile1: {
+						required: "Please enter the mobile number",
+						number: "Please enter a valid mobile number",
+						minlength: "Mobile number should be 10 digits",
+						maxlength: "Mobile number should be 10 digits"
+					},
 					address: {
+						required: "Please enter the address",
+						maxlength: "Address can be a maximum of 300 characters"
+					},
+					city: {
+						required: "Please enter the address",
+						maxlength: "Address can be a maximum of 300 characters"
+					},
+					gstin: {
 						required: "Please enter the address",
 						maxlength: "Address can be a maximum of 300 characters"
 					},
