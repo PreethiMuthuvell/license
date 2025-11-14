@@ -9,12 +9,17 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
+import org.springframework.dao.EmptyResultDataAccessException;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.ResultSetExtractor;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
 import com.beebox.license.entity.UserLimits;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 
 import static java.time.LocalTime.now;
 
@@ -92,26 +97,28 @@ public class UserLimitsDaoImp implements UserLimitsDao {
             @Override
             public UserLimits extractData(ResultSet rs) throws SQLException, DataAccessException {
                 UserLimits userLimitResponse = new UserLimits();
-                if (rs.next()) {
-                    if (keyExpired(rs.getString("l.expirydate"))) {
-                        userLimitResponse = new UserLimits();
-                        userLimitResponse.setCode(423);
-                        userLimitResponse.setMessage("Licence Key Expired");
+                while (rs.next()) {
+                    if (rs.getString("l.productcode").equals(userLimitReq.getProductCode())) {
+                        if (keyExpired(rs.getString("l.expirydate"))) {
+                            userLimitResponse = new UserLimits();
+                            userLimitResponse.setCode(423);
+                            userLimitResponse.setMessage("Licence Key Expired");
+                            return userLimitResponse;
+                        }
+//                        if (licenseExceeded(rs.getString("ul.licensekey"), rs.getInt("l.userlimit"))) {
+//                            userLimitResponse = new UserLimits();
+//                            userLimitResponse.setCode(422);
+//                            userLimitResponse.setMessage("Licence Exceeded");
+//                            return userLimitResponse;
+//                        }
+                        userLimitResponse.setCompanyId(rs.getString("company_id"));
+                        userLimitResponse.setProductCode(rs.getString("productcode"));
+                        userLimitResponse.setExpiryDate(rs.getString("expirydate"));
+                        userLimitResponse.setCode(200);
+                        userLimitResponse.setKeyStatus("0");
+                        userLimitResponse.setMessage("Licence Successfully Activated. !!");
                         return userLimitResponse;
                     }
-                    if (licenseExceeded(rs.getString("ul.licensekey"), rs.getInt("l.userlimit"))) {
-                        userLimitResponse = new UserLimits();
-                        userLimitResponse.setCode(422);
-                        userLimitResponse.setMessage("Licence Exceeded");
-                        return userLimitResponse;
-                    }
-                    userLimitResponse.setCompanyId(rs.getString("company_id"));
-                    userLimitResponse.setProductCode(rs.getString("productcode"));
-                    userLimitResponse.setExpiryDate(rs.getString("expirydate"));
-                    userLimitResponse.setCode(200);
-                    userLimitResponse.setKeyStatus("0");
-                    userLimitResponse.setMessage("Licence Successfully Activated. !!");
-                    return userLimitResponse;
                 }
                 return userLimitResponse;
             }
@@ -157,5 +164,30 @@ public class UserLimitsDaoImp implements UserLimitsDao {
             }
         }, licenseKey);
         return userLimitsList;
+    }
+
+    @Override
+    public String expiryDate(UserLimits userLimits) {
+        String sql = "SELECT expirydate FROM license WHERE essential_id = '" + userLimits.getLicenseKey() + "'";
+        try {
+            // Debugging logs
+            System.out.println("Executing SQL: " + sql);
+
+            // Execute the query
+            String expiryDate = jdbcTemplate.queryForObject(sql, String.class);
+
+            // Return the fetched expiry date
+            System.out.println("Expiry Date retrieved: " + expiryDate);
+            return expiryDate;
+        } catch (EmptyResultDataAccessException e) {
+            // Handle case where no result is found
+            System.err.println("No expiry date found for essential_id: " + userLimits.getLicenseKey());
+            return null;
+        } catch (Exception e) {
+            // Handle any other exceptions
+            System.err.println("Error fetching expiry date for essential_id: " + userLimits.getLicenseKey());
+            e.printStackTrace();
+            return null;
+        }
     }
 }

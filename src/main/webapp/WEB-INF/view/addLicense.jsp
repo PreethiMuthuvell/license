@@ -50,7 +50,8 @@
 <!-- Custom Theme Style -->
 <link href="${contextPath}/resources/build/css/custom.min.css"
 	rel="stylesheet">
-	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	<link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+
 </head>
 
 <body class="nav-md">
@@ -330,6 +331,8 @@
 		src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.5.0/js/bootstrap-datepicker.min.js"></script>
 
 	<script src="${contextPath}/resources/build/js/custom.min.js"></script>
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
 	<script type="text/javascript">
 $( document ).ready(function() {
 	getCompanyDropdown();
@@ -450,6 +453,14 @@ $(document).ready(function() {
 		}
 	});
 });
+	</script>
+
+	<script>
+		$(document).ready(function() {
+			$("#activateFrom").datepicker({
+				dateFormat: "dd-mm-yy"
+			});
+		});
 	</script>
 
 

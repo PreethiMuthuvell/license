@@ -32,4 +32,10 @@ public class UserLimitsController {
         return ResponseEntity.ok(new Response(userLimit.getCode(), userLimit, userLimit.getMessage()));
     }
 
+    @PostMapping("/getExpiryDate")
+    public ResponseEntity<?> getExpiryDate(@Valid @RequestBody UserLimits userLimits) {
+        String date = userLimitsDao.expiryDate(userLimits);
+        Response response = new Response(200, date, "Expiry date retrieved successfully");
+        return ResponseEntity.ok(response);
+    }
 }

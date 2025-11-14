@@ -172,12 +172,11 @@
 									<div class="x_content">
 										<br />
 										<div class="form-horizontal form-label-left input_mask">
-											
-										
 											<div class="col-md-2 col-sm-2 col-xs-12 form-group">
-												<a class="title" href="#">Seller Name</a> <input type="text"
-													class="form-control"
-													name="sellerName" id="sellerName" maxlength="60" />
+												<a class="title" href="#">Seller Name</a>
+												<select class="form-control" id="sellerName" name="sellerName">
+													<option value="">Select</option>
+												</select>
 											</div>
 
 											<div class="col-md-2 col-sm-2 col-xs-12 form-group">
@@ -186,7 +185,7 @@
 													href="${pageContext.request.contextPath}/viewSeller"
 													onclick="window.location.reload();"
 													class="btn btn-primary">Reset</a> <input type="submit"
-													name="butn" value="Submit" title="Search the Records"
+													name="butn" value="Search" title="Search the Records"
 													class="btn btn-success" onclick="return(validate());" />
 											</div>
 
@@ -330,6 +329,41 @@
 			var table = document.getElementById("viewMemberList");
 			var workbook = XLSX.utils.table_to_book(table, {sheet: "Sheet1"});
 			XLSX.writeFile(workbook, "license_data.xlsx");
+		}
+		$(document).ready(function() {
+			getSellerDropdown();
+		});
+		function getSellerDropdown() {
+			$.ajax({
+				url : "${pageContext.request.contextPath}/getAllSeller",
+				type : "get",
+				success : function(data) {
+					$('#sellerName').empty();
+					$("#sellerName").append("<option value=Select>Select</option>");
+					$.each(data, function(i, val) {
+						$("#sellerName").append("<option value=" + val.sellerName + ">" + val.sellerName+ "</option>");
+					});
+				}
+			});
+		}
+		$(document).ready(function() {
+			let selectedSellerCode = "${selectedSellerCode}";
+			getSellerDropdown(selectedSellerCode);
+		});
+		function getSellerDropdown(selectedSellerCode) {
+			$.ajax({
+				url: "${pageContext.request.contextPath}/getAllSeller",
+				type: "get",
+				success: function(data) {
+					$('#sellerName').empty();
+					$("#sellerName").append("<option value=''>Select</option>");
+					$.each(data, function(i, val) {
+						// Set the selected option if it matches selectedSellerCode
+						let isSelected = (val.sellerName === selectedSellerCode) ? "selected" : "";
+						$("#sellerName").append("<option value='" + val.sellerName + "' " + isSelected + ">" + val.sellerName + "</option>");
+					});
+				}
+			});
 		}
 	</script>
 </body>

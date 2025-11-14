@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -28,14 +29,14 @@ public class CompanyController {
         companyDao.saveOrUpdate(c);
         List<Company> company = companyDao.findAll();
         model.addObject("listCompany", company);
-        List<Company> activeCompanyy = companyDao.findActive();
+        Long activeCompanyy = companyDao.findActive();
         model.addObject("activeCompany", activeCompanyy);
         model.setViewName("viewCompany");
         return model;
     }
 
     @PostMapping(value = "/searchCompany")
-    public ModelAndView findMemberByMutiple(@RequestParam("name") String companyName, @RequestParam("customerMobileNo") String customerMobileNo, @RequestParam("customerName") String customerName, ModelAndView model) throws IOException {
+    public ModelAndView findMemberByMutiple(@RequestParam("companyName") String companyName, @RequestParam("customerMobileNo") String customerMobileNo, @RequestParam("customerName") String customerName, ModelAndView model) throws IOException {
         List<String> addFilterData = new ArrayList<String>();
         if (companyName != null && companyName != "") {
             String companyNames = " name ='" + companyName + "'";
@@ -56,12 +57,17 @@ public class CompanyController {
             individualSearch = addFilterData.get(0);
         } else if (addFilterData.size() > 1) {
             for (int i = 0; i < addFilterData.size() - 1; i++) {
-                individualSearch += addFilterData.get(i) + " and ";
+                individualSearch += addFilterData.get(i) + " or ";
             }
             individualSearch += addFilterData.get(addFilterData.size() - 1);
         }
         List<Company> company = companyDao.findAllByCompany(individualSearch);
         model.addObject("listCompany", company);
+        model.addObject("selectedCompanyId", companyName);
+        long activeCount = individualSearch.isEmpty() ?
+                companyDao.findActive() :
+                companyDao.findActive(individualSearch);
+        model.addObject("activeCompany", activeCount);
         model.setViewName("viewCompany");
         return model;
     }
@@ -71,7 +77,7 @@ public class CompanyController {
         ModelAndView companyModel = new ModelAndView();
         List<Company> company = companyDao.findAll();
         companyModel.addObject("listCompany", company);
-        List<Company> activeCompanyy = companyDao.findActive();
+        Long activeCompanyy = companyDao.findActive();
         companyModel.addObject("activeCompany", activeCompanyy);
         companyModel.setViewName("viewCompany");
         return companyModel;

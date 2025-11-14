@@ -81,7 +81,16 @@ public class LicenseController {
             individualSearch += addFilterData.get(addFilterData.size() - 1);
         }
         List<License> license = licenseDao.findAllByLicense(individualSearch);
+        long expiredRecordsCount = licenseDao.countExpiredLicenses(license);
+        int thresholdDays = 30;
+        long expiredSoonRecordsCount = licenseDao.countExpiredSoonLicenses(license, thresholdDays);
         model.addObject("listLicense", license);
+        model.addObject("expiredCount", expiredRecordsCount);
+        model.addObject("expiredSoonCount", expiredSoonRecordsCount);
+        model.addObject("listLicense", license);
+        model.addObject("selectedCompanyId", companyId);
+        model.addObject("selectedSellerCode", sellerCode);
+        model.addObject("selectedProductCode", productCode);
         model.setViewName("viewLicenses");
         return model;
     }

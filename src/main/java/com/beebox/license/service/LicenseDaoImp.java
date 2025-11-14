@@ -4,13 +4,10 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import com.beebox.license.entity.UserLimits;
-import com.google.common.collect.Table;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -228,8 +225,8 @@ public class LicenseDaoImp implements LicenseDao {
 
         Map<String, Long> response = new HashMap<>();
         response.put("totalRecords", (long) licenses.size());
-        response.put("expiredRecordsCount", expiredRecordsCount);
-        response.put("expiredSoonRecordsCount", expiredSoonRecordsCount);
+        response.put("expiredCount", expiredRecordsCount);
+        response.put("expiredSoonCount", expiredSoonRecordsCount);
         return response;
     }
 
@@ -241,7 +238,7 @@ public class LicenseDaoImp implements LicenseDao {
 //    }
 
 
-    public long countExpiredLicenses(List<License> licenses) {
+    public Long countExpiredLicenses(List<License> licenses) {
         return licenses.stream()
                 .filter(license -> {
                     int balanceValidDays = Integer.parseInt(license.getBalanceDays().toString());

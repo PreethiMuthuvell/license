@@ -19,7 +19,7 @@ public interface CompanyDao {
 
     List<Company> getAllCompanies();
 
-    List<Company> findActive();
+    Long findActive();
 
     boolean isPhoneExists(String phone);
 
@@ -30,4 +30,6 @@ public interface CompanyDao {
     boolean isPhoneExists1(String phone);
 
     boolean isPanExists(String pan);
+
+    Long findActive(String company);
 }

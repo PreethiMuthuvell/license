@@ -201,7 +201,7 @@
 														onclick="window.location.reload();"
 														class="btn btn-primary">Reset</a>
 												<input type="submit"
-														name="butn" value="Submit" title="Search the Records"
+														name="butn" value="Search" title="Search the Records"
 														class="btn btn-success" onclick="return(validate());" />
 												</div>
 										</div>
@@ -224,8 +224,36 @@
 									</ul>
 									<ul class="nav navbar-right panel_toolbox">
 										<li><a><b style="color:black; font-weight:bold;">Total Records:</b> <font color="red"><b>${fn:length(listLicense)}</b></font></a></li>
-										<li><a><b style="color:black; font-weight:bold;">Expired Records:</b> <font color="red"><b id="expiredRecordsCount"></b></font></a></li>
-										<li><a><b style="color:black; font-weight:bold;">Expiring Soon:</b> <font color="red"><b id="expiredSoonRecordsCount"></b></font></a></li>
+										<c:choose>
+											<c:when test="${not empty expiredCount}">
+												<!-- Display expiredCount from model -->
+												<li><a><b style="color:black; font-weight:bold;">Expired Records:</b>
+													<font color="red"><b>${expiredCount}</b></font>
+												</a></li>
+											</c:when>
+											<c:otherwise>
+												<!-- Fallback for expired count if model value is empty, handled by AJAX -->
+												<li><a><b style="color:black; font-weight:bold;">Expired Records:</b>
+													<font color="red"><b id="expiredCount">Loading...</b></font>
+												</a></li>
+											</c:otherwise>
+										</c:choose>
+
+										<c:choose>
+											<c:when test="${not empty expiredSoonCount}">
+												<!-- Display expiredSoonCount from model -->
+												<li><a><b style="color:black; font-weight:bold;">Expiring Soon:</b>
+													<font color="red"><b>${expiredSoonCount}</b></font>
+												</a></li>
+											</c:when>
+											<c:otherwise>
+												<!-- Fallback for expiring soon count if model value is empty, handled by AJAX -->
+												<li><a><b style="color:black; font-weight:bold;">Expiring Soon:</b>
+													<font color="red"><b id="expiredSoonCount">Loading...</b></font>
+												</a></li>
+											</c:otherwise>
+										</c:choose>
+
 									</ul>
 									<div class="clearfix"></div>
 								</div>
@@ -325,7 +353,6 @@
 	<script type="text/javascript">
 
 		 $(document).ready(function () {
-			console.log("ready!");
 		 	getCompanyDropdown();
 			getProductDropdown();
 			getSellerDropdown();
@@ -373,22 +400,22 @@
 				}
 			});
 		}
-		function fetchRecords() {
-		$.ajax({
-			url: "${pageContext.request.contextPath}/records",
-			type: "get",
-			dataType: "json",
-			success: function(data) {
-				$('#expiredRecordsCount').text(data.expiredRecordsCount);
-				$('#expiredSoonRecordsCount').text(data.expiredSoonRecordsCount);
-			},
-			error: function(xhr, status, error) {
-				console.error("Error fetching records: ", status, error);
-			}
-		});
-	}
-
-	// Call the function when the document is ready
+		 function fetchRecords() {
+			 $.ajax({
+				 url: "${pageContext.request.contextPath}/records",
+				 type: "get",
+				 dataType: "json",
+				 success: function(data) {
+					 console.log(data);
+					 $('#expiredCount').text(data.expiredCount);
+					 $('#expiredSoonCount').text(data.expiredSoonCount);
+				 },
+				 error: function(xhr, status, error) {
+					 console.error("Error fetching records: ", status, error);
+				 }
+			 });
+		 }
+		 // Call the function when the document is ready
 	$(document).ready(function() {
 		fetchRecords();
 	});
@@ -404,7 +431,7 @@
 			calendarWeeks : true,
 			todayHighlight : true,
 			autoclose : true,
-			format : 'dd-mm-yyyy',
+			format : 'dd-MM-yyyy',
 		})
 		function GetSelectedInfoType(ddlSuggestion) {
 			$('#membershipNo').val("");
@@ -414,7 +441,64 @@
 				$(".status").html("");
 			}
 		}
-	</script>
+         $(document).ready(function() {
+             // Retrieve selected values from the backend
+             let selectedCompanyId = "${selectedCompanyId}";
+             let selectedSellerCode = "${selectedSellerCode}";
+             let selectedProductCode = "${selectedProductCode}";
+
+             // Populate dropdowns with the selected values
+             getProductDropdown(selectedProductCode);
+             getSellerDropdown(selectedSellerCode);
+             getCompanyDropdown(selectedCompanyId);  // Implement similar logic in this function
+         });
+         function getSellerDropdown(selectedSellerCode) {
+             $.ajax({
+                 url: "${pageContext.request.contextPath}/getAllSeller",
+                 type: "get",
+                 success: function(data) {
+                     $('#sellerCode').empty();
+                     $("#sellerCode").append("<option value=''>Select</option>");
+                     $.each(data, function(i, val) {
+                         // Set the selected option if it matches selectedSellerCode
+                         let isSelected = (val.sellerCode === selectedSellerCode) ? "selected" : "";
+                         $("#sellerCode").append("<option value='" + val.sellerCode + "' " + isSelected + ">" + val.sellerName + "</option>");
+                     });
+                 }
+             });
+         }
+         function getProductDropdown(selectedProductCode) {
+             $.ajax({
+                 url: "${pageContext.request.contextPath}/getAllProduct",
+                 type: "get",
+                 success: function(data) {
+                     $('#productCode').empty();
+                     $("#productCode").append("<option value=''>Select</option>");
+                     $.each(data, function(i, val) {
+                         // Set the selected option if it matches selectedProductCode
+                         let isSelected = (val.productCode === selectedProductCode) ? "selected" : "";
+                         $("#productCode").append("<option value='" + val.productCode + "' " + isSelected + ">" + val.productName + "</option>");
+                     });
+                 }
+             });
+         }
+         function getCompanyDropdown(selectedCompanyId) {
+             $.ajax({
+                 url: "${pageContext.request.contextPath}/getAllCompany", // Adjust the endpoint as needed
+                 type: "get",
+                 success: function(data) {
+                     $('#companyId').empty();
+                     $("#companyId").append("<option value=''>Select</option>");
+                     $.each(data, function(i, val) {
+                         // Set the selected option if it matches selectedCompanyId
+                         let isSelected = (val.companyId === selectedCompanyId) ? "selected" : "";
+                         $("#companyId").append("<option value='" + val.companyId + "' " + isSelected + ">" + val.companyName + "</option>");
+                     });
+                 }
+             });
+         }
+
+    </script>
 	<script>
 			function exportTableToExcel() {
 			var table = document.getElementById("viewMemberList");

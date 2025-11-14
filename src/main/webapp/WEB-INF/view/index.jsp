@@ -78,7 +78,7 @@
 							<ul class="nav side-menu">
 								<li><a><i class="fa fa-home"></i> Company Info <span
 										class="fa fa-chevron-down"></span></a>
-									<ul class="nav child_menu">
+									<ul class="nav child_menu collapsed">
 										<li><a
 											href="${pageContext.request.contextPath}/addCompanys">Add
 												Company</a></li>
@@ -88,7 +88,7 @@
 									</ul></li>
 								<li><a><i class="fa fa-edit"></i>Seller Info <span
 										class="fa fa-chevron-down"></span></a>
-									<ul class="nav child_menu">
+									<ul class="nav child_menu collapsed">
 										<li><a href="${pageContext.request.contextPath}/addSellers">Add Seller</a></li>
 										<li><a href="${pageContext.request.contextPath}/viewSeller">View Seller</a></li>
 									</ul></li>
@@ -99,7 +99,7 @@
 								</li>
 								<li><a><i class="fa fa-table"></i> Activation <span
 										class="fa fa-chevron-down"></span></a>
-									<ul class="nav child_menu">
+									<ul class="nav child_menu collapsed">
 										<li><a href="${pageContext.request.contextPath}/addLicenses">Add Activation</a></li>
 										<li><a href="${pageContext.request.contextPath}/viewLicense">View
 											Activation</a></li>
@@ -216,5 +216,24 @@
 	<!-- Custom Theme Scripts -->
 	<script
 		src="${pageContext.request.contextPath}/resources/build/js/custom.min.js"></script>
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	<script src="//ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+	<script>
+		$(document).ready(function () {
+			$('.side-menu > li > a').on('click', function (e) {
+				// Check if the clicked item has a child menu
+				const childMenu = $(this).next('.child_menu');
+
+				if (childMenu.length) {
+					e.preventDefault(); // Prevent the default action for expandable items
+					childMenu.slideToggle(); // Toggle the visibility of the child menu
+					// Collapse other menus
+					$(this).parent().siblings().find('.child_menu').slideUp();
+				}
+			});
+		});
+
+	</script>
+
 </body>
 </html>

@@ -165,12 +165,11 @@
 									<div class="x_content">
 										<br />
 										<div class="form-horizontal form-label-left input_mask">
-
 											<div class="col-md-2 col-sm-2 col-xs-12 form-group">
-												<a class="title" href="#">Company Name</a> <input
-													type="text" class="form-control"
-													 name="name"
-													id="name" maxlength="60" />
+												<a class="title" href="#">Company Name</a>
+												<select class="form-control" id="companyName"  name="companyName">
+													<option value="">Select</option>
+												</select>
 											</div>
 											<div class="col-md-2 col-sm-2 col-xs-12 form-group">
 												<a class="title" href="#">Customer Name</a> <input type="text"
@@ -199,7 +198,7 @@
 														href="${pageContext.request.contextPath}/viewCompany"
 														onclick="window.location.reload();"
 														class="btn btn-primary">Reset</a> <input type="submit"
-														name="butn" value="Submit" title="Search the Records"
+														name="butn" value="Search" title="Search the Records"
 														class="btn btn-success" onclick="return(validate());" />
 												</div>
 											</div>
@@ -226,7 +225,7 @@
 											<a><b>Total Records: <font color="red">${fn:length(listCompany)}</font></b></a>
 										</li>
 										<li>
-											<a><b>Active Customers: <font color="red">${fn:length(activeCompany)}</font></b></a>
+											<a><b>Active Customers: <font color="red">${activeCompany}</font></b></a>
 										</li>
 									</ul>
 
@@ -325,6 +324,41 @@
 				"bInfo" : false,
 			});
 		});
+		$(document).ready(function() {
+			getCompanyDropdown();
+		});
+		function getCompanyDropdown() {
+			$.ajax({
+				url : "${pageContext.request.contextPath}/getAllCompany",
+				type : "get",
+				success : function(data) {
+					$('#companyName').empty();
+					$("#companyName").append("<option value=Select>Select</option>");
+					$.each(data, function(i, val) {
+						$("#companyName").append("<option value=" + val.companyName + ">" + val.companyName+ "</option>");
+					});
+				}
+			});
+		}
+		$(document).ready(function() {
+			let selectedCompanyId = "${selectedCompanyId}";
+			getCompanyDropdown(selectedCompanyId);  // Implement similar logic in this function
+		});
+		function getCompanyDropdown(selectedCompanyId) {
+			$.ajax({
+				url: "${pageContext.request.contextPath}/getAllCompany",
+				type: "get",
+				success: function(data) {
+					$('#companyName').empty();
+					$("#companyName").append("<option value=''>Select</option>");
+					$.each(data, function(i, val) {
+						// Set the selected option if it matches selectedCompanyId
+						let isSelected = (val.companyName === selectedCompanyId) ? "selected" : "";
+						$("#companyName").append("<option value='" + val.companyName + "' " + isSelected + ">" + val.companyName + "</option>");
+					});
+				}
+			});
+		}
 		$(".classdate").datepicker({
 			calendarWeeks : true,
 			todayHighlight : true,

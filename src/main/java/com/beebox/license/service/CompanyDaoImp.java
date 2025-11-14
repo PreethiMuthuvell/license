@@ -9,8 +9,6 @@ import org.springframework.stereotype.Repository;
 
 import com.beebox.license.entity.Company;
 
-import javax.management.Query;
-
 @Repository
 public class CompanyDaoImp implements CompanyDao {
 
@@ -59,9 +57,13 @@ public class CompanyDaoImp implements CompanyDao {
 
     @Override
     public List<Company> findAllByCompany(String individualSearch) {
-        String sql = "SELECT id, name, code, mobile, mobile1, address, city, pincode, state, emailid, panno, tanno, gstin, username, usercontact, status, ent_by, ent_date, mod_by, mod_date FROM warrant.company where " + individualSearch + "";
-        List<Company> company = jdbcTemplate.query(sql, new CompanyRowMapper());
-        return company;
+
+        String sql = "SELECT id, name, code, mobile, mobile1, address, city, pincode, state, emailid, panno, tanno, gstin, username, usercontact, status, ent_by, ent_date, mod_by, mod_date FROM warrant.company";
+        if (individualSearch == null || individualSearch.trim().isEmpty()) {
+            return Collections.emptyList();
+        }
+        sql += " WHERE " + individualSearch;
+        return jdbcTemplate.query(sql, new CompanyRowMapper());
     }
 
     @Override
@@ -72,10 +74,8 @@ public class CompanyDaoImp implements CompanyDao {
     }
 
     @Override
-    public List<Company> findActive() {
-        String sql = "SELECT id, name, code, mobile, mobile1, address, city, pincode, state, emailid, panno, tanno, gstin, username, usercontact, status, ent_by, ent_date, mod_by, mod_date FROM warrant.company WHERE status='Active'";
-        List<Company> company = jdbcTemplate.query(sql, new CompanyRowMapper());
-        return company;
+    public Long findActive() {
+        return jdbcTemplate.queryForObject("SELECT COUNT(*) FROM warrant.company WHERE status = 'Active'", Long.class);
     }
 
     @Override
@@ -113,4 +113,12 @@ public class CompanyDaoImp implements CompanyDao {
         return count != null && count > 0;
     }
 
+    @Override
+    public Long findActive(String filter) {
+        String sql = "SELECT COUNT(*) FROM warrant.company WHERE status = 'Active'";
+        if (!filter.isEmpty()) {
+            sql += " AND " + filter;
+        }
+        return jdbcTemplate.queryForObject(sql, Long.class);
+    }
 }

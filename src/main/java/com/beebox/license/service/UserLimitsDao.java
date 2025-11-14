@@ -11,4 +11,6 @@ public interface UserLimitsDao {
     UserLimits login(UserLimits userLimits);
 
     List<UserLimits> findAllUser(String licenseKey);
+
+    String expiryDate(UserLimits userLimits);
 }

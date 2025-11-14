@@ -51,6 +51,8 @@
 	<!-- Custom Theme Style -->
 	<link href="${contextPath}/resources/build/css/custom.min.css"
 		  rel="stylesheet">
+	<link rel="stylesheet" type="text/css"
+		  href="https://cdn.datatables.net/1.10.19/css/jquery.dataTables.min.css">
 
 </head>
 
@@ -344,6 +346,8 @@
 <!-- Custom Theme Scripts -->
 <script src="${pageContext.request.contextPath}/resources/build/js/custom.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script type="text/javascript" charset="utf8"
+		src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.js"></script>
 
 
 <script>
@@ -403,11 +407,6 @@
 			}
 		});
 	});
-	$('#viewMemberList').DataTable({
-		"bFilter" : false,
-		"bLengthChange" : false,
-		"bInfo" : false,
-	});
 
 	function exportTableToExcel() {
 		var table = document.getElementById("viewMemberList");
@@ -439,6 +438,14 @@
 
 		}
 	}
+	$(document).ready(function() {
+		$('#viewMemberList').DataTable({
+			"bFilter": false,
+			"bLengthChange": false,
+			"bInfo": false,
+		});
+	});
+
 </script>
 
 <style>

@@ -34,6 +34,7 @@ public class SellerController {
     public ModelAndView findMemberByMutiple(@RequestParam("sellerName") String sellerName, ModelAndView model) throws IOException {
         List<Seller> seller = sellerDao.findAllSeller(sellerName);
         model.addObject("listSeller", seller);
+        model.addObject("selectedSellerCode", sellerName);
         model.setViewName("viewSeller");
         return model;
     }

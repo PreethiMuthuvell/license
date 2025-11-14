@@ -3,7 +3,6 @@ package com.beebox.license.service;
 import java.util.List;
 import java.util.Map;
 
-import com.beebox.license.entity.UserLimits;
 import org.json.simple.JSONArray;
 
 import com.beebox.license.entity.License;
@@ -25,6 +24,9 @@ public interface LicenseDao {
     List<License> findAllByLicense(String individualSearch);
 
     Map<String, Long>  getRecords();
+
+    Long countExpiredLicenses(List<License> licenses);
+    long countExpiredSoonLicenses(List<License> licenses, int thresholdDays);
 
 
 //    int deleteCompany();
